@@ -72,92 +72,6 @@
       "ed": null
     },
     {
-      "id": "amwokop8v9cfzzq",
-      "slug": "xiat",
-      "title": "Reading in Summer",
-      "category": "read",
-      "cover": "/kcms-uploads/43dbade7e86dce89-mwokn547.jpg",
-      "heroImages": [],
-      "body": "Summer is more than just an ordinary change of seasons.\nWhen written in literature, it symbolizes youthful adventures and passionate emotions, as well as scenes of languid thoughts and unfulfilled partings. From Shakespeare's dreamy forest to Jin Ailuan's damp city; from Hemingway's bullring to Hesse's southern sunshine. In the same season, it has been repeatedly written by authors from different eras, yet never in the same way.\nPeople are always keen on writing about summer because it has long days and abundant light, which can witness a transformational growth and also accommodate a farewell that has yet to conclude. This time, we have selected twelve of our best books from the collection, dividing them into two summer narratives: intense growth and lingering warmth. Following the thread of the text, we will accompany you with different moods and encounter the limited summer chapters that are unique to you.",
-      "artist": "Summer",
-      "medium": "夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天",
-      "source": "梵蒂冈",
-      "badge": "",
-      "dateText": "2026.11.12",
-      "status": "published",
-      "linkedId": "amwoknlly2byh2h",
-      "createdAt": 1795154530447,
-      "updatedAt": 1795663460521,
-      "publishedAt": 1795154577871,
-      "video": "",
-      "sideCards": [],
-      "exh": {
-        "status": "onview",
-        "startDate": "",
-        "endDate": "",
-        "artists": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "specialThanks": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "curators": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "exhibitionManager": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "editor": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "communications": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "graphicDesign": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "linting": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "customFields": [],
-        "others": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "book": {
-          "url": "",
-          "show": false
-        }
-      },
-      "sideInfo": ""
-    },
-    {
       "id": "amwoli5m5pw1lv7",
       "slug": "beatles",
       "title": "The Beautiful New World",
@@ -1582,7 +1496,6 @@
   "generatedFiles": [
     "whats-on.html",
     "qiut.html",
-    "xiat.html",
     "beatles.html",
     "camp-activity.html",
     "huodong.html",
@@ -1609,7 +1522,6 @@
     "category-conversations.html",
     "category-podcast.html",
     "share/en/qiut.html",
-    "share/en/xiat.html",
     "share/en/beatles.html",
     "share/en/camp-activity.html",
     "share/en/huodong.html",

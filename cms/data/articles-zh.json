@@ -72,92 +72,6 @@
       "ed": null
     },
     {
-      "id": "amwoknlly2byh2h",
-      "slug": "xiat",
-      "title": "阅读夏天",
-      "category": "read",
-      "cover": "/kcms-uploads/43dbade7e86dce89-mwokn547.jpg",
-      "heroImages": [],
-      "body": "夏，从不止是寻常的时节更迭。\n落笔于文学之中，它象征青春冒险与滚烫情愫，也藏着心绪慵懒、遗憾未了的离别光景。从莎士比亚的梦幻森林，到金爱烂的潮湿都市；从海明威的斗牛场，到黑塞的南方阳光。同一季节，被不同时代的作者反复书写，却从未重复。\n人们总热衷于书写夏天，只因它昼长光盛，既能见证一场脱胎换骨的成长，也能安放一段迟迟未能落幕的告别。本次我们精选十二本馆藏好书，拆分炽烈生长与怅然余温两种夏日叙事，循着文字脉络，跟随不同心境，邂逅独属于你的限定夏日篇章。",
-      "artist": "夏天",
-      "medium": "夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天夏天",
-      "source": "梵蒂冈",
-      "badge": "正在展出",
-      "dateText": "2026.11.12",
-      "status": "published",
-      "createdAt": 1795154526502,
-      "updatedAt": 1795663460521,
-      "publishedAt": 1795154526503,
-      "linkedId": "amwokop8v9cfzzq",
-      "video": "",
-      "sideCards": [],
-      "exh": {
-        "status": "onview",
-        "startDate": "",
-        "endDate": "",
-        "artists": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "specialThanks": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "curators": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "exhibitionManager": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "editor": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "communications": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "graphicDesign": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "linting": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "customFields": [],
-        "others": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "book": {
-          "url": "",
-          "show": false
-        }
-      },
-      "sideInfo": ""
-    },
-    {
       "id": "amwolh8t1mj5q30",
       "slug": "beatles",
       "title": "美丽的新世界",
@@ -1543,7 +1457,6 @@
   "generatedFiles": [
     "zh/whats-on.html",
     "zh/qiut.html",
-    "zh/xiat.html",
     "zh/beatles.html",
     "zh/camp-activity.html",
     "zh/huodong.html",
@@ -1570,7 +1483,6 @@
     "zh/category-conversations.html",
     "zh/category-podcast.html",
     "share/zh/qiut.html",
-    "share/zh/xiat.html",
     "share/zh/beatles.html",
     "share/zh/camp-activity.html",
     "share/zh/huodong.html",
