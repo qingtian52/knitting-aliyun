@@ -852,19 +852,14 @@
       "body": "       The smart campus utilizes Internet of Things (IoT) technology to embed and equip sensors into various objects on campus and connect them universally, forming an \"IoT\" system. This enables real-time interaction between the physical environment and the digital space, achieving comprehensive environmental perception. At the same time, relying on network infrastructure such as gigabit optical networks and 5G, a network environment with both wired and wireless coverage is constructed, supporting free access from multiple terminals and achieving extensive connections among teachers, students, equipment, and educational resources, that is, seamless network interconnection. The smart campus provides a comprehensive intelligent perception environment and a comprehensive information service platform for teachers and students, offering personalized customization services based on roles. \n       By integrating information services based on computer networks into various application and service areas of the school, it realizes interconnection and collaboration, and effective data analysis and application help understand students' conditions and provide personalized services.",
       "sideInfo": "",
       "badge": "",
-      "updatedAt": 1796006888537,
+      "updatedAt": 1796808464166,
       "slug": "smart-campus",
       "category": "commissions",
-      "cover": "/kcms-uploads/203a53c20bb43087-mwx66q5e.png",
+      "cover": "/kcms-uploads/b5d9e01e27147a9c-mxfxcyic.jpg",
       "video": "",
       "heroImages": [
         {
-          "src": "/kcms-uploads/a39345f880c76295-mwx66ul2.png",
-          "capZh": "",
-          "capEn": ""
-        },
-        {
-          "src": "/kcms-uploads/733ae22efcc5bab0-mwx66y7o.png",
+          "src": "/kcms-uploads/c0bca21635de4023-mxfxd45s.png",
           "capZh": "",
           "capEn": ""
         }
