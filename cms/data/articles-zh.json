@@ -572,38 +572,6 @@
       "linkedId": "amwu394zqa6gqda"
     },
     {
-      "id": "amwu3lbq4rokj8p",
-      "createdAt": 1795488663964,
-      "title": "曲线的空间",
-      "body": "有些空间令人记忆深刻，不只是因为它的造型足够特别，更在于尺度与形态、结构、光影与人的体验之间，形成了恰到好处的关系。\t\n曲线，是峻佳设计在商业空间中经常运用的设计语言。它可以是盘旋而上的楼梯、舒展的弧形立面、富有韵律的穹顶，也可以是贯穿空间的流动线条。\n有些空间令人记忆深刻，不只是因为它的造型足够特别，更在于尺度与形态、结构、光影与人的体验之间，形成了恰到好处的关系。\t\n曲线，是峻佳设计在商业空间中经常运用的设计语言。它可以是盘旋而上的楼梯、舒展的弧形立面、富有韵律的穹顶，也可以是贯穿空间的流动线条。\n有些空间令人记忆深刻，不只是因为它的造型足够特别，更在于尺度与形态、结构、光影与人的体验之间，形成了恰到好处的关系。\t\n曲线，是峻佳设计在商业空间中经常运用的设计语言。它可以是盘旋而上的楼梯、舒展的弧形立面、富有韵律的穹顶，也可以是贯穿空间的流动线条。\n有些空间令人记忆深刻，不只是因为它的造型足够特别，更在于尺度与形态、结构、光影与人的体验之间，形成了恰到好处的关系。\t\n曲线，是峻佳设计在商业空间中经常运用的设计语言。它可以是盘旋而上的楼梯、舒展的弧形立面、富有韵律的穹顶，也可以是贯穿空间的流动线条。",
-      "sideInfo": "<h4 style=\"margin-top: 0px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: FrexSansGB, Kreadon, sans-serif;\">艺术家</h4><ul class=\"side-names\" style=\"list-style: none; font-family: FrexSansGB, Kreadon, sans-serif; font-size: 15px;\"><li style=\"line-height: 1.8;\"><span style=\"color: rgb(51, 51, 51); font-family: &quot;PingFang SC&quot;, Arial, sans-serif; font-size: 16px;\"><b>葫芦</b></span></li><li style=\"line-height: 1.8;\">生于1984年， 美国密苏里州</li><li style=\"line-height: 1.8;\">现生活与工作于香港</li></ul><h4 style=\"margin-top: 26px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: FrexSansGB, Kreadon, sans-serif;\">媒介</h4><ul class=\"side-names\" style=\"list-style: none; font-family: FrexSansGB, Kreadon, sans-serif; font-size: 15px;\"><li style=\"line-height: 1.8;\">草坪、定制植物生长灯、铃铛、除草机器人。</li></ul><h4 style=\"margin-top: 26px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: FrexSansGB, Kreadon, sans-serif;\">委任创作</h4><ul class=\"side-names\" style=\"list-style: none; font-family: FrexSansGB, Kreadon, sans-serif; font-size: 15px;\"><li style=\"line-height: 1.8;\">由编圆于2024年委托创作。</li><li style=\"line-height: 1.8;\">由艺术家提供。</li></ul>",
-      "badge": "即将推出",
-      "updatedAt": 1795488770876,
-      "slug": "the-space-of-curves",
-      "category": "exhibitions",
-      "cover": "/kcms-uploads/0d09a1efa5230d9d-mwu3g3u9.png",
-      "video": "",
-      "heroImages": [
-        {
-          "src": "/kcms-uploads/7c4654f739a3fe8e-mwu3g74j.png",
-          "capZh": "画廊",
-          "capEn": "Some spaces are truly memorable not only because of their distinctive shapes,Some spaces are truly memorable not only because of their distinctive shapes,Some spaces are truly memorable not only because of their distinctive shapes"
-        },
-        {
-          "src": "/kcms-uploads/fe5cbd750767862e-mwu3gag4.png",
-          "capZh": "房间",
-          "capEn": "but also because of the perfect balance between scale"
-        }
-      ],
-      "sideCards": [
-        "huodong",
-        "the-hunters-chants"
-      ],
-      "status": "published",
-      "publishedAt": 1795488663964,
-      "linkedId": "amwu3lbq44rtkah"
-    },
-    {
       "id": "amwu3u4ajob2jkn",
       "createdAt": 1795489074236,
       "title": "现代艺术博物馆亮点",
@@ -1637,7 +1605,6 @@
     "zh/having-a-conversation-with-god.html",
     "zh/rain.html",
     "zh/qibaishi.html",
-    "zh/the-space-of-curves.html",
     "zh/hulu.html",
     "zh/gancao.html",
     "zh/peony-flower.html",
@@ -1667,7 +1634,6 @@
     "share/zh/having-a-conversation-with-god.html",
     "share/zh/rain.html",
     "share/zh/qibaishi.html",
-    "share/zh/the-space-of-curves.html",
     "share/zh/hulu.html",
     "share/zh/gancao.html",
     "share/zh/peony-flower.html",
