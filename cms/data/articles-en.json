@@ -694,28 +694,18 @@
       "artist": "",
       "medium": "",
       "source": "",
-      "title": "Licorice",
+      "title": "Surrealism",
       "body": "Licorice is the dried root and rootstock of the plants Glycyrrhiza glabra, Glycyrrhiza uralensis, or Glycyrrhiza australis of the Leguminosae family. It has two types of processed products: raw licorice and roasted licorice. It is harvested in spring and autumn, and the roots and roots without roots are removed and dried to obtain raw licorice; after being honey-roasted, it becomes roasted licorice, which can be used in decoctions, pills, powders, and is a commonly used medicinal food source in clinical practice [4]. Properties and Meridians: It is sweet and neutral in nature; it enters the meridians of heart, lung, spleen, and stomach. This product is non-toxic. Its sweetness can help to promote dampness and relieve abdominal distension. People with excessive dampness, fullness in the abdomen, or edema should not take it alone in large quantities for a long time.",
       "sideInfo": "<h4 style=\"margin-top: 0px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: Kreadon, sans-serif;\">Artist(s)</h4><ul class=\"side-names\" style=\"list-style: none; font-family: Kreadon, sans-serif; font-size: 15px;\"><li style=\"line-height: 1.8;\"><strong>Wu Ziyang</strong></li><li style=\"line-height: 1.8;\">Born 1990, Xuzhou</li><li style=\"line-height: 1.8;\">Lives and works in Hangzhou</li></ul><ul class=\"side-names\" style=\"list-style: none; font-family: Kreadon, sans-serif; font-size: 15px;\"><li style=\"line-height: 1.8;\"><strong>Zhou Zhiyuan</strong></li><li style=\"line-height: 1.8;\">Born 2002, Hangzhou</li><li style=\"line-height: 1.8;\">Lives and works in Shanghai and Hangzhou</li></ul><h4 style=\"margin-top: 26px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: Kreadon, sans-serif;\">Medium</h4><ul class=\"side-names\" style=\"list-style: none; font-family: Kreadon, sans-serif; font-size: 15px;\"><li style=\"line-height: 1.8;\">Cellulose sponge, textile backing 480 × 270 cm.</li></ul><h4 style=\"margin-top: 26px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: Kreadon, sans-serif;\">Credits</h4><ul class=\"side-names\" style=\"list-style: none; font-family: Kreadon, sans-serif; font-size: 15px;\"><li style=\"line-height: 1.8;\">Commissioned by Knitting Circle, 2026.</li><li style=\"line-height: 1.8;\">Courtesy of the artist.</li></ul>",
       "badge": "upcoming",
-      "updatedAt": 1795596883815,
+      "updatedAt": 1796809231093,
       "slug": "gancao",
       "category": "exhibitions",
-      "cover": "/kcms-uploads/b324c35bc55ace88-mwu479xw.png",
+      "cover": "/kcms-uploads/e32bb767baf17d91-mxfxsgir.jpg",
       "video": "",
       "heroImages": [
         {
-          "src": "/kcms-uploads/91b9dd60f6d576bc-mwu47jn5.png",
-          "capZh": "",
-          "capEn": ""
-        },
-        {
-          "src": "/kcms-uploads/bfa5a69c1f641b46-mwu47ly1.jpg",
-          "capZh": "",
-          "capEn": ""
-        },
-        {
-          "src": "/kcms-uploads/82779caaae489115-mwu47osb.png",
+          "src": "/kcms-uploads/f4e536ae155f11c9-mxfxsxm5.png",
           "capZh": "",
           "capEn": ""
         }
@@ -729,7 +719,80 @@
       ],
       "status": "published",
       "publishedAt": 1795489792987,
-      "linkedId": "amwu49ivv6on2ba"
+      "linkedId": "amwu49ivv6on2ba",
+      "exh": {
+        "status": "onview",
+        "startDate": "",
+        "endDate": "",
+        "artists": {
+          "zh": "",
+          "en": "",
+          "show": false,
+          "plural": false
+        },
+        "specialThanks": {
+          "zh": "",
+          "en": "",
+          "show": false,
+          "plural": false
+        },
+        "curators": {
+          "zh": "",
+          "en": "",
+          "show": false,
+          "plural": false
+        },
+        "exhibitionManager": {
+          "zh": "",
+          "en": "",
+          "show": false,
+          "plural": false
+        },
+        "editor": {
+          "zh": "",
+          "en": "",
+          "show": false,
+          "plural": false
+        },
+        "communications": {
+          "zh": "",
+          "en": "",
+          "show": false,
+          "plural": false
+        },
+        "graphicDesign": {
+          "zh": "",
+          "en": "",
+          "show": false,
+          "plural": false
+        },
+        "linting": {
+          "zh": "",
+          "en": "",
+          "show": false,
+          "plural": false
+        },
+        "customFields": [],
+        "others": {
+          "zh": "",
+          "en": "",
+          "show": false,
+          "plural": false
+        },
+        "book": {
+          "url": "",
+          "show": false
+        },
+        "otherSlugs": [
+          "mu-dan",
+          "peony-flower",
+          "hulu"
+        ]
+      },
+      "comm": null,
+      "vid": null,
+      "evt": null,
+      "ed": null
     },
     {
       "id": "amwvwc2c1ec1qa5",
