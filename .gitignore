@@ -1,0 +1,27 @@
+# 依赖
+node_modules/
+
+# 构建产物
+dist/
+
+# 运行时数据（含账号密码，绝不能提交）
+cms/data/users.json
+
+# 系统与临时文件
+Thumbs.db
+.DS_Store
+__r1.jpg
+__r2.jpg
+__tmp_hours.js
+document.body.scrollHeight
+4496752391.txt
+.continue/
+
+# 编辑器
+.vscode/
+.idea/
+*.log
+
+# 说明：kcms-uploads/ 必须提交（Netlify 构建需要这些图片视频）。
+# 若文件过大导致 GitHub 拒绝，可改用 Git LFS：
+#   git lfs track "kcms-uploads/*"

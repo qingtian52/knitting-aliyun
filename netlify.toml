@@ -1,0 +1,19 @@
+[build]
+  command = "node netlify-build.js"
+  publish = "dist"
+
+# 静态站点，无需 Node 函数
+[build.environment]
+  NODE_VERSION = "20"
+
+# 目录索引
+[[redirects]]
+  from = "/zh"
+  to = "/zh/index.html"
+  status = 200
+
+# 后台源码目录绝不应被访问（构建时已排除，这里再兜底）
+[[redirects]]
+  from = "/cms/*"
+  to = "/404.html"
+  status = 404

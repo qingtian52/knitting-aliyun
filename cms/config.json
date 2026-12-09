@@ -1,0 +1,10 @@
+{
+  "port": 8688,
+  "siteBase": "",
+  "syncGit": false,
+  "gitRemote": "origin",
+  "gitBranch": "main",
+  "translateUrl": "",
+  "translateKey": "",
+  "translateModel": "gpt-4o-mini"
+}

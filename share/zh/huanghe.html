@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>泰河尔雅 | Knitting Circle</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Kreadon",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#111;background:#fff;font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.pv-ctrl{position:fixed;right:24px;top:24px;z-index:99;display:block}
+.pv-ctrl a{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid #111;background:#fff;color:#111;text-decoration:none;font-family:inherit;font-size:12px;letter-spacing:.04em;line-height:1;box-shadow:0 4px 16px rgba(0,0,0,.06);transition:background .18s,color .18s}
+.pv-ctrl a:hover{background:#111;color:#fff}
+.pv-wrap{max-width:1340px;margin:0 auto;padding:90px 48px 120px}
+.pv-grid{display:grid;grid-template-columns:198px minmax(0,1fr) 300px;column-gap:30px;row-gap:0;align-items:start}
+.pv-rail{grid-column:1;display:flex;align-items:center;gap:0;padding-top:14px}
+.pv-rail .rl{display:inline-block;font-size:14px;letter-spacing:.02em;white-space:nowrap;padding-right:12px}
+.pv-rail .line{position:relative;flex:1;height:2px;background:#111;margin-right:8px}
+.pv-rail .line::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#111}
+.pv-main{grid-column:2;min-width:0}
+.pv-side{grid-column:3;display:flex;flex-direction:column;gap:34px}
+.pv-title-row{display:flex;align-items:center;gap:24px}
+h1{font-size:clamp(38px,4.6vw,64px);line-height:1.04;font-weight:700}
+.pv-leader{flex:1;height:2px;background:#111;position:relative}
+.pv-leader::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#111}
+.pv-meta{margin:14px 0 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#888}
+.pv-hero{margin:34px 0 0}
+.pv-hero-media{width:100%;display:block;background:#000}
+video.pv-hero-media{max-width:100%}
+.pv-carousel{line-height:0}
+.pv-carousel img{cursor:pointer}
+.pv-hero-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 2px 0;margin-bottom:4px}
+.pv-hero-meta .pv-hero-cap{margin:0}
+.pv-hero-more{border:0;background:none;padding:0;font-family:inherit;font-size:20px;line-height:1;color:#111;cursor:pointer}
+iframe.pv-hero-media{aspect-ratio:16/9;border:0}
+iframe.pv-hero-embed{aspect-ratio:auto;height:180px}
+.pv-hero-cap{margin-top:8px;font-size:12px;color:#888}
+.pv-listen{margin-top:10px;font-size:13px;letter-spacing:.06em}
+.pv-listen a{color:#111;text-decoration:underline;text-underline-offset:4px}
+.pv-cols{display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:56px;margin-top:38px;align-items:start}
+.pv-cols.pv-cols--single{grid-template-columns:1fr}
+.pv-cols.pv-cols--single .pv-details{grid-column:1;margin-top:0}
+.pv-body p{margin-bottom:1.2em;line-height:1.9}
+.kc-artist-bio{margin-top:40px}
+.kc-artist-bio-title{font-size:15px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:0 0 12px}
+.kc-artist-bio p{margin-bottom:1.2em}
+.pv-details{grid-column:2}
+.side-text h4{font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin:26px 0 10px;font-weight:700}
+.side-text h4:first-child{margin-top:0}
+.side-text ul{list-style:none}
+.side-text li{line-height:1.8}
+.pv-side-card,.pv-other-card{display:block;text-decoration:none;color:inherit}
+.pv--preview .pv-side-card,.pv--preview .pv-other-card{cursor:default}
+.pv-sc-img,.pv-oc-img{display:block;background:#ececec;overflow:hidden}
+.pv-sc-img img,.pv-oc-img img{width:100%;display:block}
+.pv-oc-img{aspect-ratio:4/3}
+.pv-oc-img img{height:100%;object-fit:cover}
+.pv-sc-title,.pv-oc-title{display:block;font-size:20px;font-weight:700;text-transform:uppercase;line-height:1.25;margin-top:10px}
+.pv-sc-cat,.pv-oc-sub{display:block;font-size:15px;color:#888;text-transform:uppercase;margin-top:2px}
+.pv-others{display:grid;grid-template-columns:198px minmax(0,1fr);column-gap:0;margin-top:90px}
+.pv-orail{display:flex;align-items:center;justify-content:flex-end}
+.pv-orail .rl{font-size:15px;letter-spacing:1.5px;line-height:1.5;white-space:nowrap;padding-right:14px}
+.pv-orail .line{position:relative;flex:0 0 56px;height:2px;background:#111}
+.pv-orail .line::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#111}
+.pv-ocontent{border-top:2px solid #111;padding-top:32px;min-width:0}
+.pv-others .pv-ogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.pv-others .pv-oc-title{font-size:30px;line-height:1.2;margin-top:14px}
+.pv-others .pv-oc-sub{font-size:20px;margin-top:0}
+.btn{display:block;width:100%;text-align:center;border:1px solid #111;padding:14px 20px;margin-top:48px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#111;text-decoration:none;background:#fff;cursor:pointer}
+.btn:hover{background:#111;color:#fff}
+@media(max-width:1100px){.pv-grid{grid-template-columns:1fr}.pv-rail{display:none}.pv-main,.pv-side{grid-column:1}.pv-side{flex-direction:row;overflow:auto;margin-top:36px}.pv-cols{grid-template-columns:1fr}.pv-details{grid-column:1;margin-top:34px}.pv-others{grid-template-columns:1fr}.pv-orail{display:none}}
+@media(max-width:720px){.pv-wrap{padding:50px 20px 90px}.pv-others .pv-ogrid{grid-template-columns:1fr}.pv-title-row{flex-wrap:wrap;padding-right:52px}.pv-ctrl{right:14px;top:14px}.pv-ctrl a{width:40px;height:40px}}
+</style>
+</head>
+<body>
+<div class="pv-wrap">
+  <div class="pv-grid">
+    <aside class="pv-rail"><span class="rl">观看</span><span class="line"></span></aside>
+    <div class="pv-main">
+      <div class="pv-title-row"><h1>泰河尔雅</h1><span class="pv-leader"></span></div>
+      <p class="pv-meta">2026年12月11日</p>
+      <div class="pv-hero"><iframe class="pv-hero-media" src="https://player.vimeo.com/video/1253464091?autoplay=1&amp;muted=1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe><p class="pv-hero-cap" id="pv-hero-cap">泰河尔雅</p></div>
+      <div class="pv-cols">
+        <div class="pv-body"><p>黄河在秦汉以前专称“河”，有时为了表示至高的地位，也称“大河”“泰河”，其他河流则称为“川”或为“水”。《诗经》是反映西周至春秋中叶（公元前十一世纪至前六世纪）十五国社会生活面貌的诗歌总集，这十五国几乎都处于今天黄河的中游区域。其中的“关关雎鸠，在河之洲”“新台有泚，河水弥弥”“绵绵葛藟，在河之浒”等等，描述的都是黄河。春秋时期的《左传》、战国或两汉的《尔雅》也称黄河为“河”，战国至汉代初期的《山海经》称黄河为“河水”。西汉武帝时期的《史记》，没有“黄河”的称谓，而称黄河为“大河”。</p>
+            <p>黄河之“黄”，实为泥沙。古籍有载：“黄河斗水，泥居其七”，而泥沙九成来自黄土高原。其浊，最早出现在周代，与周人在泾河流域开展农业大开发密切相关。春秋时期，随着生产力的发展，铁制农具逐渐在农业生产中占主导地位，加快了对黄土高原的开发，对自然生态环境影响巨大，所以才有了《左传》中的“俟河之清，人寿几何”，意思是人的寿命很短，等待黄河变清是不可能的，说明在春秋战国时黄河已经开始变得混浊。到了两汉时期，黄河已经非常混浊了，人们称之为“浊河”。</p></div>
+        <div class="pv-details">          <div class="side-text">
+            <h4>作者</h4>
+            <ul class="side-names">
+              <li><strong>青藏高原巴颜喀拉山北麓</strong></li>
+              <li>中国第二长河</li>
+              <li>中华民族母亲河</li>
+              <li>发源于青藏高原巴颜喀拉山北麓</li>
+            </ul>
+
+            <h4>特别致谢</h4>
+            <ul class="side-names">
+              <li>青海</li>
+              <li>四川</li>
+              <li>甘肃</li>
+              <li>宁夏</li>
+              <li>内蒙古</li>
+              <li>山西</li>
+            </ul>
+
+            <ul class="side-names side-others">
+              <li>黄河</li>
+              <li>是中国第二长河</li>
+              <li>中华民族母亲河</li>
+              <li>发源于青藏高原巴颜喀拉山北麓</li>
+              <li>流经青海</li>
+              <li>四川</li>
+              <li>甘肃</li>
+              <li>宁夏</li>
+              <li>内蒙古</li>
+              <li>山西</li>
+              <li>陕西</li>
+              <li>河南</li>
+              <li>山东9省（区）</li>
+              <li>在山东东营注入渤海。</li>
+            </ul>
+          </div></div>
+      </div>
+      
+    </div>
+    <aside class="pv-side"><a class="pv-side-card" href="/zh/camp-activity.html"><span class="pv-sc-img"><img src="/kcms-uploads/63336c5fd64ddb41-mworj4to.png" alt="秋令营活动" loading="lazy"></span><span class="pv-sc-title">秋令营活动</span><span class="pv-sc-cat">活动</span></a>
+<a class="pv-side-card" href="/zh/italian-renaissance.html"><span class="pv-sc-img"><img src="/kcms-uploads/f62042ad3aee2a0f-mwxb8ttd.png" alt="意大利文艺复兴活动" loading="lazy"></span><span class="pv-sc-title">意大利文艺复兴活动</span><span class="pv-sc-cat">活动</span></a></aside>
+  </div>
+  <section class="pv-others">
+    <aside class="pv-orail" aria-hidden="true"><span class="rl">其他观看</span><span class="line"></span></aside>
+    <div class="pv-ocontent"><div class="pv-ogrid"><a class="pv-other-card" href="/zh/mona-lisa.html"><span class="pv-oc-img"><img src="/kcms-uploads/fe8d19af88b75921-mwxaypsw.png" alt="蒙娜丽莎" loading="lazy"></span><span class="pv-oc-title">蒙娜丽莎</span><span class="pv-oc-sub">2026年11月28日</span></a>
+<a class="pv-other-card" href="/zh/vblender.html"><span class="pv-oc-img"><img src="/kcms-uploads/109290916ef98ce6-mwvw85gk.png" alt="Blender工作流程演示" loading="lazy"></span><span class="pv-oc-title">Blender工作流程演示</span><span class="pv-oc-sub">等待上映</span></a></div></div>
+  </section>
+</div>
+<div class="pv-ctrl"><a href="/share/en/huanghe.html" aria-label="Switch to English">EN</a></div>
+
+</body>
+</html>

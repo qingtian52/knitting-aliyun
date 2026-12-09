@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>自我沟通 | Knitting Circle</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Kreadon",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#111;background:#fff;font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.pv-ctrl{position:fixed;right:24px;top:24px;z-index:99;display:block}
+.pv-ctrl a{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid #111;background:#fff;color:#111;text-decoration:none;font-family:inherit;font-size:12px;letter-spacing:.04em;line-height:1;box-shadow:0 4px 16px rgba(0,0,0,.06);transition:background .18s,color .18s}
+.pv-ctrl a:hover{background:#111;color:#fff}
+.pv-wrap{max-width:1340px;margin:0 auto;padding:90px 48px 120px}
+.pv-grid{display:grid;grid-template-columns:198px minmax(0,1fr) 300px;column-gap:30px;row-gap:0;align-items:start}
+.pv-rail{grid-column:1;display:flex;align-items:center;gap:0;padding-top:14px}
+.pv-rail .rl{display:inline-block;font-size:14px;letter-spacing:.02em;white-space:nowrap;padding-right:12px}
+.pv-rail .line{position:relative;flex:1;height:2px;background:#111;margin-right:8px}
+.pv-rail .line::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#111}
+.pv-main{grid-column:2;min-width:0}
+.pv-side{grid-column:3;display:flex;flex-direction:column;gap:34px}
+.pv-title-row{display:flex;align-items:center;gap:24px}
+h1{font-size:clamp(38px,4.6vw,64px);line-height:1.04;font-weight:700}
+.pv-leader{flex:1;height:2px;background:#111;position:relative}
+.pv-leader::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#111}
+.pv-meta{margin:14px 0 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#888}
+.pv-hero{margin:34px 0 0}
+.pv-hero-media{width:100%;display:block;background:#000}
+video.pv-hero-media{max-width:100%}
+.pv-carousel{line-height:0}
+.pv-carousel img{cursor:pointer}
+.pv-hero-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 2px 0;margin-bottom:4px}
+.pv-hero-meta .pv-hero-cap{margin:0}
+.pv-hero-more{border:0;background:none;padding:0;font-family:inherit;font-size:20px;line-height:1;color:#111;cursor:pointer}
+iframe.pv-hero-media{aspect-ratio:16/9;border:0}
+iframe.pv-hero-embed{aspect-ratio:auto;height:180px}
+.pv-hero-cap{margin-top:8px;font-size:12px;color:#888}
+.pv-listen{margin-top:10px;font-size:13px;letter-spacing:.06em}
+.pv-listen a{color:#111;text-decoration:underline;text-underline-offset:4px}
+.pv-cols{display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:56px;margin-top:38px;align-items:start}
+.pv-cols.pv-cols--single{grid-template-columns:1fr}
+.pv-cols.pv-cols--single .pv-details{grid-column:1;margin-top:0}
+.pv-body p{margin-bottom:1.2em;line-height:1.9}
+.kc-artist-bio{margin-top:40px}
+.kc-artist-bio-title{font-size:15px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:0 0 12px}
+.kc-artist-bio p{margin-bottom:1.2em}
+.pv-details{grid-column:2}
+.side-text h4{font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin:26px 0 10px;font-weight:700}
+.side-text h4:first-child{margin-top:0}
+.side-text ul{list-style:none}
+.side-text li{line-height:1.8}
+.pv-side-card,.pv-other-card{display:block;text-decoration:none;color:inherit}
+.pv--preview .pv-side-card,.pv--preview .pv-other-card{cursor:default}
+.pv-sc-img,.pv-oc-img{display:block;background:#ececec;overflow:hidden}
+.pv-sc-img img,.pv-oc-img img{width:100%;display:block}
+.pv-oc-img{aspect-ratio:4/3}
+.pv-oc-img img{height:100%;object-fit:cover}
+.pv-sc-title,.pv-oc-title{display:block;font-size:20px;font-weight:700;text-transform:uppercase;line-height:1.25;margin-top:10px}
+.pv-sc-cat,.pv-oc-sub{display:block;font-size:15px;color:#888;text-transform:uppercase;margin-top:2px}
+.pv-others{display:grid;grid-template-columns:198px minmax(0,1fr);column-gap:0;margin-top:90px}
+.pv-orail{display:flex;align-items:center;justify-content:flex-end}
+.pv-orail .rl{font-size:15px;letter-spacing:1.5px;line-height:1.5;white-space:nowrap;padding-right:14px}
+.pv-orail .line{position:relative;flex:0 0 56px;height:2px;background:#111}
+.pv-orail .line::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#111}
+.pv-ocontent{border-top:2px solid #111;padding-top:32px;min-width:0}
+.pv-others .pv-ogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.pv-others .pv-oc-title{font-size:30px;line-height:1.2;margin-top:14px}
+.pv-others .pv-oc-sub{font-size:20px;margin-top:0}
+.btn{display:block;width:100%;text-align:center;border:1px solid #111;padding:14px 20px;margin-top:48px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#111;text-decoration:none;background:#fff;cursor:pointer}
+.btn:hover{background:#111;color:#fff}
+@media(max-width:1100px){.pv-grid{grid-template-columns:1fr}.pv-rail{display:none}.pv-main,.pv-side{grid-column:1}.pv-side{flex-direction:row;overflow:auto;margin-top:36px}.pv-cols{grid-template-columns:1fr}.pv-details{grid-column:1;margin-top:34px}.pv-others{grid-template-columns:1fr}.pv-orail{display:none}}
+@media(max-width:720px){.pv-wrap{padding:50px 20px 90px}.pv-others .pv-ogrid{grid-template-columns:1fr}.pv-title-row{flex-wrap:wrap;padding-right:52px}.pv-ctrl{right:14px;top:14px}.pv-ctrl a{width:40px;height:40px}}
+</style>
+</head>
+<body>
+<div class="pv-wrap">
+  <div class="pv-grid">
+    <aside class="pv-rail"><span class="rl">对话</span><span class="line"></span></aside>
+    <div class="pv-main">
+      <div class="pv-title-row"><h1>自我沟通</h1><span class="pv-leader"></span></div>
+      <p class="pv-meta">2026年11月25日</p>
+      <div class="pv-hero"><div class="pv-carousel"><img class="pv-hero-media" id="pv-hero-img" src="/kcms-uploads/c48ced89a7089bbb-mwybum1y.png" alt="自我沟通"></div><div class="pv-hero-meta"><span class="pv-hero-cap" id="pv-hero-cap"></span><button type="button" class="pv-hero-more" id="pv-hero-more" aria-label="下一张">&#8594;</button></div></div>
+      <div class="pv-cols">
+        <div class="pv-body"><p>自我对话是一种普遍且自然的心理活动，被视为头脑中持续运行的“后台脚本”，对于自我认知、情绪管理、问题解决和决策质量至关重要。依照弗洛伊德的看法，本我深藏于潜意识当中，代表着人们最原始最本能的欲望和诉求，遵循‘快乐原则’；超我代表纯净的理想与高尚的道德情操，遵循‘理想’原则；自我则是在本我的冲动与现实条件的冲突中发展而来，遵循‘现实’原则。王阳明曾言：‘满街皆圣人’，其实，我们每个人心中都有良知与善心，也就是‘超我’的力量。当今社会提供给了我们提升自己的优越的条件与广阔的平台，社会整体文明程度的提高使得‘超我’部分快速发展，标准愈发变高，而规则意识的增强在一定程度上压抑着‘本我’的欲望满足，导致自我承受强烈的落差，进而引发一些心理问题，凸显了健康自我沟通的重要性。</p></div>
+        <div class="pv-details">          <div class="side-text">
+            <h4>参与者</h4>
+            <ul class="side-names">
+              <li><strong>卡尔·荣格</strong></li>
+              <li>生于瑞士图尔高州</li>
+              <li>瑞士心理学家/精神病医生和精神分析家</li>
+              <li>分析心理学创始人。</li>
+            </ul>
+
+            <h4>特别致谢</h4>
+            <ul class="side-names">
+              <li>西格蒙德·弗洛伊德</li>
+            </ul>
+
+            <h4>歌德奖</h4>
+            <ul class="side-names">
+              <li>1936年成为英国皇家学会会员。1938年奥地利被德国侵占，赴英国避难，次年于伦敦逝世。</li>
+            </ul>
+          </div></div>
+      </div>
+      
+    </div>
+    <aside class="pv-side"><a class="pv-side-card" href="/zh/smart-campus.html"><span class="pv-sc-img"><img src="/kcms-uploads/203a53c20bb43087-mwx66q5e.png" alt="智慧校园" loading="lazy"></span><span class="pv-sc-title">智慧校园</span><span class="pv-sc-cat">委任创作</span></a>
+<a class="pv-side-card" href="/zh/little-prince.html"><span class="pv-sc-img"><img src="/kcms-uploads/1a12d620ac5dbc94-mwyb5wic.png" alt="小王子" loading="lazy"></span><span class="pv-sc-title">小王子</span><span class="pv-sc-cat">阅读</span></a></aside>
+  </div>
+  <section class="pv-others">
+    <aside class="pv-orail" aria-hidden="true"><span class="rl">其他对话</span><span class="line"></span></aside>
+    <div class="pv-ocontent"><div class="pv-ogrid"><a class="pv-other-card" href="/zh/having-a-conversation-with-god.html"><span class="pv-oc-img"><img src="/kcms-uploads/5ea134cfb46f367e-mwslr2d7.png" alt="与神对话" loading="lazy"></span><span class="pv-oc-title">与神对话</span><span class="pv-oc-sub">11月6日.周三</span></a>
+<a class="pv-other-card" href="/zh/baidu.html"><span class="pv-oc-img"><img src="/kcms-uploads/f7960f397ef8f2da-mwor5pg3.png" alt="百度 AI 智能汽车，强未来感金属空间" loading="lazy"></span><span class="pv-oc-title">百度 AI 智能汽车，强未来感金属空间</span><span class="pv-oc-sub">正在展出</span></a></div></div>
+  </section>
+</div>
+<div class="pv-ctrl"><a href="/share/en/self-communication.html" aria-label="Switch to English">EN</a></div>
+<script>
+(function(){
+  var slides = [{"src":"/kcms-uploads/c48ced89a7089bbb-mwybum1y.png","cap":""},{"src":"/kcms-uploads/2455a6e5bb5ab4b4-mwybuood.png","cap":""},{"src":"/kcms-uploads/96aed7079ec6a1b1-mwybusdg.png","cap":""}];
+  var i = 0, img = document.getElementById("pv-hero-img"), cap = document.getElementById("pv-hero-cap");
+  if (!img) return;
+  function show(n){
+    i = (n + slides.length) % slides.length;
+    img.src = slides[i].src;
+    img.alt = String(slides[i].cap || "").replace(/<[^>]+>/g, "") || "自我沟通";
+    if (cap) cap.textContent = slides[i].cap;
+  }
+  img.addEventListener("click", function(){ show(i + 1); });
+  var more = document.getElementById("pv-hero-more");
+  if (more) more.addEventListener("click", function(){ show(i + 1); });
+})();
+</script>
+</body>
+</html>

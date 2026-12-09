@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The exhibits of Qi Baishi | Knitting Circle</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Kreadon",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#111;background:#fff;font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.pv-ctrl{position:fixed;right:24px;top:24px;z-index:99;display:block}
+.pv-ctrl a{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid #111;background:#fff;color:#111;text-decoration:none;font-family:inherit;font-size:12px;letter-spacing:.04em;line-height:1;box-shadow:0 4px 16px rgba(0,0,0,.06);transition:background .18s,color .18s}
+.pv-ctrl a:hover{background:#111;color:#fff}
+.pv-wrap{max-width:1340px;margin:0 auto;padding:90px 48px 120px}
+.pv-grid{display:grid;grid-template-columns:198px minmax(0,1fr) 300px;column-gap:30px;row-gap:0;align-items:start}
+.pv-rail{grid-column:1;display:flex;align-items:center;gap:0;padding-top:14px}
+.pv-rail .rl{display:inline-block;font-size:14px;letter-spacing:.02em;white-space:nowrap;padding-right:12px}
+.pv-rail .line{position:relative;flex:1;height:2px;background:#111;margin-right:8px}
+.pv-rail .line::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#111}
+.pv-main{grid-column:2;min-width:0}
+.pv-side{grid-column:3;display:flex;flex-direction:column;gap:34px}
+.pv-title-row{display:flex;align-items:center;gap:24px}
+h1{font-size:clamp(38px,4.6vw,64px);line-height:1.04;font-weight:700}
+.pv-leader{flex:1;height:2px;background:#111;position:relative}
+.pv-leader::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#111}
+.pv-meta{margin:14px 0 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#888}
+.pv-hero{margin:34px 0 0}
+.pv-hero-media{width:100%;display:block;background:#000}
+video.pv-hero-media{max-width:100%}
+.pv-carousel{line-height:0}
+.pv-carousel img{cursor:pointer}
+.pv-hero-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 2px 0;margin-bottom:4px}
+.pv-hero-meta .pv-hero-cap{margin:0}
+.pv-hero-more{border:0;background:none;padding:0;font-family:inherit;font-size:20px;line-height:1;color:#111;cursor:pointer}
+iframe.pv-hero-media{aspect-ratio:16/9;border:0}
+iframe.pv-hero-embed{aspect-ratio:auto;height:180px}
+.pv-hero-cap{margin-top:8px;font-size:12px;color:#888}
+.pv-listen{margin-top:10px;font-size:13px;letter-spacing:.06em}
+.pv-listen a{color:#111;text-decoration:underline;text-underline-offset:4px}
+.pv-cols{display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:56px;margin-top:38px;align-items:start}
+.pv-cols.pv-cols--single{grid-template-columns:1fr}
+.pv-cols.pv-cols--single .pv-details{grid-column:1;margin-top:0}
+.pv-body p{margin-bottom:1.2em;line-height:1.9}
+.kc-artist-bio{margin-top:40px}
+.kc-artist-bio-title{font-size:15px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:0 0 12px}
+.kc-artist-bio p{margin-bottom:1.2em}
+.pv-details{grid-column:2}
+.side-text h4{font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin:26px 0 10px;font-weight:700}
+.side-text h4:first-child{margin-top:0}
+.side-text ul{list-style:none}
+.side-text li{line-height:1.8}
+.pv-side-card,.pv-other-card{display:block;text-decoration:none;color:inherit}
+.pv--preview .pv-side-card,.pv--preview .pv-other-card{cursor:default}
+.pv-sc-img,.pv-oc-img{display:block;background:#ececec;overflow:hidden}
+.pv-sc-img img,.pv-oc-img img{width:100%;display:block}
+.pv-oc-img{aspect-ratio:4/3}
+.pv-oc-img img{height:100%;object-fit:cover}
+.pv-sc-title,.pv-oc-title{display:block;font-size:20px;font-weight:700;text-transform:uppercase;line-height:1.25;margin-top:10px}
+.pv-sc-cat,.pv-oc-sub{display:block;font-size:15px;color:#888;text-transform:uppercase;margin-top:2px}
+.pv-others{display:grid;grid-template-columns:198px minmax(0,1fr);column-gap:0;margin-top:90px}
+.pv-orail{display:flex;align-items:center;justify-content:flex-end}
+.pv-orail .rl{font-size:15px;letter-spacing:1.5px;line-height:1.5;white-space:nowrap;padding-right:14px}
+.pv-orail .line{position:relative;flex:0 0 56px;height:2px;background:#111}
+.pv-orail .line::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#111}
+.pv-ocontent{border-top:2px solid #111;padding-top:32px;min-width:0}
+.pv-others .pv-ogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.pv-others .pv-oc-title{font-size:30px;line-height:1.2;margin-top:14px}
+.pv-others .pv-oc-sub{font-size:20px;margin-top:0}
+.btn{display:block;width:100%;text-align:center;border:1px solid #111;padding:14px 20px;margin-top:48px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#111;text-decoration:none;background:#fff;cursor:pointer}
+.btn:hover{background:#111;color:#fff}
+@media(max-width:1100px){.pv-grid{grid-template-columns:1fr}.pv-rail{display:none}.pv-main,.pv-side{grid-column:1}.pv-side{flex-direction:row;overflow:auto;margin-top:36px}.pv-cols{grid-template-columns:1fr}.pv-details{grid-column:1;margin-top:34px}.pv-others{grid-template-columns:1fr}.pv-orail{display:none}}
+@media(max-width:720px){.pv-wrap{padding:50px 20px 90px}.pv-others .pv-ogrid{grid-template-columns:1fr}.pv-title-row{flex-wrap:wrap;padding-right:52px}.pv-ctrl{right:14px;top:14px}.pv-ctrl a{width:40px;height:40px}}
+</style>
+</head>
+<body>
+<div class="pv-wrap">
+  <div class="pv-grid">
+    <aside class="pv-rail"><span class="rl">Exhibition</span><span class="line"></span></aside>
+    <div class="pv-main">
+      <div class="pv-title-row"><h1>The exhibits of Qi Baishi</h1><span class="pv-leader"></span></div>
+      <p class="pv-meta">Waiting for release</p>
+      <div class="pv-hero"><div class="pv-carousel"><img class="pv-hero-media" id="pv-hero-img" src="/kcms-uploads/9775ee46509a6d17-mwu32e1i.png" alt="The exhibits of Qi Baishi"></div><div class="pv-hero-meta"><span class="pv-hero-cap" id="pv-hero-cap"></span><button type="button" class="pv-hero-more" id="pv-hero-more" aria-label="Next image">&#8594;</button></div></div>
+      <div class="pv-cols">
+        <div class="pv-body"><p>In 1870, my grandfather Zhou Yufu began to study and practice painting. In 1877, he became an apprentice carpenter and the following year he switched to learning carved woodwork.</p>
+            <p>In 1878, he studied carved woodwork under Zhou Shimei and practiced flower and bird, as well as figure paintings using the incomplete version of &quot;Jiezi Yuan Hua Pu&quot;.</p>
+            <p>In 1881, after completing his apprenticeship, he continued to travel around with his master making carved wooden objects. In 1888, he gave up carving and began to study painting, studying under scholars such as Xiao Xianggai, Wen Shaoke, Hu Qin'uan, and Tan Pu.</p></div>
+        <div class="pv-details"></div>
+      </div>
+      
+    </div>
+    <aside class="pv-side"><a class="pv-side-card" href="/camp-activity.html"><span class="pv-sc-img"><img src="/kcms-uploads/63336c5fd64ddb41-mworj4to.png" alt="Autumn Camp Activity" loading="lazy"></span><span class="pv-sc-title">Autumn Camp Activity</span><span class="pv-sc-cat">Events</span></a></aside>
+  </div>
+  <section class="pv-others">
+    <aside class="pv-orail" aria-hidden="true"><span class="rl">OTHER<br>EXHIBITIONS</span><span class="line"></span></aside>
+    <div class="pv-ocontent"><div class="pv-ogrid"><a class="pv-other-card" href="/affective-machine.html"><span class="pv-oc-img"><img src="/assets/images/affective-machine.png" alt="Affective Machine" loading="lazy"></span><span class="pv-oc-title">Affective Machine</span><span class="pv-oc-sub">On View</span></a>
+<a class="pv-other-card" href="/the-space-of-curves.html"><span class="pv-oc-img"><img src="/kcms-uploads/0d09a1efa5230d9d-mwu3g3u9.png" alt="The space of curves" loading="lazy"></span><span class="pv-oc-title">The space of curves</span><span class="pv-oc-sub">Coming soon</span></a>
+<a class="pv-other-card" href="/hulu.html"><span class="pv-oc-img"><img src="/kcms-uploads/390badff86b8b659-mwu3qam8.png" alt="hulu" loading="lazy"></span><span class="pv-oc-title">hulu</span><span class="pv-oc-sub">Coming soon</span></a></div></div>
+  </section>
+</div>
+<div class="pv-ctrl"><a href="/share/zh/qibaishi.html" aria-label="切换到中文">中</a></div>
+<script>
+(function(){
+  var slides = [{"src":"/kcms-uploads/9775ee46509a6d17-mwu32e1i.png","cap":""},{"src":"/kcms-uploads/fe4bd4530752b650-mwu32h30.png","cap":"Taken in 1870"},{"src":"/kcms-uploads/482097bfe0f498f4-mwu32jf7.png","cap":"In 1824, an ink painting"}];
+  var i = 0, img = document.getElementById("pv-hero-img"), cap = document.getElementById("pv-hero-cap");
+  if (!img) return;
+  function show(n){
+    i = (n + slides.length) % slides.length;
+    img.src = slides[i].src;
+    img.alt = String(slides[i].cap || "").replace(/<[^>]+>/g, "") || "The exhibits of Qi Baishi";
+    if (cap) cap.textContent = slides[i].cap;
+  }
+  img.addEventListener("click", function(){ show(i + 1); });
+  var more = document.getElementById("pv-hero-more");
+  if (more) more.addEventListener("click", function(){ show(i + 1); });
+})();
+</script>
+</body>
+</html>

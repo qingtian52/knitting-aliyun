@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blender工作流程演示 | Knitting Circle</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"Kreadon",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;color:#111;background:#fff;font-size:15px;line-height:1.8;-webkit-font-smoothing:antialiased}
+.pv-ctrl{position:fixed;right:24px;top:24px;z-index:99;display:block}
+.pv-ctrl a{display:flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:50%;border:1px solid #111;background:#fff;color:#111;text-decoration:none;font-family:inherit;font-size:12px;letter-spacing:.04em;line-height:1;box-shadow:0 4px 16px rgba(0,0,0,.06);transition:background .18s,color .18s}
+.pv-ctrl a:hover{background:#111;color:#fff}
+.pv-wrap{max-width:1340px;margin:0 auto;padding:90px 48px 120px}
+.pv-grid{display:grid;grid-template-columns:198px minmax(0,1fr) 300px;column-gap:30px;row-gap:0;align-items:start}
+.pv-rail{grid-column:1;display:flex;align-items:center;gap:0;padding-top:14px}
+.pv-rail .rl{display:inline-block;font-size:14px;letter-spacing:.02em;white-space:nowrap;padding-right:12px}
+.pv-rail .line{position:relative;flex:1;height:2px;background:#111;margin-right:8px}
+.pv-rail .line::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#111}
+.pv-main{grid-column:2;min-width:0}
+.pv-side{grid-column:3;display:flex;flex-direction:column;gap:34px}
+.pv-title-row{display:flex;align-items:center;gap:24px}
+h1{font-size:clamp(38px,4.6vw,64px);line-height:1.04;font-weight:700}
+.pv-leader{flex:1;height:2px;background:#111;position:relative}
+.pv-leader::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#111}
+.pv-meta{margin:14px 0 0;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:#888}
+.pv-hero{margin:34px 0 0}
+.pv-hero-media{width:100%;display:block;background:#000}
+video.pv-hero-media{max-width:100%}
+.pv-carousel{line-height:0}
+.pv-carousel img{cursor:pointer}
+.pv-hero-meta{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:14px 2px 0;margin-bottom:4px}
+.pv-hero-meta .pv-hero-cap{margin:0}
+.pv-hero-more{border:0;background:none;padding:0;font-family:inherit;font-size:20px;line-height:1;color:#111;cursor:pointer}
+iframe.pv-hero-media{aspect-ratio:16/9;border:0}
+iframe.pv-hero-embed{aspect-ratio:auto;height:180px}
+.pv-hero-cap{margin-top:8px;font-size:12px;color:#888}
+.pv-listen{margin-top:10px;font-size:13px;letter-spacing:.06em}
+.pv-listen a{color:#111;text-decoration:underline;text-underline-offset:4px}
+.pv-cols{display:grid;grid-template-columns:minmax(0,1fr) 240px;column-gap:56px;margin-top:38px;align-items:start}
+.pv-cols.pv-cols--single{grid-template-columns:1fr}
+.pv-cols.pv-cols--single .pv-details{grid-column:1;margin-top:0}
+.pv-body p{margin-bottom:1.2em;line-height:1.9}
+.kc-artist-bio{margin-top:40px}
+.kc-artist-bio-title{font-size:15px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin:0 0 12px}
+.kc-artist-bio p{margin-bottom:1.2em}
+.pv-details{grid-column:2}
+.side-text h4{font-size:15px;letter-spacing:.1em;text-transform:uppercase;margin:26px 0 10px;font-weight:700}
+.side-text h4:first-child{margin-top:0}
+.side-text ul{list-style:none}
+.side-text li{line-height:1.8}
+.pv-side-card,.pv-other-card{display:block;text-decoration:none;color:inherit}
+.pv--preview .pv-side-card,.pv--preview .pv-other-card{cursor:default}
+.pv-sc-img,.pv-oc-img{display:block;background:#ececec;overflow:hidden}
+.pv-sc-img img,.pv-oc-img img{width:100%;display:block}
+.pv-oc-img{aspect-ratio:4/3}
+.pv-oc-img img{height:100%;object-fit:cover}
+.pv-sc-title,.pv-oc-title{display:block;font-size:20px;font-weight:700;text-transform:uppercase;line-height:1.25;margin-top:10px}
+.pv-sc-cat,.pv-oc-sub{display:block;font-size:15px;color:#888;text-transform:uppercase;margin-top:2px}
+.pv-others{display:grid;grid-template-columns:198px minmax(0,1fr);column-gap:0;margin-top:90px}
+.pv-orail{display:flex;align-items:center;justify-content:flex-end}
+.pv-orail .rl{font-size:15px;letter-spacing:1.5px;line-height:1.5;white-space:nowrap;padding-right:14px}
+.pv-orail .line{position:relative;flex:0 0 56px;height:2px;background:#111}
+.pv-orail .line::after{content:"";position:absolute;right:-5px;top:-4px;width:10px;height:10px;border-radius:50%;background:#111}
+.pv-ocontent{border-top:2px solid #111;padding-top:32px;min-width:0}
+.pv-others .pv-ogrid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.pv-others .pv-oc-title{font-size:30px;line-height:1.2;margin-top:14px}
+.pv-others .pv-oc-sub{font-size:20px;margin-top:0}
+.btn{display:block;width:100%;text-align:center;border:1px solid #111;padding:14px 20px;margin-top:48px;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:#111;text-decoration:none;background:#fff;cursor:pointer}
+.btn:hover{background:#111;color:#fff}
+@media(max-width:1100px){.pv-grid{grid-template-columns:1fr}.pv-rail{display:none}.pv-main,.pv-side{grid-column:1}.pv-side{flex-direction:row;overflow:auto;margin-top:36px}.pv-cols{grid-template-columns:1fr}.pv-details{grid-column:1;margin-top:34px}.pv-others{grid-template-columns:1fr}.pv-orail{display:none}}
+@media(max-width:720px){.pv-wrap{padding:50px 20px 90px}.pv-others .pv-ogrid{grid-template-columns:1fr}.pv-title-row{flex-wrap:wrap;padding-right:52px}.pv-ctrl{right:14px;top:14px}.pv-ctrl a{width:40px;height:40px}}
+</style>
+</head>
+<body>
+<div class="pv-wrap">
+  <div class="pv-grid">
+    <aside class="pv-rail"><span class="rl">观看</span><span class="line"></span></aside>
+    <div class="pv-main">
+      <div class="pv-title-row"><h1>Blender工作流程演示</h1><span class="pv-leader"></span></div>
+      <p class="pv-meta">等待上映</p>
+      <div class="pv-hero"><video class="pv-hero-media" controls autoplay muted playsinline preload="auto" src="/kcms-uploads/15be65c5af41d0b8-mwvw8804.mp4"></video><p class="pv-hero-cap" id="pv-hero-cap">Blender工作流程演示</p></div>
+      <div class="pv-cols">
+        <div class="pv-body"><p>Blender集成完整三维创作流水线工具，支持多边形建模、数字雕刻、骨骼绑定与角色动画；内置Cycles光线追踪渲染器与实时渲染引擎EEVEE引擎，可完成布料、流体、刚体等物理模拟。软件还搭载镜头运动追踪、节点式图像合成、视频序列剪辑模块，支持Python脚本扩展与第三方插件接入，可产出动画短片、游戏资产、3D打印模型等内容</p></div>
+        <div class="pv-details">          <div class="side-text">
+<h4 style="margin-top: 0px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: FrexSansGB, Kreadon, sans-serif;">艺术家</h4><ul class="side-names" style="list-style: none; font-family: FrexSansGB, Kreadon, sans-serif; font-size: 15px;"><li style="line-height: 1.8;"><strong>刘广隶</strong></li><li style="line-height: 1.8;">生于1990年，冷水江</li><li style="line-height: 1.8;">现生活工作于巴黎</li></ul><h4 style="margin-top: 26px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: FrexSansGB, Kreadon, sans-serif;">媒介</h4><ul class="side-names" style="list-style: none; font-family: FrexSansGB, Kreadon, sans-serif; font-size: 15px;"><li style="line-height: 1.8;">手工雕刻木制面具、镜子、 不锈钢 C型支架、 光轴尺寸不一， 共十组。</li></ul><h4 style="margin-top: 26px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: FrexSansGB, Kreadon, sans-serif;">委任创作</h4><ul class="side-names" style="list-style: none; font-family: FrexSansGB, Kreadon, sans-serif; font-size: 15px;"><li style="line-height: 1.8;">由编圆于2026年委托创作。</li><li style="line-height: 1.8;">由艺术家提供。</li></ul>
+          </div></div>
+      </div>
+      
+    </div>
+    <aside class="pv-side"><a class="pv-side-card" href="/zh/soft-protocols.html"><span class="pv-sc-img"><img src="/assets/images/protocols_3.jpg" alt="武子杨、周致远：柔软的协议" loading="lazy"></span><span class="pv-sc-title">武子杨、周致远：柔软的协议</span><span class="pv-sc-cat">观看</span></a>
+<a class="pv-side-card" href="/zh/baidu.html"><span class="pv-sc-img"><img src="/kcms-uploads/f7960f397ef8f2da-mwor5pg3.png" alt="百度 AI 智能汽车，强未来感金属空间" loading="lazy"></span><span class="pv-sc-title">百度 AI 智能汽车，强未来感金属空间</span><span class="pv-sc-cat">对话</span></a></aside>
+  </div>
+  <section class="pv-others">
+    <aside class="pv-orail" aria-hidden="true"><span class="rl">其他观看</span><span class="line"></span></aside>
+    <div class="pv-ocontent"><div class="pv-ogrid"><a class="pv-other-card" href="/zh/xiaolu.html"><span class="pv-oc-img"><img src="/kcms-uploads/cc03174285e5894c-mwvw5bhn.png" alt="跳动的鹿" loading="lazy"></span><span class="pv-oc-title">跳动的鹿</span><span class="pv-oc-sub">正在展出</span></a>
+<a class="pv-other-card" href="/zh/mona-lisa.html"><span class="pv-oc-img"><img src="/kcms-uploads/fe8d19af88b75921-mwxaypsw.png" alt="蒙娜丽莎" loading="lazy"></span><span class="pv-oc-title">蒙娜丽莎</span><span class="pv-oc-sub">2026年11月28日</span></a>
+<a class="pv-other-card" href="/zh/lu-cai.html"><span class="pv-oc-img"><img src="/kcms-uploads/a44c280a1a2643a1-mx2uf60u.png" alt="鹿柴" loading="lazy"></span><span class="pv-oc-title">鹿柴</span><span class="pv-oc-sub">2026年11月27日</span></a></div></div>
+  </section>
+</div>
+<div class="pv-ctrl"><a href="/share/en/vblender.html" aria-label="Switch to English">EN</a></div>
+
+</body>
+</html>

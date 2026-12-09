@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knitting Circle Logo Animation</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body {
+    width: 100%; height: 100%;
+    background: #fff;
+    display: flex; justify-content: center; align-items: center;
+    overflow: hidden;
+  }
+  #logoCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #fff;
+  }
+</style>
+</head>
+<body>
+<canvas id="logoCanvas"></canvas>
+
+<script>
+(function () {
+  'use strict';
+
+  const F = 1000 / 30; // 30fps
+
+  /* ============================================================
+     时间轴（总时长 5.5 秒）
+     ============================================================ */
+  const T = (function () {
+    const t = {};
+
+    // 第 1 条主线条（N2b → C1）
+    t.p1Grow    = 32 * F;    // 1067ms 生长完毕
+    t.p1End     = 50 * F;    // 1667ms 开始消失（三个黑点出现之后）
+    t.p1Shrink  = 8  * F;    // 267ms 淡出完毕（约 1933ms）
+
+    t.dotsIn    = 35 * F;    // 1167ms 白点全部出现
+    t.blackIn   = 44 * F;    // 1467ms 前 3 个黑点出现
+    t.blackIn4  = 62 * F;    // 2067ms 第 4 个黑点出现
+
+    t.linksFreeze = 96 * F;  // 3200ms 冻结连接关系，线条开始跟随黑点向中心汇聚
+    t.convEnd     = 108 * F; // 3600ms 黑点全部汇聚到中心
+
+    t.p6Start   = 120 * F;   // 4000ms 线条从白点端向中心收缩
+    t.shrinkEnd = 135 * F;   // 4500ms 收缩完毕，出现中文 logo
+
+    // ★ newlogo.svg 切换时间点（控制 newlogo 出现时机）
+    //   改大 → 延后出现；改小 → 提前出现
+    t.logoSwitch = 128 * F;  // 4267ms
+
+    // ★ 中文 logo 慢速淡入（预留 1 秒，整体 5.5 秒）
+    t.chineseStart = 135 * F;  // 4500ms 开始淡入
+    t.chineseEnd   = 160 * F;  // 5333ms 淡入完毕
+    t.total        = 165 * F;  // 5500ms 总时长
+
+    return t;
+  })();
+
+  /* ============================================================
+     ★ 白点落位余震参数
+     ============================================================ */
+  const LANDING_QUAKE_DUR = 2.3 * F;   // 余震持续时间
+  const LANDING_QUAKE_AMP = 10;        // 余震最大幅度（像素）
+
+  /* ============================================================
+     ★ 黑点出场时间（前 3 个同时，第 4 个延后）
+     ============================================================ */
+  const BLACK_APPEAR = {
+    bd1: T.blackIn,
+    bd2: T.blackIn,
+    bd3: T.blackIn,
+    bd4: T.blackIn4
+  };
+
+  /* ============================================================
+     ★ 固定不动的白点（第一条线的两个端点）
+     ============================================================ */
+  const PINNED_DOTS = { C1: true, N2b: true };
+
+  /* ============================================================
+     1. 白点最终位置
+     ============================================================ */
+  const DOT_POSITIONS = {
+    K1:  { x: 80,  y: 342 }, N1:  { x: 103, y: 207 }, N1b: { x: 208, y: 178 },
+    I1:  { x: 245, y: 116 }, T1:  { x: 332, y: 46  }, T2:  { x: 476, y: 47  },
+    I2:  { x: 559, y: 111 }, N2:  { x: 646, y: 138 }, N2b: { x: 658, y: 242 },
+    G1:  { x: 714, y: 395 }, C1:  { x: 85,  y: 520 }, I3:  { x: 191, y: 651 },
+    R1:  { x: 277, y: 662 }, C2:  { x: 423, y: 750 }, L1:  { x: 606, y: 724 },
+    E1:  { x: 624, y: 592 }
+  };
+
+  /* ============================================================
+     2. 白点闪现坐标池
+     ============================================================ */
+  const FLASH_POOLS = {
+    K1:  [{x:78,y:340},{x:147,y:314},{x:127,y:402},{x:13,y:382},{x:29,y:296},{x:73,y:369}],
+    N1:  [{x:100,y:203},{x:169,y:269},{x:137,y:240},{x:127,y:189},{x:189,y:195},{x:144,y:117},{x:176,y:143}],
+    N1b: [{x:208,y:178},{x:228,y:195},{x:137,y:240},{x:127,y:189},{x:189,y:195},{x:144,y:117},{x:176,y:143}],
+    I1:  [{x:248,y:114},{x:275,y:162},{x:218,y:62},{x:260,y:135}],
+    T1:  [{x:331,y:42},{x:355,y:139},{x:282,y:36},{x:374,y:15},{x:336,y:67},{x:347,y:111}],
+    T2:  [{x:476,y:42},{x:453,y:139},{x:528,y:40},{x:459,y:119},{x:469,y:72},{x:432,y:15}],
+    I2:  [{x:559,y:111},{x:525,y:169},{x:587,y:62},{x:535,y:147},{x:576,y:78}],
+    N2:  [{x:646,y:138},{x:572,y:195},{x:654,y:185},{x:697,y:219},{x:640,y:267},{x:590,y:178},{x:664,y:120}],
+    N2b: [{x:658,y:242},{x:658,y:242},{x:697,y:219},{x:640,y:267},{x:590,y:178},{x:664,y:120}],
+    G1:  [{x:715,y:391},{x:664,y:352},{x:680,y:400},{x:717,y:288},{x:786,y:330},{x:782,y:367},{x:727,y:357}],
+    C1:  [{x:85,y:520},{x:85,y:520},{x:179,y:581},{x:128,y:513},{x:103,y:630},{x:67,y:605},{x:58,y:558}],
+    I3:  [{x:191,y:651},{x:225,y:611},{x:151,y:700},{x:170,y:679},{x:210,y:631}],
+    R1:  [{x:277,y:662},{x:325,y:659},{x:356,y:679},{x:294,y:720},{x:339,y:783},{x:250,y:761},{x:359,y:711}],
+    C2:  [{x:423,y:750},{x:454,y:669},{x:530,y:747},{x:487,y:665},{x:415,y:716}],
+    L1:  [{x:609,y:718},{x:609,y:718},{x:545,y:637},{x:560,y:663},{x:673,y:684}],
+    E1:  [{x:626,y:589},{x:641,y:529},{x:627,y:554},{x:700,y:543},{x:712,y:640},{x:754,y:567}]
+  };
+
+  const P6_ORDER   = ['K1','N1','N1b','I1','T1','T2','I2','N2','N2b','G1',
+                      'C1','I3','R1','C2','L1','E1'];
+  const P6_STAGGER = 1 * F;
+  const FLASH_MIN  = 220;
+  const FLASH_MAX  = 500;
+
+  /* ============================================================
+     ★ 黑点锚点（刻意不对称，避免出现对称形态）
+     ============================================================ */
+  const BLACK_ANCHORS = [
+    { x: 262, y: 238 }, // 0 左上
+    { x: 556, y: 262 }, // 1 右上
+    { x: 288, y: 588 }, // 2 左下
+    { x: 604, y: 528 }, // 3 右下
+    { x: 448, y: 184 }, // 4 上（偏右）
+    { x: 338, y: 626 }, // 5 下（偏左）
+    { x: 186, y: 414 }, // 6 左
+    { x: 636, y: 396 }  // 7 右
+  ];
+
+  // 每个黑点初始占据的锚点（不对称分布）
+  const INITIAL_ANCHORS = { bd1: 0, bd2: 3, bd3: 5, bd4: 6 };
+
+  const CONV_SCHED = {
+    bd1: { cs: 98  * F, ce: 102 * F },
+    bd2: { cs: 99  * F, ce: 103 * F },
+    bd3: { cs: 100 * F, ce: 104 * F },
+    bd4: { cs: 101 * F, ce: 105 * F }
+  };
+
+  const MAX_LINKS_PER_BLACK = 4;
+  const MAX_LINK_DIST       = 450;
+
+  /* ============================================================
+     主类
+     ============================================================ */
+  class KnittingCircle {
+    constructor(canvas) {
+      this.canvas = canvas;
+      this.ctx = canvas.getContext('2d');
+
+      this.SIZE = 800;
+      const RESOLUTION_SCALE = Math.max(2, window.devicePixelRatio || 1);
+
+      canvas.width  = this.SIZE * RESOLUTION_SCALE;
+      canvas.height = this.SIZE * RESOLUTION_SCALE;
+      this.ctx.scale(RESOLUTION_SCALE, RESOLUTION_SCALE);
+
+      this.offCanvas = document.createElement('canvas');
+      this.offCanvas.width  = this.SIZE * RESOLUTION_SCALE;
+      this.offCanvas.height = this.SIZE * RESOLUTION_SCALE;
+      this.offCtx = this.offCanvas.getContext('2d');
+      this.offCtx.scale(RESOLUTION_SCALE, RESOLUTION_SCALE);
+
+      this.cx = this.SIZE / 2;
+      this.cy = this.SIZE / 2;
+
+      this.lineW      = 4;
+      this.dotR       = 10.5;
+      this.blackDotR  = 7.5;
+      this.dotStroke  = 0;
+
+      this.coordScale   = 1.0;
+      this.coordOffsetX = 0;
+      this.coordOffsetY = 0;
+
+      this.nowhiteRect = null; this.nowhiteLoaded = false;
+      this.logoRect    = null; this.logoLoaded    = false;
+      this.chineseRect = null; this.chineseLoaded = false;
+
+      // 加载状态：loading → ok | fail（加载中绝不画备用字母，只有真失败才兜底）
+      this.imgStatus = { nowhite: 'loading', logo: 'loading', chinese: 'loading' };
+
+      // SVG 资源
+      this.nowhiteImg = new Image();
+      this.nowhiteImg.onload = () => { this.imgStatus.nowhite = 'ok'; this._updateLogoRect('nowhite', this.nowhiteImg); };
+      this.nowhiteImg.onerror = () => { this.imgStatus.nowhite = 'fail'; console.warn('无法加载 public/nowhite2.svg'); };
+      this.nowhiteImg.src = 'public/nowhite2.svg';
+
+      this.logoImg = new Image();
+      this.logoImg.onload = () => { this.imgStatus.logo = 'ok'; this._updateLogoRect('logo', this.logoImg); };
+      this.logoImg.onerror = () => { this.imgStatus.logo = 'fail'; console.warn('无法加载 public/newlogo.svg'); };
+      this.logoImg.src = 'public/newlogo.svg';
+
+      this.chineseImg = new Image();
+      this.chineseImg.onload = () => {
+        this.imgStatus.chinese = 'ok';
+        const iw = this.chineseImg.naturalWidth;
+        const ih = this.chineseImg.naturalHeight;
+        let aspect = 1;
+        if (iw > 100 && ih > 100) aspect = iw / ih;
+        const targetW = this.SIZE * 0.98;
+        const targetH = targetW / aspect;
+        this.chineseRect = {
+          x: (this.SIZE - targetW) / 2,
+          y: (this.SIZE - targetH) / 2,
+          w: targetW,
+          h: targetH
+        };
+        this.chineseLoaded = true;
+      };
+      this.chineseImg.onerror = () => { this.imgStatus.chinese = 'fail'; console.warn('无法加载 public/chinese.svg'); };
+      this.chineseImg.src = 'public/chinese.svg';
+
+      // 备用文字
+      this.textRadius = 240; this.fontSize = 60;
+      this.letters = {
+        K1: { char: 'K', angle: 207 }, N1: { char: 'N', angle: 225 },
+        I1: { char: 'I', angle: 243 }, T1: { char: 'T', angle: 261 },
+        T2: { char: 'T', angle: 279 }, I2: { char: 'I', angle: 297 },
+        N2: { char: 'N', angle: 315 }, G1: { char: 'G', angle: 333 },
+        C1: { char: 'C', angle: 153 }, I3: { char: 'I', angle: 129 },
+        R1: { char: 'R', angle: 105 }, C2: { char: 'C', angle: 81  },
+        L1: { char: 'L', angle: 57  }, E1: { char: 'E', angle: 33  }
+      };
+
+      // 白点状态
+      this.dots = {};
+      for (const id in DOT_POSITIONS) {
+        this.dots[id] = {
+          visible: false, jx: 0, jy: 0, nextJump: 0, arrived: false,
+          p6StartAt: 0, pos: null,
+          landingStart: 0, landingDirX: 0, landingDirY: 0
+        };
+      }
+
+      // 黑点状态
+      const blackIds = ['bd1', 'bd2', 'bd3', 'bd4'];
+      this.blackDots = {};
+      for (let i = 0; i < blackIds.length; i++) {
+        this.blackDots[blackIds[i]] = {
+          x: 0, y: 0, anchorIndex: 0, visible: false,
+          nextJump: 0, convFrom: null, convStarted: false, arrived: false
+        };
+      }
+
+      this.centerDot = { x: this.cx, y: this.cy };
+
+      // 静态连线（第 1 条主线条 + 黑点之间连线）
+      this.links = this._buildStaticLinks();
+
+      // 动态连线（黑点 ↔ 白点）
+      this.dynamicLinks = new Map();
+
+      this.randSeed = 12345;
+      this.lastElapsed = -1;
+      this.calibrating = false; this.mouseX = -1; this.mouseY = -1;
+      this._installCalibration();
+
+      this.resetState();
+      this.isPlaying = true; this.savedElapsed = 0; this.lastTs = 0;
+    }
+
+    /* ------------------------------------------------------------
+       静态连线
+       ------------------------------------------------------------ */
+    _buildStaticLinks() {
+      const links = [];
+
+      // ① 第 1 条主线条：N2b → C1
+      links.push({
+        from: { type: 'dot', id: 'N2b' },
+        to:   { type: 'dot', id: 'C1' },
+        startAt: 0,
+        growDur: T.p1Grow,
+        endAt: T.p1End,
+        shrinkDur: T.p1Shrink
+      });
+
+      // ② 黑点之间的连线（按双方出场时间的较晚者起算）
+      const blackIds = ['bd1', 'bd2', 'bd3', 'bd4'];
+      for (let i = 0; i < blackIds.length; i++) {
+        for (let j = i + 1; j < blackIds.length; j++) {
+          const a = blackIds[i], b = blackIds[j];
+          const appearAt = Math.max(BLACK_APPEAR[a], BLACK_APPEAR[b]);
+          links.push({
+            from: { type: 'black', id: a },
+            to:   { type: 'black', id: b },
+            startAt: appearAt + 2 * F,
+            growDur: 6 * F,
+            endAt: null,
+            shrinkDur: 8 * F
+          });
+        }
+      }
+
+      return links;
+    }
+
+    /* ------------------------------------------------------------
+       校准
+       ------------------------------------------------------------ */
+    _installCalibration() {
+      const canvas = this.canvas;
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'c' || e.key === 'C') this.calibrating = !this.calibrating;
+        if (e.key === 'r' || e.key === 'R') {
+          this.savedElapsed = 0;
+          this.isPlaying = true;
+          this.resetState();
+        }
+      });
+
+      const toCanvas = (e) => {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: (e.clientX - rect.left) * (this.SIZE / rect.width),
+          y: (e.clientY - rect.top)  * (this.SIZE / rect.height)
+        };
+      };
+
+      canvas.addEventListener('mousemove', (e) => {
+        const p = toCanvas(e); this.mouseX = p.x; this.mouseY = p.y;
+      });
+      canvas.addEventListener('mouseleave', () => { this.mouseX = -1; this.mouseY = -1; });
+      canvas.addEventListener('click', (e) => {
+        if (!this.calibrating) return;
+        const p = toCanvas(e);
+        const txt = `{ x: ${Math.round(p.x)}, y: ${Math.round(p.y)} }`;
+        console.log('%c📌 坐标：' + txt, 'color:#06c;font-weight:bold;background:#e8f4ff;padding:2px 6px;');
+        if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+      });
+    }
+
+    _updateLogoRect(name, img) {
+      const iw = img.naturalWidth; const ih = img.naturalHeight;
+      let aspect = 1;
+      if (iw > 100 && ih > 100 && !(iw === 300 && ih === 150)) aspect = iw / ih;
+
+      const scaleFactor = 0.98;
+      let dw, dh;
+      if (aspect >= 1) { dw = this.SIZE * scaleFactor; dh = (this.SIZE / aspect) * scaleFactor; }
+      else             { dh = this.SIZE * scaleFactor; dw = (this.SIZE * aspect) * scaleFactor; }
+
+      const rect = { x: (this.SIZE - dw) / 2, y: (this.SIZE - dh) / 2, w: dw, h: dh };
+      if (name === 'nowhite') { this.nowhiteRect = rect; this.nowhiteLoaded = true; }
+      else                    { this.logoRect = rect;    this.logoLoaded = true; }
+    }
+
+    mapX(x) {
+      const r = this.logoRect || this.nowhiteRect;
+      const adjustedX = (x * this.coordScale) + this.coordOffsetX;
+      return r ? r.x + adjustedX * (r.w / this.SIZE) : adjustedX;
+    }
+
+    mapY(y) {
+      const r = this.logoRect || this.nowhiteRect;
+      const adjustedY = (y * this.coordScale) + this.coordOffsetY;
+      return r ? r.y + adjustedY * (r.h / this.SIZE) : adjustedY;
+    }
+
+    rand() { this.randSeed = (this.randSeed * 1103515245 + 12345) & 0x7fffffff; return this.randSeed / 0x7fffffff; }
+    resetRand() { this.randSeed = 12345; }
+    easeOutCubic(t)   { return 1 - Math.pow(1 - t, 3); }
+    easeInOutCubic(t) { return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+
+    polar(angleDeg, r) {
+      const a = angleDeg * Math.PI / 180;
+      return { x: this.cx + Math.cos(a) * r, y: this.cy + Math.sin(a) * r };
+    }
+
+    computeDotPos(id) {
+      const base = DOT_POSITIONS[id]; const d = this.dots[id];
+      return { x: this.mapX(base.x + d.jx), y: this.mapY(base.y + d.jy) };
+    }
+
+    _randomFlashOffset(id) {
+      const pool = FLASH_POOLS[id] || [DOT_POSITIONS[id]];
+      const target = pool[Math.floor(this.rand() * pool.length)];
+      return { jx: target.x - DOT_POSITIONS[id].x, jy: target.y - DOT_POSITIONS[id].y };
+    }
+
+    _setOffsetTo(id, target) {
+      const b = DOT_POSITIONS[id]; const d = this.dots[id];
+      d.jx = target.x - b.x; d.jy = target.y - b.y;
+    }
+
+    resetState() {
+      this.resetRand();
+      for (const id in this.dots) {
+        const d = this.dots[id];
+        d.visible = false; d.jx = 0; d.jy = 0; d.nextJump = 0;
+        d.arrived = false; d.p6StartAt = 0; d.pos = null;
+        d.landingStart = 0; d.landingDirX = 0; d.landingDirY = 0;
+      }
+
+      for (const bid in this.blackDots) {
+        const bd = this.blackDots[bid];
+        bd.anchorIndex = INITIAL_ANCHORS[bid];
+        const anchor = BLACK_ANCHORS[bd.anchorIndex];
+
+        // 初始坐标的随机偏移，视觉上更加错落自然
+        bd.x = anchor.x + (this.rand() - 0.5) * 80;
+        bd.y = anchor.y + (this.rand() - 0.5) * 80;
+
+        bd.visible = false;
+        bd.nextJump = BLACK_APPEAR[bid] + 200 + this.rand() * 300;
+        bd.convFrom = null;
+        bd.convStarted = false;
+        bd.arrived = false;
+      }
+      this.dynamicLinks.clear();
+      this.centerDot.x = this.cx; this.centerDot.y = this.cy;
+    }
+
+    /* ------------------------------------------------------------
+       端点解析
+       ------------------------------------------------------------ */
+    resolveLinkPoint(ref) {
+      if (ref.type === 'dot') {
+        const d = this.dots[ref.id];
+        if (!d || !d.visible) return null;
+        return d.pos || this.computeDotPos(ref.id);
+      }
+      if (ref.type === 'black') {
+        const bd = this.blackDots[ref.id];
+        if (!bd || !bd.visible) return null;
+        return { x: this.mapX(bd.x), y: this.mapY(bd.y) };
+      }
+      return { x: this.mapX(this.cx), y: this.mapY(this.cy) };
+    }
+
+    /* ------------------------------------------------------------
+       静态线条绘制
+       ------------------------------------------------------------ */
+    drawStaticLines(ctx, elapsed, color) {
+      const inShrink = elapsed >= T.p6Start;
+      const shrinkT  = inShrink ? Math.min(1, (elapsed - T.p6Start) / (T.shrinkEnd - T.p6Start)) : 0;
+      const shrinkE  = inShrink ? this.easeInOutCubic(shrinkT) : 0;
+
+      ctx.lineWidth = this.lineW;
+      ctx.strokeStyle = color;
+      ctx.lineCap = 'round';
+
+      for (let i = 0; i < this.links.length; i++) {
+        const link = this.links[i];
+        if (elapsed < link.startAt) continue;
+
+        let alpha = 1;
+        if (link.endAt && elapsed >= link.endAt) {
+          alpha = 1 - Math.min(1, (elapsed - link.endAt) / (link.shrinkDur || 10 * F));
+          if (alpha <= 0) continue;
+        }
+
+        let growT = 1;
+        if (elapsed < link.startAt + link.growDur) {
+          growT = this.easeOutCubic((elapsed - link.startAt) / link.growDur);
+          if (growT <= 0.001) continue;
+        }
+
+        const from = this.resolveLinkPoint(link.from);
+        const to   = this.resolveLinkPoint(link.to);
+        if (!from || !to) continue;
+
+        let af = from;
+        if (shrinkE > 0) {
+          af = {
+            x: from.x + (to.x - from.x) * shrinkE,
+            y: from.y + (to.y - from.y) * shrinkE
+          };
+          if (shrinkE >= 0.998) continue;
+        }
+
+        const at = {
+          x: af.x + (to.x - af.x) * growT,
+          y: af.y + (to.y - af.y) * growT
+        };
+
+        const dx = at.x - af.x, dy = at.y - af.y;
+        if (dx * dx + dy * dy < 0.25) continue;
+
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        ctx.moveTo(af.x, af.y);
+        ctx.lineTo(at.x, at.y);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+
+    /* ------------------------------------------------------------
+       动态黑点 ↔ 白点连线
+       ------------------------------------------------------------ */
+    _updateDynamicLinks(elapsed) {
+      const activeDots = [];
+      for (const id in this.dots) {
+        const d = this.dots[id];
+        if (d.visible && d.pos) activeDots.push({ id, pos: d.pos });
+      }
+
+      for (const [, link] of this.dynamicLinks) {
+        link.wanted = false;
+      }
+
+      const maxD2 = MAX_LINK_DIST * MAX_LINK_DIST;
+
+      const dotConnectCount = {};
+      for (const dot of activeDots) dotConnectCount[dot.id] = 0;
+
+      for (const bid in this.blackDots) {
+        const bd = this.blackDots[bid];
+        if (!bd.visible) continue;
+        const bdX = this.mapX(bd.x);
+        const bdY = this.mapY(bd.y);
+
+        const cands = [];
+        for (const dot of activeDots) {
+          const dx = dot.pos.x - bdX;
+          const dy = dot.pos.y - bdY;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < maxD2) {
+            // 负载均衡惩罚，确保所有偏远字母也能分到线
+            const penalty = dotConnectCount[dot.id] * 30000;
+            cands.push({ id: dot.id, score: d2 + penalty });
+          }
+        }
+        cands.sort((a, b) => a.score - b.score);
+
+        const picked = cands.slice(0, MAX_LINKS_PER_BLACK);
+        for (const c of picked) {
+          const key = bid + ':' + c.id;
+          let link = this.dynamicLinks.get(key);
+          if (!link) {
+            link = { blackId: bid, dotId: c.id, progress: 0 };
+            this.dynamicLinks.set(key, link);
+          }
+          link.wanted = true;
+          dotConnectCount[c.id]++;
+        }
+      }
+
+      const growStep   = 0.16;
+      const shrinkStep = 0.22;
+      const toRemove = [];
+      for (const [key, link] of this.dynamicLinks) {
+        const target = link.wanted ? 1 : 0;
+        if (target > link.progress) {
+          link.progress = Math.min(target, link.progress + growStep);
+        } else if (target < link.progress) {
+          link.progress = Math.max(target, link.progress - shrinkStep);
+        }
+        if (link.progress <= 0 && target === 0) toRemove.push(key);
+      }
+      for (const key of toRemove) this.dynamicLinks.delete(key);
+    }
+
+    drawDynamicLinks(ctx, elapsed, color) {
+      const inShrink = elapsed >= T.p6Start;
+      const shrinkT  = inShrink ? Math.min(1, (elapsed - T.p6Start) / (T.shrinkEnd - T.p6Start)) : 0;
+      const shrinkE  = inShrink ? this.easeInOutCubic(shrinkT) : 0;
+
+      ctx.lineWidth = this.lineW;
+      ctx.strokeStyle = color;
+      ctx.lineCap = 'round';
+
+      for (const [, link] of this.dynamicLinks) {
+        const bd  = this.blackDots[link.blackId];
+        const dot = this.dots[link.dotId];
+        if (!bd || !bd.visible || !dot || !dot.visible || !dot.pos) continue;
+
+        const from = { x: this.mapX(bd.x), y: this.mapY(bd.y) };
+
+        let to = { x: dot.pos.x, y: dot.pos.y };
+        if (shrinkE > 0) {
+          to = {
+            x: from.x + (to.x - from.x) * (1 - shrinkE),
+            y: from.y + (to.y - from.y) * (1 - shrinkE)
+          };
+        }
+
+        const p = Math.min(1, Math.max(0, link.progress));
+        if (p <= 0.01) continue;
+
+        const dx = to.x - from.x, dy = to.y - from.y;
+        if (dx * dx + dy * dy < 0.25) continue;
+
+        ctx.beginPath();
+        ctx.moveTo(from.x, from.y);
+        ctx.lineTo(to.x, to.y);
+        ctx.stroke();
+      }
+    }
+
+    /* ------------------------------------------------------------
+       每帧更新
+       ------------------------------------------------------------ */
+    update(elapsed) {
+      if (this.lastElapsed >= 0 && elapsed < this.lastElapsed) this.resetState();
+      this.lastElapsed = elapsed;
+
+      const shrinking = elapsed >= T.p6Start;
+
+      /* ---------- 白点 ---------- */
+      for (const id in this.dots) {
+        const d = this.dots[id];
+        d.visible = (id === 'C1' || id === 'N2b') ? true : elapsed >= T.dotsIn;
+        if (!d.visible) continue;
+
+        // ★ 第一条线的两个端点白点：始终固定不动
+        if (PINNED_DOTS[id]) {
+          d.jx = 0; d.jy = 0;
+          continue;
+        }
+
+        if (shrinking) {
+          if (d.p6StartAt === 0) {
+            const idx = P6_ORDER.indexOf(id);
+            d.p6StartAt = T.p6Start + Math.max(0, idx) * P6_STAGGER;
+          }
+
+          if (elapsed >= d.p6StartAt) {
+            if (!d.arrived) {
+              // 瞬间归位（保留原“跳跃”感）
+              this._setOffsetTo(id, DOT_POSITIONS[id]);
+              d.arrived = true;
+              d.landingStart = elapsed;
+              // 随机余震方向
+              const angle = this.rand() * Math.PI * 2;
+              d.landingDirX = Math.cos(angle);
+              d.landingDirY = Math.sin(angle);
+            }
+
+            // ★ 落位余震：让白点有“跳跃落地”的动感
+            const sinceLanding = elapsed - d.landingStart;
+            if (sinceLanding < LANDING_QUAKE_DUR) {
+              const t = sinceLanding / LANDING_QUAKE_DUR;
+              const damp = Math.exp(-t * 4.5);
+              const osc = Math.sin(t * Math.PI * 4);
+              const amp = LANDING_QUAKE_AMP;
+              d.jx = d.landingDirX * amp * damp * osc;
+              d.jy = d.landingDirY * amp * damp * osc;
+            } else {
+              d.jx = 0; d.jy = 0;
+            }
+          } else {
+            // 归位前的随机跳动
+            if (elapsed >= T.dotsIn && elapsed >= d.nextJump) {
+              const o = this._randomFlashOffset(id);
+              d.jx = o.jx; d.jy = o.jy;
+              d.nextJump = elapsed + FLASH_MIN + this.rand() * (FLASH_MAX - FLASH_MIN);
+            }
+          }
+        } else {
+          if (elapsed >= T.dotsIn && elapsed >= d.nextJump) {
+            const o = this._randomFlashOffset(id);
+            d.jx = o.jx; d.jy = o.jy;
+            d.nextJump = elapsed + FLASH_MIN + this.rand() * (FLASH_MAX - FLASH_MIN);
+          }
+        }
+      }
+
+      for (const id in this.dots) {
+        if (this.dots[id].visible) this.dots[id].pos = this.computeDotPos(id);
+      }
+
+      /* ---------- 黑点（锚点互斥跳跃） ---------- */
+      for (const bid in this.blackDots) {
+        const bd = this.blackDots[bid];
+        bd.visible = elapsed >= BLACK_APPEAR[bid];
+        if (!bd.visible) continue;
+
+        const sched = CONV_SCHED[bid];
+
+        if (elapsed < sched.cs) {
+          // 汇聚前留出静默期，避免瞬移
+          if (elapsed >= bd.nextJump && elapsed < sched.cs - 400) {
+            const otherBlacks = [];
+            const otherAnchorIndices = new Set();
+            for (const otherId in this.blackDots) {
+              const ob = this.blackDots[otherId];
+              if (ob !== bd && ob.visible) {
+                otherBlacks.push(ob);
+                otherAnchorIndices.add(ob.anchorIndex);
+              }
+            }
+
+            let isCluttered = false;
+            for (const ob of otherBlacks) {
+              if (Math.hypot(bd.x - ob.x, bd.y - ob.y) < 160) {
+                isCluttered = true;
+                break;
+              }
+            }
+
+            if (isCluttered || this.rand() < 0.72) {
+              let bestAnchorIdx = bd.anchorIndex;
+              const candidates = [];
+
+              for (let i = 0; i < BLACK_ANCHORS.length; i++) {
+                if (i === bd.anchorIndex) continue;
+                if (otherAnchorIndices.has(i)) continue; // 禁止与其他黑点共占锚点
+
+                const anchor = BLACK_ANCHORS[i];
+                let minDist = Infinity;
+                for (const ob of otherBlacks) {
+                  const d = Math.hypot(anchor.x - ob.x, anchor.y - ob.y);
+                  if (d < minDist) minDist = d;
+                }
+                candidates.push({ index: i, minDist });
+              }
+
+              if (candidates.length > 0) {
+                // ★ 只在「足够远离其他黑点」的候选里随机挑选，避免形成对称构图
+                let pool = candidates.filter(c => c.minDist > 200);
+                if (pool.length === 0) {
+                  candidates.sort((a, b) => b.minDist - a.minDist);
+                  pool = candidates.slice(0, Math.max(1, Math.ceil(candidates.length / 2)));
+                }
+                const pick = pool[Math.floor(this.rand() * pool.length)];
+                bestAnchorIdx = pick.index;
+              }
+              bd.anchorIndex = bestAnchorIdx;
+            }
+
+            // 在锚点附近小范围抖动，避免越出安全白区
+            const anchor = BLACK_ANCHORS[bd.anchorIndex];
+            const angle = this.rand() * Math.PI * 2;
+            const radius = Math.sqrt(this.rand()) * 18;
+            bd.x = anchor.x + Math.cos(angle) * radius;
+            bd.y = anchor.y + Math.sin(angle) * radius;
+            bd.nextJump = elapsed + 240 + this.rand() * 260;
+          }
+        } else if (elapsed < sched.ce) {
+          if (!bd.convStarted) {
+            bd.convStarted = true;
+            bd.convFrom = { x: bd.x, y: bd.y };
+          }
+          const t = (elapsed - sched.cs) / (sched.ce - sched.cs);
+          const e = this.easeInOutCubic(Math.min(1, Math.max(0, t)));
+          bd.x = bd.convFrom.x + (this.cx - bd.convFrom.x) * e;
+          bd.y = bd.convFrom.y + (this.cy - bd.convFrom.y) * e;
+        } else {
+          bd.x = this.cx;
+          bd.y = this.cy;
+          bd.arrived = true;
+        }
+      }
+
+      this.centerDot.x = this.cx;
+      this.centerDot.y = this.cy;
+
+      if (elapsed < T.linksFreeze) {
+        this._updateDynamicLinks(elapsed);
+      }
+    }
+
+    /* ------------------------------------------------------------
+       渲染
+       ------------------------------------------------------------ */
+    render(elapsed) {
+      const ctx = this.ctx;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.clearRect(0, 0, this.SIZE, this.SIZE);
+      ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, this.SIZE, this.SIZE);
+
+      // ★ 使用 T.logoSwitch 控制 newlogo.svg 的出现时机；
+      //   切换点 newlogo 仍在加载时沿用 nowhite 底图，避免中间闪白
+      let useFinalLogo = elapsed >= T.logoSwitch;
+      if (useFinalLogo && this.imgStatus.logo === 'loading' && this.imgStatus.nowhite === 'ok') {
+        useFinalLogo = false;
+      }
+      const activeImg    = useFinalLogo ? this.logoImg      : this.nowhiteImg;
+      const activeRect   = useFinalLogo ? this.logoRect     : this.nowhiteRect;
+      const isImgReady   = useFinalLogo ? this.imgStatus.logo === 'ok' : this.imgStatus.nowhite === 'ok';
+      const activeStatus = useFinalLogo ? this.imgStatus.logo : this.imgStatus.nowhite;
+
+      // 底图加载中：整帧只铺白底（与父页开场白屏无缝衔接）——
+      // 线条/圆点/备用字母一律不画，杜绝任何内容以错误字体/尺寸先闪
+      if (activeStatus === 'loading') {
+        return;
+      }
+
+      // 1. 底图：仅加载失败时画备用字母圈兜底
+      if (isImgReady && activeRect) {
+        ctx.drawImage(activeImg, activeRect.x, activeRect.y, activeRect.w, activeRect.h);
+      } else if (activeStatus === 'fail') {
+        for (const id in this.letters) this.drawLetter(ctx, id);
+      }
+
+      // 2. 黑线
+      this.drawStaticLines(ctx, elapsed, '#000');
+      this.drawDynamicLinks(ctx, elapsed, '#000');
+
+      // 3. 白线遮罩
+      this.offCtx.clearRect(0, 0, this.SIZE, this.SIZE);
+      this.drawStaticLines(this.offCtx, elapsed, '#fff');
+      this.drawDynamicLinks(this.offCtx, elapsed, '#fff');
+
+      this.offCtx.globalCompositeOperation = 'destination-in';
+      if (isImgReady && activeRect) {
+        this.offCtx.drawImage(activeImg, activeRect.x, activeRect.y, activeRect.w, activeRect.h);
+      } else if (activeStatus === 'fail') {
+        for (const id in this.letters) this.drawLetter(this.offCtx, id);
+      }
+      this.offCtx.globalCompositeOperation = 'source-over';
+
+      ctx.drawImage(this.offCanvas, 0, 0, this.SIZE, this.SIZE);
+
+      // 4. 黑点绘制
+      let allArrived = true;
+      for (const bid in this.blackDots) {
+        if (!this.blackDots[bid].arrived) { allArrived = false; break; }
+      }
+
+      if (allArrived && elapsed >= T.blackIn) {
+        let r = this.blackDotR + 1;
+        if (elapsed >= T.p6Start) {
+          const t0 = T.p6Start + (T.shrinkEnd - T.p6Start) * 0.45;
+          const t1 = T.shrinkEnd;
+          const tt = Math.max(0, Math.min(1, (elapsed - t0) / (t1 - t0)));
+          r *= (1 - this.easeInOutCubic(tt));
+        }
+        if (r > 0.3) {
+          ctx.beginPath();
+          ctx.arc(this.mapX(this.cx), this.mapY(this.cy), r, 0, Math.PI * 2);
+          ctx.fillStyle = '#000';
+          ctx.fill();
+        }
+      } else {
+        for (const bid in this.blackDots) {
+          const bd = this.blackDots[bid];
+          if (!bd.visible) continue;
+          ctx.beginPath();
+          ctx.arc(this.mapX(bd.x), this.mapY(bd.y), this.blackDotR, 0, Math.PI * 2);
+          ctx.fillStyle = '#000';
+          ctx.fill();
+        }
+      }
+
+      // 5. 白点绘制
+      ctx.fillStyle = '#fff';
+      for (const id in this.dots) {
+        const d = this.dots[id];
+        if (!d.visible || !d.pos) continue;
+        ctx.beginPath();
+        ctx.arc(d.pos.x, d.pos.y, this.dotR, 0, Math.PI * 2);
+        ctx.fill();
+        if (this.dotStroke > 0) {
+          ctx.lineWidth = this.dotStroke;
+          ctx.strokeStyle = '#000';
+          ctx.stroke();
+        }
+      }
+
+      // 6. chinese.svg —— 慢速淡入
+      if (elapsed >= T.chineseStart) {
+        if (this.chineseLoaded && this.chineseRect) {
+          const raw = (elapsed - T.chineseStart) / (T.chineseEnd - T.chineseStart);
+          const a = this.easeInOutCubic(Math.max(0, Math.min(1, raw)));
+          if (a > 0.002) {
+            ctx.globalAlpha = a;
+            ctx.drawImage(this.chineseImg,
+                          this.chineseRect.x, this.chineseRect.y,
+                          this.chineseRect.w, this.chineseRect.h);
+            ctx.globalAlpha = 1;
+          }
+        }
+      }
+
+      // 7. 校准模式
+      if (this.calibrating) this._renderCalibration(ctx);
+    }
+
+    _renderCalibration(ctx) {
+      ctx.fillStyle = 'rgba(0, 180, 255, 0.06)';
+      ctx.fillRect(0, 0, this.SIZE, this.SIZE);
+
+      ctx.fillStyle = 'rgba(0, 200, 0, 0.8)';
+      for (const id in FLASH_POOLS) {
+        for (const p of FLASH_POOLS[id]) {
+          ctx.beginPath();
+          ctx.arc(this.mapX(p.x), this.mapY(p.y), 3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      ctx.strokeStyle = 'rgba(0, 120, 0, 0.9)';
+      ctx.lineWidth = 1.5;
+      for (const id in DOT_POSITIONS) {
+        const p = DOT_POSITIONS[id];
+        const x = this.mapX(p.x); const y = this.mapY(p.y);
+        ctx.beginPath();
+        ctx.moveTo(x - 5, y); ctx.lineTo(x + 5, y);
+        ctx.moveTo(x, y - 5); ctx.lineTo(x, y + 5);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = 'rgba(255, 0, 0, 0.55)';
+      ctx.lineWidth = 1.5;
+      for (const anchor of BLACK_ANCHORS) {
+        ctx.beginPath();
+        ctx.arc(this.mapX(anchor.x), this.mapY(anchor.y), 15, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = 'rgba(0,0,0,0.7)';
+      ctx.fillRect(10, 10, 300, 70);
+      ctx.fillStyle = '#0f0';
+      ctx.font = 'bold 16px Consolas, monospace';
+      ctx.textAlign = 'left';
+      ctx.fillText(`coordScale: ${this.coordScale.toFixed(2)}`, 20, 35);
+      ctx.fillText(`OffsetX: ${this.coordOffsetX}  OffsetY: ${this.coordOffsetY}`, 20, 60);
+
+      if (this.mouseX >= 0) {
+        const mx = this.mapX(this.mouseX);
+        const my = this.mapY(this.mouseY);
+        ctx.strokeStyle = 'rgba(255, 0, 0, 0.9)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(0, my); ctx.lineTo(this.SIZE, my);
+        ctx.moveTo(mx, 0); ctx.lineTo(mx, this.SIZE);
+        ctx.stroke();
+
+        const label = `x:${Math.round(this.mouseX)} y:${Math.round(this.mouseY)}`;
+        ctx.font = 'bold 18px Consolas, monospace';
+        const tw = ctx.measureText(label).width;
+        let bx = mx + 12, by = my - 12;
+        if (bx + tw + 16 > this.SIZE) bx = mx - tw - 24;
+        if (by < 24) by = my + 28;
+        ctx.fillStyle = 'rgba(0,0,0,0.8)';
+        ctx.fillRect(bx, by - 20, tw + 16, 26);
+        ctx.fillStyle = '#0f0';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+        ctx.fillText(label, bx + 8, by);
+      }
+    }
+
+    drawLetter(ctx, id) {
+      const L = this.letters[id];
+      const pos = this.polar(L.angle, this.textRadius);
+      ctx.save();
+      ctx.translate(pos.x, pos.y);
+      ctx.rotate((L.angle + 90) * Math.PI / 180);
+      ctx.fillStyle = '#000';
+      ctx.font = '900 ' + this.fontSize + 'px "Arial Black", Impact, "Helvetica Neue", Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(L.char, 0, 0);
+      ctx.restore();
+    }
+
+    play() {
+      // 开表闸门：首帧底图（nowhite2.svg）就绪（或失败）才开始计时——
+      // 底图加载期间渲染层只铺白底，动画从真正的第 0 帧起播；
+      // 8s 仅作挂死保险（父页自身也有 8.5s 兜底）
+      const gateDeadline = performance.now() + 8000;
+      const loop = (ts) => {
+        if (!this.lastTs) this.lastTs = ts;
+        const dt = ts - this.lastTs;
+        this.lastTs = ts;
+
+        if (this.imgStatus.nowhite === 'loading' && ts < gateDeadline) {
+          this.render(0);   // 白底待命：不计时、不画备用字母
+          requestAnimationFrame(loop);
+          return;
+        }
+
+        if (this.isPlaying) {
+          this.savedElapsed += dt;
+          if (this.savedElapsed >= T.total) {
+            this.savedElapsed = T.total;
+            this.isPlaying = false;
+            /* 完成信号：动画已完整播完，父页此时才开始后续编排 */
+            if (window.parent !== window) {
+              try { window.parent.postMessage({ kcAnim: 'done' }, '*'); } catch (e) {}
+            }
+          }
+          this.update(this.savedElapsed);
+        }
+
+        this.render(this.savedElapsed);
+        requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', function () {
+    const app = new KnittingCircle(document.getElementById('logoCanvas'));
+    app.play();
+  });
+
+})();
+</script>
+</body>
+</html>

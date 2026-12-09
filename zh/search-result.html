@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-8QG8KPEDJP"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-8QG8KPEDJP');
+</script>
+<title>搜索 | 编圆 Knitting Circle</title>
+<meta name="description" content="搜索 Knitting Circle — 展览、活动、观点与艺术家。">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icons//favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/icons//favicon-16x16.png">
+<link rel="manifest" href="/assets/images/icons//site.webmanifest">
+<style>
+/* ==========================================================
+   Knitting Circle — Homepage
+   结构说明（方便后期手机版适配）：
+   1. 全站使用 CSS Grid 分栏，每个板块 = 「左栏目标签 rail + 右内容区」
+   2. 板块内部再按各自栅格分栏（.feat-grid / .grid-3 / .idea-row ...）
+   3. 响应式断点在文件底部 @media 区域，手机版只需在此基础上扩展
+   ========================================================== */
+
+/* ---------- Kreadon 字体（本地字体文件） ---------- */
+@font-face {
+  font-family: "Kreadon";
+  src: url("/assets/fonts/Kreadon-Medium.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Kreadon";
+  src: url("/assets/fonts/Kreadon-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ink: #111111;          /* 主文字 / 线条 */
+  --gray: #888888;         /* 次要文字 */
+  --bg: #ffffff;           /* 页面背景 */
+  --line: #111111;         /* 分隔线 */
+  --rail-w: 168px;         /* 左侧栏目标签栏宽度 */
+  --gap: 30px;             /* 通用栏间距 */
+  --pad-x: 48px;           /* 页面左右留白 */
+  --max-w: 1440px;         /* 内容最大宽度 */
+  --dot: 10px;             /* 分隔线端点圆点尺寸 */
+  --line-h: 2px;           /* 分隔线粗细 */
+  --rail-link: calc(var(--rail-w) + var(--gap) - 27px);  /* 标签→板块连接线长度（≈栏宽+栏间距−标签厚度−圆点） */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* scroll-padding：锚点跳转时目标板块避开吸顶页头（高度随断点变化，见底部媒体查询） */
+html { scroll-behavior: smooth; scroll-padding-top: 170px; }
+
+/* 字体栈上移到 html：挂在 <body> 之外的元素（开场克隆菜单等）同样继承；
+   栈尾 sans-serif 兜底，任何加载阶段都不会露出 Times 等衬线默认字体 */
+html { font-family: "Kreadon", sans-serif; }
+
+body {
+  font-family: "Kreadon", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgb(209, 209, 209);
+}
+
+::-moz-selection {
+  background: rgb(209, 209, 209);
+}
+
+::-webkit-selection {
+  background: rgb(209, 209, 209);
+}
+
+/* scroll bar style */
+
+body {
+  --sb-track-color: #ffffff;
+  --sb-thumb-color: #000000;
+  --sb-size: 10px;
+}
+
+body::-webkit-scrollbar {
+  width: var(--sb-size)
+}
+
+body::-webkit-scrollbar-track {
+  background: var(--sb-track-color);
+  border-radius: 10px;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: var(--sb-thumb-color);
+  border-radius: 10px;
+  
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  body {
+    scrollbar-color: var(--sb-thumb-color)
+                     var(--sb-track-color);
+  }
+}
+
+
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; }  /* 表单控件不落回浏览器默认字体 */
+ul { list-style: none; }
+
+h1, h2, h3 {
+  text-transform: uppercase;
+  line-height: 1;
+}
+
+/* ---------- 通用工具类 ---------- */
+.container {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+}
+
+/* 大写小字号标签（栏目标签、按钮等） */
+.u-label {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+/* 描边按钮（悬停反白） */
+.btn {
+  display: inline-block;
+  border: 1px solid var(--ink);
+  padding: 10px 28px;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  transition: background 0.2s, color 0.2s;
+  cursor: pointer;
+  background: transparent;
+}
+.btn:hover { background: var(--ink); color: #fff; }
+
+/* 状态徽章 */
+.chip {
+  display: inline-block;
+  color: var(--gray);
+  font-size: 20px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.chip--ghost { background: transparent; color: var(--gray); }
+
+/* 图片框：固定宽高比容器 + cover 填充图片
+   --ratio 控制宽高比；图片加载前显示底色 */
+.img-box {
+  position: relative;
+  display: block;
+  background: #ececec;
+  overflow: hidden;
+}
+.img-box::before { content: ""; display: block; padding-top: var(--ratio, 75%); }
+.img-box img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* 悬停时图片在固定框内逐渐放大（框 overflow:hidden 裁切） */
+  transition: transform 0.5s ease;
+  will-change: transform;
+}
+.img-box:hover img { transform: scale(1.08); }
+.r-43  { --ratio: 75%; }     /* 4:3  */
+.r-169 { --ratio: 56.25%; }  /* 16:9 */
+.r-32  { --ratio: 66.667%; } /* 3:2  */
+.r-11  {
+  /*--ratio: 100%; */
+}    /* 1:1  */
+
+/* ---------- 分隔线母题：横线右端以 10px 黑色圆点收尾 ----------
+   横线起点统一在 .content 内容列左缘（rail 宽 + 栏间距），
+   终点止于右端圆点左缘；
+   圆点圆心与横线对齐；
+   尺寸由 --dot（圆点）与 --line-h（线粗）统一控制 */
+.header-inner, .row, .site-footer .container { position: relative; }
+
+/* 顶部分隔线（板块之间）：起点=内容列左缘 */
+.row::before {
+  content: "";
+  position: absolute;
+  top: 0; left: calc(var(--rail-w) + var(--gap)); right: calc(var(--dot) / 2);  /* 线延伸至圆点中心 */
+  height: var(--line-h);
+  background: var(--line);
+}
+/* 页头底线 / 页脚顶线：与板块线同起点（内容列左缘）、同终点 */
+.header-inner::before, .site-footer .container::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--pad-x) + var(--rail-w) + var(--gap));
+  right: calc(calc(var(--dot) / 2) + var(--pad-x));  /* 线延伸至圆点中心 */
+  height: var(--line-h);
+  background: var(--line);
+}
+.header-inner::before { bottom: 0; }
+.site-footer .container::before { top: 0; }
+/* 10px 黑色圆点（垂直居中于横线，偏移随 --line-h 自动重算） */
+.row::after, .site-footer .container::after, .header-inner::after {
+  content: "";
+  position: absolute;
+  width: var(--dot); height: var(--dot);
+  border-radius: 50%;
+  background: var(--ink);
+}
+.row::after, .site-footer .container::after { top: calc((var(--line-h) - var(--dot)) / 2); right: calc(var(--dot) / -2); /* 圆点中心对齐内容右缘 */ }
+.header-inner::after { bottom: calc((var(--line-h) - var(--dot)) / 2); right: calc(var(--pad-x) - var(--dot) / 2);  /* 圆点中心对齐内容右缘 */ }
+/* 页脚容器横跨全宽（含 --pad-x 内边距），圆点同样内缩才能贴合横线右端 */
+.site-footer .container::after { right: calc(var(--pad-x) - var(--dot) / 2);  /* 圆点中心对齐内容右缘 */ }
+
+/* 首个板块无顶部分隔线 */
+.row--first::before, .row--first::after { display: none; }
+/* 无顶部分隔线的板块（板块之间不需要分隔线时加 .row--flat） */
+.row--flat::before, .row--flat::after { display: none; }
+
+/* 分隔线入场动画（.in-view 由脚本在元素进入视口时添加，只播一次）：
+   横线自左向右画出(0.35s)，随后右端圆点弹出(延迟 0.3s)——与栏目标签连接线同节奏 */
+.row::before, .header-inner::before, .site-footer .container::before {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.5s ease;
+}
+.row::after, .header-inner::after, .site-footer .container::after {
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.row.in-view::before, .header-inner.in-view::before, .site-footer .container.in-view::before {
+  transform: scaleX(1);
+}
+.row.in-view::after, .header-inner.in-view::after, .site-footer .container.in-view::after {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: 0.45s;   /* 等横线画完，圆点再出现 */
+}
+
+/* ==========================================================
+   1. 顶部页头：Logo + 副标语 | 主导航 | 语言/搜索
+   分栏：flex 单行，手机版自动换行
+   （底部为「横线 + 圆点」分隔线，见分隔线母题）
+   ========================================================== */
+/* 吸顶页头：始终固定在视口顶部，正文从其下方滑过；
+   sticky 方案无需为正文补偿页头高度，窄屏换行变高时自动适应 */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 28px var(--pad-x);
+  max-width: var(--max-w);
+  margin: 0 auto;
+  flex-wrap: wrap;
+}
+
+/* 品牌：环形文字 Logo + 副标语 */
+.brand { display: flex; align-items: center; gap: 20px; }
+.logo-svg { width: 120px; height: 120px; flex-shrink: 0; }
+.brand-tagline {
+  max-width: 190px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  line-height: 1.6;
+}
+
+/* 主导航（圆点分隔） */
+.main-nav { display: flex; align-items: center; gap: 30px; }
+.main-nav a {
+  position: relative;
+  font-size: 35px;
+  letter-spacing: -1px;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1;   /* 盒高=文字 em 高，标线按文字高度定位 */
+  padding: 2px 0;
+}
+/* 激活/悬停标线：2px 粗线压在文字底部约 1/5 处（类删除线），
+   两侧各延长 14px，两端收于 7px 圆点（呼应全站分隔线母题）。
+   分层背景：中间横线 + 左右两个径向渐变圆点；
+   上下位置调 top，线粗调第二层的 2px，圆点直径调 7px 三处 */
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: -14px; right: -14px;
+  top: calc(70% - 2.5px);
+  height: 7px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) 7px center / calc(100% - 14px) 2px no-repeat,
+    radial-gradient(var(--ink) 3.5px, transparent 3.5px) left center / 7px 7px no-repeat,
+    radial-gradient(var(--ink) 3.5px, transparent 3.5px) right center / 7px 7px no-repeat;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+.main-nav a:hover::after, .main-nav a.is-active::after { opacity: 1; }
+
+/* 语言切换 + 搜索 */
+.header-tools { display: flex; align-items: center; gap: 6px; }
+.lang-toggle {
+  border: none;
+  background-color: transparent;
+  font-size: 30px;
+  width: 40px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.lang-toggle:hover { background: var(--ink); color: #fff; }
+.search-btn { background: none; border: none; cursor: pointer; padding: 4px; display: flex; }
+.mag-glass {
+  width: 28px;
+}
+
+/* ==========================================================
+   2. 主内容区
+   每个板块 = .row（grid 两栏：左侧 rail 竖排栏目标签 + 右侧内容）
+   板块之间用「横线 + 右端圆点」分隔线（见分隔线母题）
+   ========================================================== */
+main { display: block; }
+
+.row {
+  display: grid;
+  grid-template-columns: var(--rail-w) 1fr;
+  gap: var(--gap);
+  padding: 56px 0;
+}
+.row--first { padding-top: 64px; }
+
+/* 间距收紧：活动→委任创作 与 观点 组（文章/对话/播客s）*/
+#events { padding-bottom: 24px; }
+#commissions { padding-top: 24px; }
+#ideas { padding-bottom: 24px; }
+.row--tight { padding-top: 24px; padding-bottom: 24px; }
+.row--tight:last-of-type { padding-bottom: 56px; }  /* 组尾(播客s)恢复与页脚的正常间距 */
+
+/* 左侧栏目标签（竖排文字）+ 与右侧板块的连接线
+   标签的垂直位置由页面底部脚本对齐到各板块首图的垂直中心（margin-top） */
+.rail { position: relative; }
+.rail-label {
+  display: flex;
+  align-items: center;
+  width: calc(var(--rail-w) + var(--gap));  /* 横排标签：横跨栏宽+栏间距，线方能伸到内容区左缘 */
+  white-space: nowrap;
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+/* 连接线：标签已改横排，用 flex 让横线从文字右端延伸、止于圆点（圆点右缘贴内容区左缘）。
+   ::before=横线(flex:1 自动补齐到圆点)，::after=圆点；文字为匿名 flex 项(order 0) */
+.rail-label::before {         /* 横线：自文字右端延伸 */
+  content: "";
+  order: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: var(--line-h);
+  margin-left: 10px;
+  background: var(--line);
+}
+.rail-label::after {          /* 末端圆点 */
+  content: "";
+  order: 2;
+  flex: 0 0 auto;
+  width: var(--dot); height: var(--dot);
+  border-radius: 50%;
+  background: var(--ink);
+}
+/* 连接线动画：仅当前板块显示（.is-current 由脚本在板块进入视口时切换，
+   与分隔线同触发时机）。接续序列：分隔线(0.35s) → 分隔线圆点(+0.3s)
+   → 连接线(+0.45s) → 连接线圆点(+0.65s)；离场无延迟、立即收回。
+   横线自左向右画出（origin left），圆点随后弹出 */
+.rail-label::before {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s ease;
+}
+.rail-label::after {
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.rail-label.is-current::before {
+  transform: scaleX(1);
+  transition-delay: 0.45s;   /* 等分隔线画完，紧随其后 */
+}
+.rail-label.is-current::after {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: 0.8s;   /* 连接线画完圆点再出 */
+}
+
+/* ---------- 板块 1：EXHIBITIONS 展览 ----------
+   分栏：主推位(约2/3) + 侧栏列表(1/3)，内部纵向堆叠 */
+.feat-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 56px 30px;
+  align-items: start;
+}
+
+.feat-title {
+  font-size: clamp(26px, 6vw, 70px);
+  font-weight: 700;
+  line-height: 1;
+  margin: 18px 0 0;
+}
+
+.feat-title a:hover {
+  /*border-bottom: 3px solid;*/
+  text-decoration: underline;
+  text-decoration-thickness: 4px;
+}
+.feat-excerpt { color: var(--ink); max-width: 640px; margin-bottom: 18px; }
+.read-more {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 3px;
+}
+.read-more:hover { opacity: 0.6; }
+
+.side-list { display: grid; gap: 44px; }
+.card-title {
+  font-size: 30px;
+  font-weight: 700;
+  margin: 14px 0 0;
+  line-height: 120%;
+}
+.card-title a:hover { text-decoration: underline; }
+
+/* VIEW ALL ... 按钮行 */
+.row-actions { margin-top: 30px; }
+
+/* ---------- 板块 2 / 3：EVENTS、COMMISSIONS ----------
+   分栏：三等分卡片栅格 */
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+}
+.card-sub {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gray);
+}
+
+/* ---------- 板块 4：VIDEOS 视频 ----------
+   分栏：视频缩略图(约2/3) + 右侧文字说明(1/3) */
+.video-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 56px 30px;
+  align-items: center;
+}
+.video-overlay {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 14px 6px 6px;
+  z-index: 1;
+  color: white;
+}
+.play-icon {
+  width: 40px; height: 40px;
+  border: 1px solid white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.video-caption { font-size: 11px; letter-spacing: 0.12em; }
+.video-grid h2 {
+  font-size: clamp(22px, 2.4vw, 32px);
+  margin-bottom: 18px;
+}
+.video-grid p { color: var(--ink); margin-bottom: 26px; }
+
+/* ---------- 板块 5：IDEAS（WRITINGS / CONVERSATIONS / PODCASTS） ----------
+   每个 .idea-row 分栏：左文字(1fr) + 右方形缩略图(固定 240px) */
+.idea-row {
+  display: grid;
+  grid-template-columns: 1fr 240px;
+  gap: var(--gap);
+  padding: 30px 0;
+}
+.row .idea-row:first-of-type { padding-top: 0; }
+.row .idea-row:last-of-type { padding-bottom: 0; }
+
+.idea-author {
+  text-transform: uppercase;
+  color: var(--gray);
+  font-weight: 700;
+  letter-spacing: 0.1;
+  font-size: 20px;
+}
+.idea-title {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  line-height: 120%;
+}
+.idea-title a:hover { text-decoration: underline; }
+.idea-excerpt { color: var(--ink); max-width: 620px; }
+
+/* ==========================================================
+   3. 页脚
+   分栏：上行（品牌 | 关于）→ 中行三栏（关注我们 | 参观 | 联系）
+   ========================================================== */
+.site-footer { margin-top: 8px; }
+
+.footer-info {
+  display: grid;
+  grid-template-columns: var(--rail-w) 1fr;
+  gap: var(--gap);
+  padding: 48px 0;
+}
+.footer-brand { display: flex; align-items: center; gap: 20px; }
+.footer-brand .logo-svg { width: 72px; height: 72px; }
+.footer-brand-name {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+.footer-brand-tag {}
+
+.footer-about h3, .footer-col h3 {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.footer-about p { 
+  color: black; 
+  margin-bottom: 16px; 
+}
+
+.footer-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--gap);
+  padding: 48px 0;
+  padding-left: calc(var(--rail-w) + var(--gap));  /* 与 .footer-info 同起点 */
+}
+
+/* 关注我们：邮件订阅 + 社交图标 */
+.newsletter { display: flex; align-items: stretch; gap: 7.5px; margin-bottom: 24px; }
+.newsletter .btn { display: flex; align-items: center; height: 40px; padding: 0 28px; }  /* 订阅按钮与输入框同高、文字垂直居中 */
+.newsletter input {
+  flex: 1;
+  min-width: 0;
+  max-width: calc(75% - 100px);  /* 桌面输入框宽 75%（减去按钮+间距约 134px 后取 3/4） */
+  border: 1px solid var(--ink);
+  background: transparent;
+  padding: 0 14px;
+  height: 40px;   /* 与页脚按钮同高 */
+  line-height: 38px;   /* 40px − 2px 边框，文字垂直居中 */
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  outline: none;
+}
+.newsletter input::placeholder { color: #bbbbbb; }
+.socials { display: flex; flex-wrap: wrap; gap: 10px; }
+.social-link {
+  width: 36px; height: 36px;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  transition: background 0.2s, color 0.2s;
+}
+.social-link:hover { background: var(--ink); color: #fff; }
+
+/* 参观 / 联系 */
+.footer-col p, .footer-col a { color: var(--ink);}
+.footer-col a:hover { color: var(--ink); }
+.footer-col a.btn:hover { color: #fff; }  /* 预约按钮：悬停反白，与页内其他 .btn 一致 */
+.footer-col .strong { color: var(--ink); letter-spacing: 0.1em; }
+.footer-col li { margin-bottom: 6px; }
+
+.footer-bar {
+  display: flex;
+  justify-content: flex-end;
+  padding: 22px 0 30px;
+}
+.footer-bar p { font-size: 10px; letter-spacing: 0.2em; color: var(--gray); text-transform: uppercase; }
+
+/* ==========================================================
+   4. 响应式（基础适配）
+   手机版可直接在以下断点上继续扩展
+   ========================================================== */
+
+/* 平板：栏目栏收窄、三栏卡片变两栏、主推/视频两栏变单栏 */
+@media (max-width: 1024px) {
+  :root { --rail-w: 120px; --gap: 32px; --pad-x: 32px; }
+  /* 平板字距已随基础规则统一为 0.1em */
+  html { scroll-padding-top: 255px; }  /* 页头换行变高 */
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .feat-grid, .video-grid { grid-template-columns: 1fr; gap: 40px; }
+  .side-list { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .footer-cols { grid-template-columns: repeat(2, 1fr); row-gap: 44px; }
+}
+
+/* 手机：左侧标签栏改为顶部横排标题，全部栅格折叠为单栏 */
+@media (max-width: 720px) {
+  :root { --pad-x: 20px; }
+  .footer-bar { justify-content: flex-start; }  /* 手机版权行左对齐 */
+  html { scroll-padding-top: 215px; }  /* 手机页头多行换行 */
+  .logo-svg { width: 100px; height: 100px; }  /* 手机端 logo 保持 100px */
+  /* 单栏布局无 rail 列，分隔线起点还原 */
+  .row::before { left: 0; }
+  .header-inner::before, .site-footer .container::before { left: var(--pad-x); }
+  .header-inner::before, .header-inner::after { display: none; }  /* 手机版：页头下不画分隔线 */
+  .footer-info, .footer-cols { padding-left: 0; }
+  /* 手机收紧 about 与三栏的间距（原 48+48=96px） */
+  .footer-info { padding-bottom: 20px; }
+  .footer-cols { padding-top: 60px; }   /* 手机版：分隔线与 Visit 间距加大3倍 */
+  .row { grid-template-columns: 1fr; gap: 12px; padding: 30px 0; }  /* 栏目标题与内容间距减半 */
+  .rail-label { display: block; width: auto; font-size: 15px; }  /* 手机栏目标签 15px */
+  .footer-info .rail-label { margin-top: 0; }  /* 手机 About 标题不额外下移 */
+  .btn { padding: 10px 28px; }  /* 手机按钮内边距 */
+  .newsletter input { max-width: none; }  /* 手机输入框恢复全宽 */
+  .rail-label::before, .rail-label::after { display: none; }  /* 横排标题下不画连接线 */
+  .grid-3, .side-list { grid-template-columns: 1fr; }
+  .idea-row { grid-template-columns: 1fr; }
+  .idea-row .img-box { order: -1; }
+  .footer-info, .footer-cols { grid-template-columns: 1fr; }
+}
+
+/* ==========================================================
+   参观 页布局：大标题 → 场馆图+信息侧栏 → 三等分栏(票务/守则/政策)
+   ========================================================== */
+.visit-title {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 700;
+  line-height: 1.05;
+  margin: 0 0 40px;
+}
+/* 与 visit-cols 共用同一套三等分轨道：图片跨前两栏(2)，信息栏占第三栏(1)，
+   信息栏宽度与下方各栏严格相等、竖向分界线对齐 */
+.visit-main {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px var(--gap);
+  align-items: start;
+  margin-bottom: 32px;
+}
+.visit-main .img-box { grid-column: span 2; }
+.visit-info { grid-column: 3; }
+.visit-info h3, .visit-cols h3 {
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.visit-info .v-block { margin-bottom: 48px; }  /* 拉开 Hours/Address/Contact 间距 */
+.visit-info .v-block:last-child { margin-bottom: 0; }
+.visit-info p { color: var(--ink); margin-bottom: 4px; }
+.visit-info .strong { color: var(--ink); font-weight: 700; }
+.visit-cols { align-items: start; }
+.visit-col p { margin-bottom: 4px; }
+.visit-col .strong { color: var(--ink); font-weight: 700; }
+.visit-col .btn { margin-top: 18px; }
+
+/* 场馆主图不做悬停放大（同详情页主视觉处理） */
+.visit-main .img-box:hover img { transform: none; }
+
+@media (max-width: 1024px) {
+  .visit-main { grid-template-columns: 1fr; gap: 32px; }
+  .visit-main .img-box, .visit-info { grid-column: auto; }  /* 单栏折叠时还原跨栏 */
+}
+
+/* ==========================================================
+   手机版滑出菜单（≤720px）：右上角「三线滑钮」图标，点开滑下菜单，
+   点菜单项收起并跳转/滚动到对应位置
+   ========================================================== */
+.menu-toggle {
+  display: none;
+  background: none; border: 0; padding: 8px 2px; cursor: pointer;
+}
+.menu-toggle span {
+  display: block; position: relative;
+  width: 24px; height: 2px; margin: 6px 0;
+  background: var(--ink); border-radius: 1px;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+/* 每条线上的滑钮圆点：上右 / 中中 / 下左 */
+.menu-toggle span::after {
+  content: ""; position: absolute; top: 50%; right: 0;
+  width: 6px; height: 6px; margin-top: -3px; border-radius: 50%;
+  background: var(--ink);
+}
+.menu-toggle span:nth-child(2)::after { right: 9px; }
+.menu-toggle span:nth-child(3)::after { right: auto; left: 0; }
+/* 打开态：图标变 ×（圆点隐藏） */
+.menu-toggle.is-open span::after { display: none; }
+.menu-toggle.is-open span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-toggle.is-open span:nth-child(2) { opacity: 0; }
+.menu-toggle.is-open span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+.mobile-menu {
+  display: none;
+  position: absolute;           /* 脱离文档流：展开不推挤下方内容 */
+  left: 0; right: 0; top: 100%; /* 从页头底缘开始 */
+  height: calc(100vh - 100%);   /* 铺满页头以下的整屏 */
+  background: var(--bg);
+  overflow-y: auto;
+  transform: translateY(-101%);
+  visibility: hidden;
+  transition: transform 0.35s ease, visibility 0.35s;
+}
+.mobile-menu > a:first-of-type { padding-top: 26px; }
+.mobile-menu > a {
+  position: relative; display: block;
+  font-size: 35px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: -1px; line-height: 1; color: var(--ink);
+  padding: 20px var(--pad-x) 18px;
+}
+/* 每项下方分隔线：右端圆点（全站母题） */
+.mobile-menu > a::before {
+  content: ""; position: absolute;
+  left: var(--pad-x); right: calc(var(--pad-x) + var(--dot) / 2);  /* 线延伸至圆点中心 */ bottom: 0;
+  height: 2px; background: var(--ink);
+  transform: scaleX(0);            /* 默认不画：菜单展开时自左向右画出 */
+  transform-origin: left center;
+  transition: transform 0.45s ease;
+}
+.mobile-menu > a::after {
+  content: ""; position: absolute;
+  right: calc(var(--pad-x) - var(--dot) / 2);  /* 圆点中心对齐内容右缘 */ bottom: -4px;
+  width: 10px; height: 10px; border-radius: 50%; background: var(--ink);
+  transform: scale(0);             /* 线画完后圆点弹出 */
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+/* 展开时逐项依次画线+弹点（每项 0.28s 错峰；延迟只加入场方向，收起立即复位） */
+.site-header.menu-open .mobile-menu > a::before { transform: scaleX(1); }
+.site-header.menu-open .mobile-menu > a::after { transform: scale(1); opacity: 1; }
+.site-header.menu-open .mobile-menu > a:nth-child(1)::before { transition-delay: 0.15s; }
+.site-header.menu-open .mobile-menu > a:nth-child(1)::after  { transition-delay: 0.6s; }
+.site-header.menu-open .mobile-menu > a:nth-child(2)::before { transition-delay: 0.43s; }
+.site-header.menu-open .mobile-menu > a:nth-child(2)::after  { transition-delay: 0.88s; }
+.site-header.menu-open .mobile-menu > a:nth-child(3)::before { transition-delay: 0.71s; }
+.site-header.menu-open .mobile-menu > a:nth-child(3)::after  { transition-delay: 1.16s; }
+.site-header.menu-open .mobile-menu > a:nth-child(4)::before { transition-delay: 0.99s; }
+.site-header.menu-open .mobile-menu > a:nth-child(4)::after  { transition-delay: 1.44s; }
+.mobile-menu-foot {
+  display: flex; justify-content: flex-end; align-items: center; gap: 18px;
+  padding: 24px var(--pad-x) 30px;
+}
+/* 菜单底部说明文字：两行小字，贴面板底缘 */
+.mobile-menu-note {
+  margin-top: auto;
+  padding: 0 var(--pad-x) 34px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  line-height: 1.7;
+  color: var(--gray);
+}
+
+/* 菜单断点：<1000px 启用手机菜单（隐藏主导航/工具，右上角图标 + 滑出面板） */
+@media (max-width: 999px) {
+  .menu-toggle { display: block; }
+  .mobile-menu { display: flex; flex-direction: column; }
+  .site-header.menu-open .mobile-menu { transform: translateY(0); visibility: visible; }
+  .header-inner { justify-content: space-between; align-items: flex-start; flex-wrap: nowrap; }
+  .header-tools { display: none; }  /* 中/搜索收进手机菜单面板底部 */
+  .brand-tagline { display: block; text-align: left; }
+  .main-nav { display: none; }  /* 导航收进滑出菜单 */
+  .logo-ring { display: none; }  /* 手机版不环绕，恢复横排副标语 */
+}
+
+/* 语言切换改为链接（静态 /zh/ 路径方案） */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: var(--ink);
+  line-height: 1;
+}
+
+/* ==========================================================
+   中文语言覆盖（/zh/ 页面）
+   ========================================================== */
+
+@font-face {
+  font-family: "FrexSansGB";
+  src: url("/assets/fonts/FrexSansGB-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+html[lang="zh"],
+html[lang="zh"] body { font-family: "FrexSansGB", "Kreadon", sans-serif; }
+html[lang="zh"] .main-nav { gap: 51px; }  /* 桌面：保持铺开，间距由项间距承担 */
+html[lang="zh"] .main-nav a { letter-spacing: 0; }
+html[lang="zh"] .mobile-menu > a { letter-spacing: 0; }
+html[lang="zh"] .feat-title,
+html[lang="zh"] .detail-title,
+html[lang="zh"] .card-title,
+html[lang="zh"] .side-title,
+html[lang="zh"] .archive-title,
+html[lang="zh"] .visit-title,
+html[lang="zh"] .idea-title { letter-spacing: 0; }
+
+/* 图标版社交按钮：常态 36px 圆·1px 黑描边·白底黑图标；悬停/按下切换黑底白图标 */
+.social-link--icon img { width: 34px; height: 34px; display: block; }
+.social-link--icon .ic-line { display: none; }
+.social-link--icon:hover .ic-fill, .social-link--icon:active .ic-fill { display: none; }
+.social-link--icon:hover .ic-line, .social-link--icon:active .ic-line { display: block; }
+.social-link--icon { border: none; }  /* 图标版常态无描边圆环 */
+.social-link--icon:hover, .social-link--icon:active { background: transparent; border: 1px solid var(--ink); }  /* 悬停/按下显示黑描边圆环 */
+
+/* 社交图标悬停提示：固定预留两行高度，避免悬停时页脚跳动 */
+.social-hint {
+  flex-basis: 100%;   /* 在 flex 容器内强制独占一行，永远位于图标下方 */
+  position: relative;  /* 为悬浮二维码提供定位基准 */
+  margin-top: 1px;    /* flex 行间距 10px 之外再补 1px → 总间距 11px（原 22px 的一半） */
+  min-height: calc(2 * 1.6em);
+  max-width: 320px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--gray);
+}
+.social-hint strong { color: var(--ink); }
+.social-hint .hint-qr { position: absolute; top: calc(100% - 10px); left: 0; width: 65px; height: 65px; }  /* 悬浮不占高；65px，上移更贴近提示文字 */
+
+
+/* 栏目标签文字：随板块进入视口先淡入，紧接其后连接线画出 */
+.rail-text { opacity: 0; transition: opacity 0.35s ease; }
+.rail-label.is-current .rail-text { opacity: 1; transition-delay: 0.05s; }
+
+/* About 栏目标签：下移 3px 使连接线对齐首行文字垂直中心（桌面） */
+.footer-info .rail-label { margin-top: 3px; }
+
+/* ==========================================================
+   搜索面板：点击放大镜从页头下缘滑出（全宽），含输入框 + 清除 + 提交
+   ========================================================== */
+.search-panel {
+  position: absolute;
+  left: 0; right: 0;
+  top: 100%;
+  background: var(--bg);
+  border-bottom: 2px solid var(--ink);
+  transform: translateY(-101%);
+  visibility: hidden;
+  transition: transform 0.35s ease, visibility 0.35s;
+  z-index: 95;
+}
+.site-header.search-open .search-panel { transform: translateY(0); visibility: visible; }
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0 var(--pad-x);
+  height: 64px;
+}
+.search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 20px;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  outline: none;
+}
+.search-input::placeholder { color: #bbbbbb; }
+.search-input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.search-close, .search-go {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  font-family: inherit;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--ink);
+}
+.search-go { font-size: 26px; }
+
+/* ==========================================================
+   搜索（桌面）：内联展开——从放大镜向左延伸，覆盖语言切换，不碰导航
+   ========================================================== */
+.inline-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 0;
+  overflow: hidden;
+  transition: width 0.3s ease;
+}
+.site-header.search-open .inline-search {
+  width: 240px;
+  border: 1px solid var(--ink);
+  padding: 0 5px;
+}
+.site-header.search-open .lang-toggle { display: none; }
+.inline-search-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--ink);
+  outline: none;
+  padding: 4px 0;
+}
+.inline-search-input::placeholder { color: #bbbbbb; }
+.inline-search-input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.inline-search-close, .inline-search-go {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px;
+  font-family: inherit;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--ink);
+}
+.inline-search-go { font-size: 24px; }
+
+/* 手机全宽搜索面板在桌面隐藏（桌面用内联版） */
+@media (min-width: 1000px) {
+  .search-panel { display: none; }
+}
+
+.search-close, .inline-search-close {
+  position: relative;
+  width: 26px; height: 28px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+.search-close::before, .search-close::after,
+.inline-search-close::before, .inline-search-close::after {
+  content: "";
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 34px; height: 2px;
+  background: var(--ink);
+}
+.search-close::before, .inline-search-close::before { transform: translate(-50%, -50%) rotate(45deg); }
+.search-close::after, .inline-search-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
+
+@media (max-width: 999px) {
+  .mobile-menu-foot .inline-search {
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 0;
+    transition: max-width 0.3s ease;
+  }
+  .site-header.search-open .mobile-menu-foot .inline-search {
+    max-width: 100%;
+  }
+}
+</style>
+<style>
+/* ==========================================================
+   搜索结果页：大号搜索框 → 结果数 → 结果列表
+   ========================================================== */
+.sr-form { display: flex; align-items: center; gap: 18px; border-bottom: 2px solid var(--ink); padding: 6px 0 10px; }
+.sr-input { flex: 1; min-width: 0; border: none; background: transparent; font-family: inherit; font-size: clamp(24px, 3vw, 40px); letter-spacing: 0.01em; color: var(--ink); outline: none; }
+.sr-input::placeholder { color: #bbbbbb; }
+.sr-input::-webkit-search-cancel-button { -webkit-appearance: none; }
+.sr-go { background: none; border: none; cursor: pointer; font-family: inherit; font-size: 30px; line-height: 1; color: var(--ink); padding: 2px; }
+.sr-count { margin: 24px 0 6px; font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gray); }
+.sr-list { display: grid; }
+.sr-item { display: grid; grid-template-columns: 120px 1fr; gap: 24px; padding: 26px 0; border-top: 1px solid #e4e4e4; align-items: start; }
+.sr-item:first-child { border-top: none; }
+.sr-item--text { grid-template-columns: 1fr; }
+.sr-thumb { width: 120px; }
+.sr-cat { font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gray); margin-bottom: 8px; }
+.sr-title { font-size: 26px; font-weight: 700; line-height: 1.15; margin-bottom: 8px; }
+.sr-title a:hover { text-decoration: underline; }
+.sr-desc { font-size: 15px; color: var(--ink); }
+.sr-empty { padding: 34px 0; font-size: 15px; color: var(--gray); }
+@media (max-width: 720px) {
+  .sr-item { grid-template-columns: 1fr; gap: 14px; }
+  .sr-thumb { width: 100%; }
+  .sr-form { gap: 12px; }
+}
+
+/* 页头 logo 环形副标语（全站常驻） */
+.logo-wrap { position: relative; display: inline-block; flex-shrink: 0; line-height: 0; }
+.logo-ring { position: absolute; left: -21%; top: -21%; width: 142%; height: 142%; pointer-events: none; overflow: visible; }
+@media (min-width: 1000px) { .brand-tagline { display: none; } }
+
+@font-face {
+  font-family: "FrexSansGB";
+  src: url("/assets/fonts/FrexSansGB-Text.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FrexSansGB";
+  src: url("/assets/fonts/FrexSansGB-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* 环形副标语入场：绕 logo 旋转约 45° 隐现，落位停稳 */
+@keyframes kc-ring-in {
+  from { opacity: 0; transform: rotate(-45deg); }
+  to { opacity: 1; transform: rotate(0deg); }
+}
+.logo-ring { animation: kc-ring-in 0.8s ease 0.15s both; }
+/* 图片比例：统一 4:3（脚本见页尾；竖图完整显示，左右留白为白色） */
+.img-box img{transform:none !important}
+/* 竖图：外框连同图片整体放大 25%（仍为 4:3，与横版图框分开计算尺寸），左右留白为白色 */
+.img-box.img-contain { background: #fff; width: 125%; margin-left: -12.5%; margin-right: -12.5%; z-index: 1; }
+.img-box.img-contain img { object-fit: contain; background: #fff; }
+.rail-label { position: relative; z-index: 2; }   /* 竖版图框向左溢出时，栏目标签的连线与圆点保持在图框上层 */
+.detail-side { position: relative; z-index: 3; }   /* 竖版图框向右溢出时，右侧栏内容保持在图框上层（溢出区域为竖图 contain 后的白色留白） */
+@media (max-width: 1024px) { html { overflow-x: hidden; } }   /* 平板端与手机端竖版图框同样放大 125%，溢出屏幕边缘部分裁切，避免出现横向滚动条 */
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+
+    <!-- 品牌：Logo + 副标语 -->
+    <a class="brand" href="/zh/index.html" aria-label="Knitting Circle 首页">
+      <span class="logo-wrap"><img class="logo-svg" src="/assets/images/icons/kc-final-logo.png" alt="Knitting Circle" width="84" height="84"><svg class="logo-ring" viewBox="0 0 1000 1000" aria-hidden="true"><defs><path id="kcRingArc" d="M 396.0 111.7 A 402 402 0 0 1 888.3 604.0"/></defs><text style="font-family:'FrexSansGB','Kreadon',sans-serif;font-weight:400;fill:#000;font-size:60px;"><textPath href="#kcRingArc" startOffset="0">连接科技、<tspan dx="-36">文化与社群</tspan></textPath></text></svg></span>
+      <span class="brand-tagline">连接科技、文化与社群</span>
+    </a>
+
+    <!-- 主导航 -->
+    <nav class="main-nav u-label" aria-label="主导航">
+      <a href="/zh/index.html#exhibitions">展览与活动</a>
+      <a href="/zh/ideas.html">思考</a>
+      <a href="/zh/about.html">关于</a>
+      <a href="/zh/visit.html">参观</a>
+    </nav>
+
+    <!-- 语言切换 + 搜索 -->
+    <div class="header-tools">
+      <a class="lang-toggle" href="/search-result.html" aria-label="Switch to English">EN</a>
+            <form class="inline-search" role="search" onsubmit="return false;">
+        <input class="inline-search-input" type="search" placeholder="关键词" aria-label="搜索">
+        <button class="inline-search-go" type="submit" aria-label="搜索">→</button>
+      </form>
+<button class="search-btn" type="button" aria-label="搜索">
+        <!-- <svg width="19" height="19" viewBox="0 0 19 19" fill="none" aria-hidden="true">
+          <circle cx="7.5" cy="7.5" r="6" stroke="#111" stroke-width="1.2"/>
+          <line x1="12.2" y1="12.2" x2="17.5" y2="17.5" stroke="#111" stroke-width="1.2"/>
+        </svg> -->
+        <img src="/assets/images/icons/mag-glass.png" class="mag-glass">
+      </button>
+    </div>
+    <!-- 手机版菜单按钮（≤720px 显示） -->
+    <button class="menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+
+  <!-- 手机版滑出菜单（≤720px 显示） -->
+  <nav class="mobile-menu" aria-label="手机导航">
+    <a href="/zh/index.html#exhibitions">展览与活动</a>
+    <a href="/zh/ideas.html">思考</a>
+    <a href="/zh/about.html">关于</a>
+    <a href="/zh/visit.html">参观</a>
+    <div class="mobile-menu-foot">
+      <a class="lang-toggle" href="/search-result.html" aria-label="Switch to English">EN</a>
+                  <form class="inline-search" role="search" onsubmit="return false;">
+        <input class="inline-search-input" type="search" placeholder="关键词" aria-label="搜索">
+        <button class="inline-search-go" type="submit" aria-label="搜索">→</button>
+      </form>
+<button class="search-btn" type="button" aria-label="搜索">
+              <!-- <svg width="19" height="19" viewBox="0 0 19 19" fill="none" aria-hidden="true">
+                <circle cx="7.5" cy="7.5" r="6" stroke="#111" stroke-width="1.2"/>
+                <line x1="12.2" y1="12.2" x2="17.5" y2="17.5" stroke="#111" stroke-width="1.2"/>
+              </svg> -->
+              <img src="/assets/images/icons/mag-glass.png" class="mag-glass">
+            </button>
+    </div>
+    <!-- <p class="mobile-menu-note">编圆创立于2026年，是一间独立艺术空间。编圆隶属于鸿鹄汇，亚洲首个面向一人公司的加速器。</p> -->
+  </nav>
+</header>
+<main class="container">
+
+  <!-- ================= SEARCH 搜索结果页 =================
+       分栏：左侧竖排标签 | 大号搜索框 → 结果数 → 结果列表 -->
+  <section class="row row--first" id="search">
+    <aside class="rail" aria-hidden="true"><span class="rail-label"><span class="rail-text">搜索</span></span></aside>
+
+    <div class="content">
+      <form class="sr-form" role="search" onsubmit="return false;">
+        <input class="sr-input" type="search" placeholder="关键词" aria-label="搜索">
+        <button class="sr-go" type="submit" aria-label="搜索">→</button>
+      </form>
+      <p class="sr-count" aria-live="polite"></p>
+      <div class="sr-list" id="search-results"></div>
+      <p class="sr-empty" hidden>未找到相关结果。</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+
+    <div class="footer-cols" id="visit">
+
+      <div class="footer-col">
+        <h3>参观</h3>
+        <!-- <h4 style="margin:12px 0 6px 0;">开放时间</h4>
+        <ul>
+          <li>正午至晚上7点<br>周二至周日（周一闭馆）</li>
+        </ul> -->
+        <p style="margin:12px 0 6px 0;">请联系我们预约参观</p>
+        <a class="btn" href="https://shop655054.fanzhi.cn/" target="_blank" rel="noopener noreferrer" style="margin:4px 0 12px 0;">预约</a>
+        <h4 style="margin:12px 0 6px 0;">地址</h4>
+        <ul>
+          <li>中国杭州上城区<br>九华路一号9号楼</li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>联系我们</h3>
+        <ul>
+          <li><a href="mailto:contact@knittingcircle.art">contact@knittingcircle.art</a></li>
+        </ul>
+        <h4 style="margin:12px 0 6px 0;">与我们合作</h4>
+        <ul>
+          <li><a href="mailto:collaborations@knittingcircle.art">collaborations@knittingcircle.art</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>关注我们</h3>
+        <h4 style="margin:12px 0 6px 0;">邮件订阅</h4>
+        <form class="newsletter" action="#" onsubmit="return false;">
+          <input type="email" placeholder="邮箱地址" aria-label="邮箱地址">
+          <button class="btn" type="submit">订阅</button>
+        </form>
+        <h4 style="margin:12px 0 6px 0;">社交媒体</h4>
+        <div class="socials">
+          <a class="social-link social-link--icon" href="https://www.instagram.com/knittingcircle.art/" aria-label="Instagram"><img class="ic-line" src="/assets/images/icons/social-instagram-line.svg" alt="" width="34" height="34"><img class="ic-fill" src="/assets/images/icons/social-instagram.svg" alt="Instagram" width="34" height="34"></a>
+          <!-- <a class="social-link" href="#" aria-label="Threads">TH</a>
+          <a class="social-link" href="#" aria-label="Facebook">FB</a>
+          <a class="social-link" href="#" aria-label="TikTok">TT</a>
+          <a class="social-link" href="#" aria-label="X">X</a>
+          <a class="social-link" href="#" aria-label="YouTube">YT</a> -->
+          <a class="social-link social-link--icon" aria-label="WeChat"><img class="ic-line" src="/assets/images/icons/social-wechat-line.svg" alt="" width="34" height="34"><img class="ic-fill" src="/assets/images/icons/social-wechat.svg" alt="WeChat" width="34" height="34"></a>
+          <a class="social-link social-link--icon" aria-label="Rednote"><img class="ic-line" src="/assets/images/icons/social-xiaohongshu-line.svg" alt="" width="34" height="34"><img class="ic-fill" src="/assets/images/icons/social-xiaohongshu.svg" alt="小红书" width="34" height="34"></a>
+        
+        <p class="social-hint" aria-live="polite"></p>
+      </div>
+      </div>
+    </div>
+
+    <!-- 底行：版权 -->
+    <div class="footer-bar">
+      <p>© 2026 编圆 Knitting Circle 保留所有权利。</p>
+    </div>
+  </div>
+</footer>
+<script>
+/* 栏目连接线：板块进入视口时揭晓（与分隔线同节奏，只播一次） */
+(function () {
+  var rowLabels = Array.prototype.slice.call(document.querySelectorAll('.row, .footer-info')).map(function (row) {
+    return { row: row, label: row.querySelector('.rail-label') };
+  }).filter(function (o) { return o.label; });
+  if ('IntersectionObserver' in window) {
+    var railIO = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          rowLabels.forEach(function (o) {
+            if (o.row === en.target) o.label.classList.add('is-current');
+          });
+          railIO.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    rowLabels.forEach(function (o) { railIO.observe(o.row); });
+  } else {
+    rowLabels.forEach(function (o) { o.label.classList.add('is-current'); });
+  }
+})();
+
+/* 分隔线入场：进入视口时播放「横线左→右画出、圆点随后弹出」动画（只播一次） */
+(function () {
+  var targets = Array.prototype.slice.call(document.querySelectorAll('.row'));
+  targets.push(document.querySelector('.header-inner'));
+  targets.push(document.querySelector('.site-footer .container'));
+  targets = targets.filter(function (el) { return el; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add('in-view');
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    targets.forEach(function (el) { io.observe(el); });
+  } else {
+    targets.forEach(function (el) { el.classList.add('in-view'); });
+  }
+})();
+</script>
+
+<script>
+/* 手机版菜单：右上角图标开合（图标变×），面板整屏覆盖不推挤内容 */
+(function () {
+  var header = document.querySelector('.site-header');
+  var btn = document.querySelector('.menu-toggle');
+  if (!header || !btn) return;
+  btn.addEventListener('click', function () {
+    var open = header.classList.toggle('menu-open');
+    btn.classList.toggle('is-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? '关闭菜单' : '打开菜单');
+  });
+  Array.prototype.slice.call(document.querySelectorAll('.mobile-menu > a')).forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      header.classList.remove('menu-open');
+      btn.classList.remove('is-open');
+      btn.setAttribute('aria-expanded', 'false');
+      var href = a.getAttribute('href') || '';
+      var hash = href.slice(href.indexOf('#') + 1);
+      var el = hash && document.getElementById(hash);
+      if (!el) return;  /* 跨页链接交给原生跳转 */
+      e.preventDefault();
+      var target = el.getBoundingClientRect().top + window.scrollY - header.offsetHeight - 5;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      if (target > max) {
+        document.body.style.paddingBottom = (target - max) + 'px';
+        max = document.documentElement.scrollHeight - window.innerHeight;
+      }
+      window.scrollTo({ top: Math.min(target, max), behavior: 'smooth' });
+      history.replaceState(null, '', '#' + hash);
+    });
+  });
+  var brand = document.querySelector('.brand');
+  if (brand) brand.addEventListener('click', function (e) {
+    if (!header.classList.contains('menu-open')) return;
+    header.classList.remove('menu-open');
+    btn.classList.remove('is-open');
+    btn.setAttribute('aria-expanded', 'false');
+  });
+  var menu = document.querySelector('.mobile-menu');
+  if (menu) menu.addEventListener('click', function (e) {
+    if (e.target !== menu) return;
+    header.classList.remove('menu-open');
+    btn.classList.remove('is-open');
+    btn.setAttribute('aria-expanded', 'false');
+  });
+})();
+</script>
+
+<script>
+/* 搜索图标：悬停/按下时切换为深色 mag-glass-dark.png，移开恢复 */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('.search-btn'), function (btn) {
+    var img = btn.querySelector('img.mag-glass');
+    if (!img) return;
+    var light = img.getAttribute('src');
+    var dark = light.replace('mag-glass.png', 'mag-glass-dark.png');
+    btn.addEventListener('mouseenter', function () { img.setAttribute('src', dark); });
+    btn.addEventListener('mouseleave', function () { img.setAttribute('src', light); });
+    btn.addEventListener('mousedown', function () { img.setAttribute('src', dark); });
+  });
+})();
+</script>
+
+<script>
+/* 社交图标悬停提示：悬停/聚焦时在图标下方显示对应关注说明，移开清除 */
+(function () {
+  var socials = document.querySelector('.socials');
+  var hint = document.querySelector('.social-hint');
+  if (!socials || !hint) return;
+  var MESSAGES = {
+      'Instagram': '点击前往Instagram关注我们。',
+      'WeChat': '扫描二维码关注我们的微信公众号。<br><img class="hint-qr" src="/assets/images/icons/KC-QR.png" alt="微信公众号二维码">',
+      'Rednote': '在小红书搜索 <strong>编圆 Knitting Circle</strong> 关注我们。'
+    };
+  Array.prototype.forEach.call(socials.querySelectorAll('.social-link'), function (a) {
+    var m = MESSAGES[a.getAttribute('aria-label')] || '';
+    if (!m) return;
+    a.addEventListener('mouseenter', function () { hint.innerHTML = m; });
+    a.addEventListener('focus', function () { hint.innerHTML = m; });
+    a.addEventListener('blur', function () { hint.innerHTML = ''; });
+  });
+  socials.addEventListener('mouseleave', function () { hint.innerHTML = ''; });
+})();
+</script>
+
+<script>
+/* 搜索：点击放大镜开合内联搜索框/手机面板；提交跳转到搜索结果页；Esc/点外部收起 */
+(function () {
+  var header = document.querySelector('.site-header');
+  if (!header) return;
+  function visibleInput() {
+    var inputs = document.querySelectorAll('.search-input, .inline-search-input');
+    for (var i = 0; i < inputs.length; i++) {
+      var el = inputs[i];
+      if (el.offsetParent !== null && getComputedStyle(el).visibility !== 'hidden') return el;
+    }
+    return null;
+  }
+  function setOpen(open) {
+    header.classList.toggle('search-open', open);
+    var panel = document.querySelector('.search-panel');
+    if (panel) panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    if (open) setTimeout(function () { var el = visibleInput(); if (el) el.focus(); }, 360);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.search-btn'), function (btn) {
+    btn.addEventListener('click', function () {
+      if (!btn.closest('.mobile-menu-foot')) {
+        header.classList.remove('menu-open');
+        var mt = document.querySelector('.menu-toggle');
+        if (mt) { mt.classList.remove('is-open'); mt.setAttribute('aria-expanded', 'false'); }
+      }
+      setOpen(!header.classList.contains('search-open'));
+    });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.search-close, .inline-search-close'), function (btn) {
+    btn.addEventListener('click', function () { setOpen(false); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.search-form, .inline-search'), function (f) {
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var input = f.querySelector('.inline-search-input, .search-input');
+      var q = input ? input.value.trim() : '';
+      window.location.href = '/zh/search-result.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (!header.classList.contains('search-open')) return;
+    if (e.target.closest('.search-btn') || e.target.closest('.inline-search') || e.target.closest('.search-panel')) return;
+    setOpen(false);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+})();
+</script>
+
+<script>
+/* 搜索结果：读取 ?q= 并渲染；输入即实时过滤。
+   双语索引：中英文标题/类别/描述/全文一并命中，无需切换语言；
+   显示语言随当前页面 lang 自动选择，链接指向对应语言页面。 */
+(function () {
+  var INDEX = [{"t":"Affective Machine","c":"Exhibition","d":"On View · 6 Nov 2026 – 5 Mar 2027","k":"Our relationship with AI is increasingly intimate, but it remains ambivalent. No longer perceived as a cold, distant technology, AI now elicits feelings of love, dependency, curiosity, fear, and distrust in everyday life. As chat tools learn to mimic human language and patterns of communication, they appear ever more affective, creating a dynamic that influences our emotions and behaviours. In this exhibition, thirteen artists examine the changing contours of the way we relate to AI. Some interrogate how AI emulates human behaviour and how users project desire, feeling, and expectation onto it. AI is cast as a social and emotional presence, blurring the boundary between human and machine. Other artists embrace AI as a medium through which intimacy, grief, affection, and hope are expressed. Personal memories and collective histories are imaginatively transformed. All of these expressions are inseparable from the limitations of the technologies. AI structures the ways expressions are produced, aestheticised, and understood. Built on uneven datasets and embedded social assumptions, AI often reproduces social bias and historical exclusion as it shapes how people are represented, recognised, and valued. To understand an affective relationship with AI is to confront its politics. Across the exhibition, affective machines channel broader questions of agency, intimacy, and subjectivity. The works on view invite us to question our relationship with technology, as well as the meaning of being human. Artists: Nouf Aljowaysir, Cai Yuxuan, Aziza Kadyri, Lam Pok Yin, Li Jiabao, Lin Guocheng, Liu Guangli, Theresa Reiwer, Samuel Swope, Shavonne Wong, Wu Ziyang, Yi Lian, Zhang Peili. Curator Kate Gu and Kary Woo. Exhibition Manager Hu Wei. Exhibition PR Annabelle Zhou. Facilities and Operation Shilin Zheng. Graphic and Exhibition Design SXSY Works.","tz":"情动机器","cz":"展览","dz":"正在展出 · 2026年11月3日 – 2027年5月9日","kz":"我们与人工智能（\"AI\"）的关系正变得愈发亲密，却同时充满矛盾。AI不再被视为冰冷而遥远的技术，它在日常生活中激发爱恋、依赖、好奇、恐惧与不信任等复杂情绪。随着聊天工具不断学习并模仿人类语言与沟通模式，AI愈加呈现出情动特质，形成一种能够影响我们情绪和行为的力量。在本次展览中，十三位艺术家共同探讨我们与AI间不断变化的关系。有些作品聚焦于AI如何模拟人类行为，以及人们如何将欲望、情感与期待投射到 AI 之上。AI成为一种社会性与情感性的存在，模糊了人与机器之间的界线。另一些艺术家则将AI视为表达媒介，呈现亲密、悲伤、爱意与希望。个人记忆与集体历史在此被重新想象与转化。然而，这一切表达都无法脱离技术本身的限制。AI不仅塑造了这些表达如何被生产、理解与美学化，也因建立于不均衡的数据集与既有社会假定之上，持续复制社会偏见与历史性的排斥机制，进一步影响群体画像的呈现、辨识与评价。因此，理解AI之与人的情动力量，也意味着必须直面其背后的政治性。在整个展览中，“情动机器”引出了关于能动性、亲密关系与主体性的更广泛的讨论。这些作品邀请我们重新思考与科技之间的关系，以及“何以为人”这一根本问题。艺术家：诺夫·阿尔乔韦瑟、蔡雨轩、阿齐扎·卡迪里、林博彦、李佳宝、林国成、刘广隶、特蕾莎·赖韦尔、S·A·斯沃普、黄芷枫、武子杨、易连、张培力。策展人 辜雪婷、胡宝雯。展览经理 胡伟。展览公关 周卓然。设施与运营 郑诗霖。平面与展陈设计 思想实验。","img":"/assets/images/large_Tsouhlarakis_A_02.jpg","u":"affective-machine.html"},{"t":"Echos from the Future","c":"Exhibition","d":"Upcoming","tz":"来自未来的回声","cz":"展览","dz":"即将推出","img":"/assets/images/2025_46_cropped.jpg","u":"index.html#exhibitions"},{"t":"Syncing Path","c":"Exhibition","d":"Past","tz":"同步之径","cz":"展览","dz":"往期","img":"/assets/images/2025_94_1_cropped.jpg","u":"index.html#exhibitions"},{"t":"Brave New World","c":"Exhibition","d":"Upcoming","tz":"美丽新世界","cz":"展览","dz":"即将推出","img":"/assets/images/2025_94_1_cropped.jpg","u":"exhibitions.html"},{"t":"Knitting Futures","c":"Exhibition","d":"Past","tz":"编织未来","cz":"展览","dz":"往期","img":"/assets/images/images.jpg","u":"exhibitions.html"},{"t":"Too Bright to See","c":"Exhibition","d":"Past","tz":"耀眼难视","cz":"展览","dz":"往期","img":"/assets/images/E_2023_0603_1.jpg","u":"exhibitions.html"},{"t":"In Her Time","c":"Exhibition","d":"Past","tz":"在她之时","cz":"展览","dz":"往期","img":"/assets/images/5.-_-_-.-.-.jpg","u":"exhibitions.html"},{"t":"Opening","c":"Event","d":"4 Nov · Sat","tz":"开幕","cz":"活动","dz":"11月6日 · 周六","img":"/assets/images/E_2023_0603_1.jpg","u":"index.html#events"},{"t":"Family Fun","c":"Event","d":"9 Nov · Sun","tz":"家庭之乐","cz":"活动","dz":"11月9日 · 周日","img":"/assets/images/T_2024_104_1.jpg","u":"index.html#events"},{"t":"Screening: City Symphonies","c":"Event","d":"5 Dec · Fri","tz":"放映：城市交响曲","cz":"活动","dz":"12月5日 · 周五","img":"/assets/images/images.jpg","u":"index.html#events"},{"t":"Art Week Open House","c":"Event","d":"Event","tz":"艺术周开放日","cz":"活动","dz":"活动","img":"/assets/images/2025_46_cropped.jpg","u":"index.html#events"},{"t":"Memories from the Past","c":"Commission","d":"On View","tz":"往昔记忆","cz":"委任创作","dz":"正在展出","img":"/assets/images/AP_2024_2.jpg","u":"index.html#commissions"},{"t":"A Thousand Rays","c":"Commission","d":"On View","tz":"千束光芒","cz":"委任创作","dz":"正在展出","img":"/assets/images/5.-_-_-.-.-.jpg","u":"index.html#commissions"},{"t":"Digital Playground","c":"Commission","d":"On View","tz":"数字游乐场","cz":"委任创作","dz":"正在展出","img":"/assets/images/2025_46_cropped.jpg","u":"index.html#commissions"},{"t":"Plotting","c":"Commission","d":"Commission","tz":"图谋","cz":"委任创作","dz":"委任创作","img":"/assets/images/AP_2024_2.jpg","u":"index.html#commissions"},{"t":"In the Studio with Li Yifan","c":"Video","d":"Artist talk","k":"Watch artist talks, exhibition films and behind-the-scenes documentaries from our programmes. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.","tz":"工作室里的李亦凡","cz":"观看","dz":"艺术家访谈","kz":"在2026年繁忙的日程开始之前，采访了这位艺术家，谈及了他近期的一些展览、他在工作室的工作方式，以及他对未来作品展出的期望和梦想。","img":"/assets/images/E_2023_0603_1.jpg","u":"ideas.html"},{"t":"Exhibition View","c":"Video","d":"Video","tz":"展览现场","cz":"观看","dz":"影像","img":"/assets/images/T_2024_104_1.jpg","u":"ideas.html"},{"t":"Conflicts & Consensus in the Digital Realm","c":"Writing","d":"Chen Rouran","k":"The agent's career spans a period in which the documentary apparatus changes radically: files, testimony, and analog photographs yield to databases, digital surveillance, networked archives, and AI-generated imagery.","tz":"数字领域的冲突与共识","cz":"阅读","dz":"陈若翰","kz":"这位艺术家的职业生涯跨越了一个纪录片制作手段发生根本性变革的时期：档案、证词和模拟照片逐渐被数据库、数字监控、网络化档案以及人工智能生成的图像所取代。","img":"/assets/images/T_2024_104_1.jpg","u":"ideas.html"},{"t":"Lost in Space","c":"Writing","d":"Writing","tz":"迷失太空","cz":"阅读","dz":"文章","img":"/assets/images/5.-_-_-.-.-.jpg","u":"ideas.html"},{"t":"The Archive as a Living Organism","c":"Conversation","d":"Prof. Li Wei with Kate Gu","k":"The recent publication by TIME magazine of its 100 most influential people in art illustrates a broader trend, namely the transformation of publishers into something like event production companies.","tz":"档案作为生命体","cz":"对话","dz":"李维博士与辜雪婷","kz":"他最广为人知的身份是“物派”运动的杰出代表之一。该运动与“贫穷艺术”有相似之处，都侧重于日常材料；不过，正如他在这里所揭示的那样，他的创作既受到其亚洲血统的影响，也深受其跨洲生活的经历所启发。","img":"/assets/images/2025_94_1_cropped.jpg","u":"ideas.html"},{"t":"Sound of the Machine","c":"Podcast","d":"Jeffrey Lang, John Watson, Kate Gu","k":"The recent publication by TIME magazine of its 100 most influential people in art illustrates a broader trend, namely the transformation of publishers into something like event production companies.","tz":"机器之声","cz":"聆听","dz":"杰夫瑞·朗、约翰·华生、辜雪婷","kz":"《时代》杂志最近公布的“艺术界100位最具影响力人物”榜单，反映了一种更广泛的趋势，即出版商正逐渐转型为类似活动策划公司的存在。","img":"/assets/images/images.jpg","u":"ideas.html"},{"tz":"秋天","cz":"委任创作","dz":"为","kz":"在秋天里你一定要到山岗去，看万山红遍，层林尽染。我 喜欢午后的秋阳，面向着暖洋洋的阳光，一个人坐在树影稀疏山坡上。 五彩的叶子，或挂在枝头或飞在空中闪着光色，伴着风铃一般的悠扬， 轻轻地舞动它飘逸的灵性，让你有一种想去飞翔、想去歌唱的愉悦。","img":"/kcms-uploads/bb86082db808750d-mwoglmep.jpg","u":"qiut.html","cms":1},{"tz":"阅读夏天","cz":"阅读","dz":"夏天","kz":"夏，从不止是寻常的时节更迭。 落笔于文学之中，它象征青春冒险与滚烫情愫，也藏着心绪慵懒、遗憾未了的离别光景。从莎士比亚的梦幻森林，到金爱烂的潮湿都市；从海明威的斗牛场，到黑塞的南方阳光。同一季节，被不同时代的作者反复书写，却从未重复。 人们总热衷于书写夏天，只因它昼长光盛，既能见证一场脱胎换骨的成长，也能安放一段迟迟未能落幕的告别。本次我们精选十二本馆藏好书，拆分炽烈生长与怅然余温两种夏日叙事，循着文字脉络，跟随不同心境，邂逅独属于你的限定夏日篇章。","img":"/kcms-uploads/43dbade7e86dce89-mwokn547.jpg","u":"xiat.html","cms":1},{"tz":"美丽的新世界","cz":"委任创作","dz":"Beatles","kz":"十九岁的夏天，你在做什么？岛田庄司放下推理大师的身段，写了一个关于偷窥、秘密和第一次心碎的青春故事。海岛烈日耀眼炙热，催生少年不顾一切的勇气，不问前路，不计结局，这是独属于夏日的青春冲动，美好又赤诚。十九岁的夏天，你在做什么？岛田庄司放下推理大师的身段，写了一个关于偷窥、秘密和第一次心碎的青春故事。海岛烈日耀眼炙热，催生少年不顾一切的勇气，不问前路，不计结局，这是独属于夏日的青春冲动，美好又赤诚。十九岁的夏天，你在做什么？岛田庄司放下推理大师的身段，写了一个关于偷窥、秘密和第一次心碎的青春故事。海岛烈日耀眼炙热，催生少年不顾一切的勇气，不问前路，不计结局，这是独属于夏日的青春冲动，美好又赤诚。十九岁的夏天，你在做什么？岛田庄司放下推理大师的身段，写了一个关于偷窥、秘密和第一次心碎的青春故事。海岛烈日耀眼炙热，催生少年不顾一切的勇气，不问前路，不计结局，这是独属于夏日的青春冲动，美好又赤诚。十九岁的夏天，你在做什么？岛田庄司放下推理大师的身段，写了一个关于偷窥、秘密和第一次心碎的青春故事。海岛烈日耀眼炙热，催生少年不顾一切的勇气，不问前路，不计结局，这是独属于夏日的青春冲动，美好又赤诚。","img":"/kcms-uploads/5d132e25dab72438-mwolg9b4.jpg","u":"beatles.html","cms":1},{"tz":"跳动的鹿","cz":"观看","dz":"xiaolu","kz":"这个网站的 **ffmpeg.wasm（浏览器版 ffmpeg）对 ProRes4444 解码支持很差、不稳定**，Windows AE 导出的 ProRes 4444 MOV 经常直接解码失败，直接报 Error，这是 wasm 版本编码库的限制，不是你文件坏了Apple","img":"/kcms-uploads/cc03174285e5894c-mwvw5bhn.png","u":"xiaolu.html","cms":1},{"tz":"百度 AI 智能汽车，强未来感金属空间","cz":"对话","dz":"百度","kz":"对话百度 AI 智能汽车，强未来感金属空间","img":"/kcms-uploads/f7960f397ef8f2da-mwor5pg3.png","u":"baidu.html","cms":1},{"tz":"秋令营活动","cz":"活动","dz":"秋令营","kz":"秋令营活动秋令营是近年来在秋季假期（尤其是中小学“秋假”）期间，面向青少年开展的集中式体验教育活动，可以理解为“秋季版夏令营”。它通常以研学、托管、兴趣培养、自然探索、红色教育或科技科普为主题，时间从1天到5天不等，旨在让孩子在假期中走出课堂、拓宽视野、锻炼能力。","img":"/kcms-uploads/63336c5fd64ddb41-mworj4to.png","u":"camp-activity.html","cms":1},{"tz":"周一活动","cz":"活动","dz":"huod","kz":"作为全球最具权威性的设计赛事之一，始于 2018 年的 Dezeen Awards 已成为衡量国际设计卓越性的核心基准。2025 年度赛事再掀热潮，共吸引来自 89 个国家 / 地区的 4300 余件作品参赛，涵盖建筑、室内、设计及可持续发展四大领域的 49 个子类别。其中建筑类别竞争尤为激烈，经过国际评审团的初轮筛选，最终有 262 个项目成功跻身长名单。","img":"/kcms-uploads/8a078de8493b1c6e-mwslhfcp.png","u":"huodong.html","cms":1},{"tz":"与神对话","cz":"对话","dz":"尼尔·唐纳德·沃尔什","kz":"全书采用问答体形式，围绕“我”与“神”的对话展开，分三卷探讨生命本质：第一卷聚焦个人生活困境，第二卷分析地缘政治与全球精神生活，第三卷揭示宇宙真相与灵魂使命 [6]。核心观点包括人类行为源于爱或恐惧、生命是创造而非发现的过程、痛苦源自错误认知等，主张通过感恩式祈祷重构生活理念 [5]。该书被部分读者和媒体视为一部探讨生活、爱、信念与存在命题的哲学对话录，其内容涉及灵性探索。","img":"/kcms-uploads/5ea134cfb46f367e-mwslr2d7.png","u":"having-a-conversation-with-god.html","cms":1},{"tz":"夜晚的雨声","cz":"聆听","dz":"rain","kz":"今天是中伏的第一天。 傍晚时分，天空阴暗，无风无云，空气十分闷热，似乎在酝酿着一场大雨。果不其然，不到七点，就下起了零星小雨。这场雨，没有了夏日的泼辣劲儿，仿若春天的霏霏细雨，不紧不慢地飘洒着，飘洒着，像是母亲温和的手掌，轻轻抚慰着烦躁不安的婴儿，柔柔纤指，细腻无声。夏夜，静静地躺在床上，窗外的雨丝轻轻地敲打着窗棂，发出悦耳的声响。夜空被灰蒙蒙的云层挡住，没有月光的照射，只有雨滴在黑暗中的轻拍，带来一种祥和的氛围。雨点落在树叶上，发出沙沙的声音，仿佛是大自然在为世界洗涤尘埃，净化心灵。静静地倾听着，闭上眼睛，想象着那些雨点像七仙女从天而降，飘落匍匐在大地上，亲吻滋润着世间万物。","img":"/kcms-uploads/3de0118883e9ea67-mwso5yjq.png","u":"rain.html","cms":1},{"tz":"齐白石的展品","cz":"展览","dz":"等待上映","kz":"1870年，从外祖父周雨若读书，并练习作画；1877年，做木匠学徒，次年改学雕花木工。 1878年，师从周之美学习雕花木工，并以残本《芥子园画谱》练习花鸟、人物画。 1881年，出师后，继续跟随师傅走乡串户做雕花木器；1888年，弃凿学画，先后师从萧芗陔、文少可、胡沁园、谭溥等。","img":"/kcms-uploads/9775ee46509a6d17-mwu32e1i.png","u":"qibaishi.html","cms":1},{"tz":"曲线的空间","cz":"展览","dz":"即将推出","kz":"有些空间令人记忆深刻，不只是因为它的造型足够特别，更在于尺度与形态、结构、光影与人的体验之间，形成了恰到好处的关系。 曲线，是峻佳设计在商业空间中经常运用的设计语言。它可以是盘旋而上的楼梯、舒展的弧形立面、富有韵律的穹顶，也可以是贯穿空间的流动线条。 有些空间令人记忆深刻，不只是因为它的造型足够特别，更在于尺度与形态、结构、光影与人的体验之间，形成了恰到好处的关系。 曲线，是峻佳设计在商业空间中经常运用的设计语言。它可以是盘旋而上的楼梯、舒展的弧形立面、富有韵律的穹顶，也可以是贯穿空间的流动线条。 有些空间令人记忆深刻，不只是因为它的造型足够特别，更在于尺度与形态、结构、光影与人的体验之间，形成了恰到好处的关系。 曲线，是峻佳设计在商业空间中经常运用的设计语言。它可以是盘旋而上的楼梯、舒展的弧形立面、富有韵律的穹顶，也可以是贯穿空间的流动线条。 有些空间令人记忆深刻，不只是因为它的造型足够特别，更在于尺度与形态、结构、光影与人的体验之间，形成了恰到好处的关系。 曲线，是峻佳设计在商业空间中经常运用的设计语言。它可以是盘旋而上的楼梯、舒展的弧形立面、富有韵律的穹顶，也可以是贯穿空间的流动","img":"/kcms-uploads/0d09a1efa5230d9d-mwu3g3u9.png","u":"the-space-of-curves.html","cms":1},{"tz":"葫芦","cz":"展览","dz":"即将推出","kz":"叶柄纤细，长16-20厘米，有和茎枝一样的毛被，顶端有2腺体；叶片卵状心形或肾状卵形，长、宽均10-35厘米，不分裂或3-5裂，具5-7掌状脉，先端锐尖，边缘有不规则的齿，基部心形，弯缺开张，半圆形或近圆形，深1-3厘米，宽2-6厘米，两面均被微柔毛，叶背及脉上较密。卷须纤细，初时有微柔毛，后渐脱落，变光滑无毛","img":"/kcms-uploads/390badff86b8b659-mwu3qam8.png","u":"hulu.html","cms":1},{"tz":"甘草","cz":"展览","dz":"即将推出","kz":"甘草为豆科甘草属植物甘草、胀果甘草或光果甘草的干燥根及根茎，分生甘草、炙甘草两种炮制品。春秋二季采挖，除去须根晒干为生甘草；经蜜炙炮制后为炙甘草，可入煎剂、丸散，规范辨证使用安全性较好，是临床高频常用药食同源药材 [4]。性味归经：味甘，性平；归心、肺、脾、胃经，本品无毒性，味甘能助湿壅气，湿盛胀满、水肿人群不可单独长期大量服用","img":"/kcms-uploads/b324c35bc55ace88-mwu479xw.png","u":"gancao.html","cms":1},{"tz":"Blender工作流程演示","cz":"观看","dz":"等待上映","kz":"Blender集成完整三维创作流水线工具，支持多边形建模、数字雕刻、骨骼绑定与角色动画；内置Cycles光线追踪渲染器与实时渲染引擎EEVEE引擎，可完成布料、流体、刚体等物理模拟。软件还搭载镜头运动追踪、节点式图像合成、视频序列剪辑模块，支持Python脚本扩展与第三方插件接入，可产出动画短片、游戏资产、3D打印模型等内容","img":"/kcms-uploads/109290916ef98ce6-mwvw85gk.png","u":"vblender.html","cms":1},{"tz":"芙蓉花展览活动","cz":"展览","dz":"即将推出","kz":"芙蓉花，中药名。为锦葵科芙蓉属植物木芙蓉Hibiscus mutabilis L.的干燥花。具有清热解毒，凉血止血，消肿排脓的功效。主治肺热咳嗽，吐血，目赤肿痛，崩漏，带下，腹泻，腹痛，痈肿，疮疖，毒蛇咬伤，水火烫伤，跌打损伤。花呈不规则圆柱形，具副萼，10裂，裂片条形； 花冠直径约9cm，花瓣5，或为重瓣，为淡棕色至棕红色；花瓣呈倒卵圆形，边缘微弯曲，基部与雄蕊柱合生；花药多数，生于柱顶；雌蕊1枚，柱头5裂。气微香，味微辛。","img":"/kcms-uploads/2c29b798769b60f8-mwwykk6d.png","u":"peony-flower.html","cms":1},{"tz":"智慧校园","cz":"委任创作","dz":"正在展出","kz":"智慧校园通过利用物联网技术，将感应器嵌入和装备到校园各物体中并普遍连接，形成“物联网”，实现物理环境与数字空间的实时交互，即环境全面感知。同时，依托千兆光网、5G等网络基础设施，构建有线与无线双网覆盖的网络环境，支持多终端自由接入，实现师生、设备、教育资源的广泛连接，即网络无缝互通。智慧校园为广大师生提供一个全面的智能感知环境和综合信息服务平台，提供基于角色的个性化定制服务。 通过将基于计算机网络的信息服务融入学校的各个应用与服务领域，实现互联和协作，有效的数据分析与应用有助于了解学生状态、实现个性化服务","img":"/kcms-uploads/203a53c20bb43087-mwx66q5e.png","u":"smart-campus.html","cms":1},{"tz":"蒙娜丽莎","cz":"观看","dz":"2026年11月28日","kz":"《蒙娜丽莎》（Mona Lisa）是意大利文艺复兴时期画家列奥纳多·达·芬奇创作的木板油画，约作于1503年-1506年，其后继续润饰，画中人为一般认为是佛罗伦萨丝绸商人之妻丽莎·盖拉尔迪尼，现藏法国巴黎卢浮宫博物馆。画家运用以光影明暗塑造形体的技法，构图独具匠心；表现了女性的典雅和恬静的典型形象，塑造了一位摆脱了中世纪宗教及禁欲主义束缚、充满自信的妇女。 画作塑造了资本主义上升时期一位城市有产阶级妇女形象，表现出女性典雅恬静的气质，折射出人物深邃高尚的内在品性，代表了文艺复兴时期的美学方向，反映出当时人们对女性美的审美理念与审美追求。","img":"/kcms-uploads/fe8d19af88b75921-mwxaypsw.png","u":"mona-lisa.html","cms":1},{"tz":"意大利文艺复兴活动","cz":"活动","dz":"往期","kz":"意大利文艺复兴时期是14世纪在意大利兴起，16世纪在欧洲盛行的一场思想文化运动，被认为是中古时代和近代的分界。这场运动以复兴古希腊罗马文化为旗帜，核心是倡导人文主义思想。文艺复兴以两大原则为基础。首先是人文主义，该思潮从哲学角度拔高了人类的理性和能动性，又在智识层面上高度重视人类的情感体验、文化表达以及法律、语法、修辞等更传统的技术知识形式。第二是在广泛的文化生产活动中进行有意仿古，刻意回溯至古希腊罗马。","img":"/kcms-uploads/f62042ad3aee2a0f-mwxb8ttd.png","u":"italian-renaissance.html","cms":1},{"tz":"海豚音播客","cz":"聆听","dz":"2026年12月4日","kz":"维塔斯（Vitas）是俄罗斯男歌手，有“海豚音王子”之称，擅长以男高音演唱海豚音，音域接近超声，传说可横跨5个八度。海豚音可以在“超高音区任意转换”，可以说，咽音是学术规范，而海豚音属于自带特技，海豚音可以接近人类的极限听觉范围，这是咽音所达不到的。由于只有基本音级才有独立的名称，所以可以用基本音级来表示各音组：这里是国际谱记法，与中国的大小字组记录方式并行并用，一般大小字组会大小写递进音符来区分表示，比如小字二组a2，国际谱用A5表示。","img":"/kcms-uploads/806c8c84d671d5fe-mwxc1rzx.png","u":"dolphin-sound.html","cms":1},{"tz":"小王子","cz":"阅读","dz":"2026年12月12日","kz":"小王子是来自某颗小行星的纯洁而忧郁的男孩，爱提问题，对别人的问题却从不作答。飞行员是故事的叙述者“我”，因飞机故障滞留沙漠，在与小王子的攀谈中逐渐了解其漫游经历。玫瑰是小王子星球上美丽而骄傲的花，小王子因与她感情纠葛而出走，最终决定返回她身边。狐狸是小王子在地球结识的朋友，小王子从狐狸处学到人生的真谛。飞行员“我”因飞机故障迫降撒哈拉沙漠，遇见来自小行星的小王子。小王子因与骄傲的玫瑰发生感情纠葛而负气出走，在漫游中分别造访了国王、自负者、酒鬼、商人、掌灯人和地理学家的星球，后降临地球。他在地球上结识狐狸，从狐狸处学到人生的真谛，最终决定回到玫瑰身边。","img":"/kcms-uploads/1a12d620ac5dbc94-mwyb5wic.png","u":"little-prince.html","cms":1},{"tz":"自我沟通","cz":"对话","dz":"2026年11月25日","kz":"自我对话是一种普遍且自然的心理活动，被视为头脑中持续运行的“后台脚本”，对于自我认知、情绪管理、问题解决和决策质量至关重要。依照弗洛伊德的看法，本我深藏于潜意识当中，代表着人们最原始最本能的欲望和诉求，遵循‘快乐原则’；超我代表纯净的理想与高尚的道德情操，遵循‘理想’原则；自我则是在本我的冲动与现实条件的冲突中发展而来，遵循‘现实’原则。王阳明曾言：‘满街皆圣人’，其实，我们每个人心中都有良知与善心，也就是‘超我’的力量。当今社会提供给了我们提升自己的优越的条件与广阔的平台，社会整体文明程度的提高使得‘超我’部分快速发展，标准愈发变高，而规则意识的增强在一定程度上压抑着‘本我’的欲望满足，导致自我承受强烈的落差，进而引发一些心理问题，凸显了健康自我沟通的重要性。","img":"/kcms-uploads/c48ced89a7089bbb-mwybum1y.png","u":"self-communication.html","cms":1},{"tz":"高山流水","cz":"对话","dz":"2026年12月6日","kz":"春秋时代，有一个著名的琴师叫伯牙，姓俞，他精通音律，琴艺高超。伯牙年轻的时候聪颖好学，曾拜高人为师，琴技达到很高的水平，但他总觉得自己还不能出神入化地表现对各种事物的感受。有一次伯牙回楚国探亲，中途乘船来到汉阳江口停下来休息。正值八月十五中秋夜，面对清风明月，伯牙不由得思绪万千，于是独自在船舱中弹奏起来。琴声悠扬，渐入佳境时，忽听得岸上有人叫好。伯牙循声望去，只见一个樵夫站在岸边，头戴斗笠，身披蓑衣，背着扁担，手拿板斧。伯牙暗自吃惊，不相信一个樵夫竟能听懂他的琴声，便请他进船舱细谈。那樵夫也不推辞，只是脱掉身上蓑衣斗笠，露出里面的一身青衫，走上船来。伯牙命人另取一张琴来，放在樵夫面前，开始和他探讨琴理。伯牙本意是要考考樵夫，想不到他竟然对答如流，不论是琴理还是乐理都十分精通。伯牙唯恐他只是装腔作势，就故意弹奏起赞美高山的曲调。一曲弹罢，樵夫赞叹说：“弹得真好！我仿佛看到了巍峨的泰山！”伯牙凝神思索一阵，又换了一曲，这次是表现奔腾澎湃的流水。樵夫听后说：“真妙！我好像看到了滚滚而来的河水！”只这两句，伯牙认定这个樵夫是自己千载难逢的知音。他激动地站起身来，说：“先生真是我的知音啊！我真是","img":"/kcms-uploads/ca5cd5e9f946897e-mwylqn2d.png","u":"flowing-over.html","cms":1},{"tz":"鹿柴","cz":"观看","dz":"2026年11月27日","kz":"第一句先正面描写空山的杳无人迹，侧重于表现山的空寂清冷；紧接第二句境界顿出，以局部的、暂时的“响”反衬出全局的、长久的空寂；第三、第四句由上幅的描写空山传语进而描写深林返照，由声而色。 全诗运用以动衬静、以局部衬全局手法：前两句借人语反衬空山寂静，后两句以夕照青苔的光影凸显林壑幽深。王维融声、光、景于一体，寓禅意于写景，意境淡远悠长，刘辰翁评其“无言而有画意”。 此诗感染力广受推崇，相传秦观卧病汝南，观《辋川集》画卷、诵读《鹿柴》后病况好转；它也是研究唐代山水诗与禅意审美的重要范本。","img":"/kcms-uploads/a44c280a1a2643a1-mx2uf60u.png","u":"lu-cai.html","cms":1},{"tz":"牡丹花满楼月溪村曼丽","cz":"展览","dz":"正在展出","kz":"落叶灌木。茎高达2米；分枝短而粗。叶通常为二回三出复叶，偶尔近枝顶的叶为3小叶；顶生小叶宽卵形，长7-8厘米，宽5.5-7厘米，3裂至中部，裂片不裂或2-3浅裂，表面绿色，无毛，背面淡绿色，有时具白粉，沿叶脉疏生短柔毛或近无毛，小叶柄长1.2-3厘米；侧生小叶狭卵形或长圆状卵形，长4.5-6.5厘米，宽2.5-4厘米，不等2裂至3浅裂或不裂，近无柄；叶柄长5-11厘米，和叶轴均无毛。 花单生枝顶，直径10-17厘米；花梗长4-6厘米；苞片5，长椭圆形，大小不等；萼片5，绿色，宽卵形，大小不等；花瓣5，或为重瓣，玫瑰色、红紫色、粉红色至白色，通常变异很大，倒卵形，长5-8厘米，宽4.2-6厘米，顶端呈不规则的波状；雄蕊长1-1.7厘米，花丝紫红色、粉红色，上部白色，长约1.3厘米，花药长圆形，长4毫米；花盘革质，杯状，紫红色，顶端有数个锐齿或裂片，完全包住心皮，在心皮成熟时开裂；心皮5，稀更多，密生柔毛。蓇葖长圆形，密生黄褐色硬毛。花期5月；果期6月。","img":"/kcms-uploads/6201f924eef30288-mx2wrt43.png","u":"mu-dan.html","cms":1},{"tz":"泰河尔雅","cz":"观看","dz":"2026年12月11日","kz":"黄河在秦汉以前专称“河”，有时为了表示至高的地位，也称“大河”“泰河”，其他河流则称为“川”或为“水”。《诗经》是反映西周至春秋中叶（公元前十一世纪至前六世纪）十五国社会生活面貌的诗歌总集，这十五国几乎都处于今天黄河的中游区域。其中的“关关雎鸠，在河之洲”“新台有泚，河水弥弥”“绵绵葛藟，在河之浒”等等，描述的都是黄河。春秋时期的《左传》、战国或两汉的《尔雅》也称黄河为“河”，战国至汉代初期的《山海经》称黄河为“河水”。西汉武帝时期的《史记》，没有“黄河”的称谓，而称黄河为“大河”。 黄河之“黄”，实为泥沙。古籍有载：“黄河斗水，泥居其七”，而泥沙九成来自黄土高原。其浊，最早出现在周代，与周人在泾河流域开展农业大开发密切相关。春秋时期，随着生产力的发展，铁制农具逐渐在农业生产中占主导地位，加快了对黄土高原的开发，对自然生态环境影响巨大，所以才有了《左传》中的“俟河之清，人寿几何”，意思是人的寿命很短，等待黄河变清是不可能的，说明在春秋战国时黄河已经开始变得混浊。到了两汉时期，黄河已经非常混浊了，人们称之为“浊河”。","img":"/kcms-uploads/37f53ce75682bf02-mxe47hhv.png","u":"huanghe.html","cms":1}];
+  var isZh = document.documentElement.getAttribute('lang') === 'zh';
+  var input = document.querySelector('.sr-input');
+  var list = document.getElementById('search-results');
+  var countEl = document.querySelector('.sr-count');
+  var emptyEl = document.querySelector('.sr-empty');
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function norm(s) { return (s || '').toLowerCase(); }
+  function hay(it) {
+    return norm((it.t || '') + ' ' + (it.c || '') + ' ' + (it.d || '') + ' ' + (it.k || '') + ' ' + (it.tz || '') + ' ' + (it.cz || '') + ' ' + (it.dz || '') + ' ' + (it.kz || ''));
+  }
+  function run() {
+    var raw = input.value.trim();
+    var q = norm(raw);
+    var terms = q.split(/\s+/).filter(Boolean);
+    var hits = (q && terms.length) ? INDEX.filter(function (it) {
+      var h = hay(it);
+      return terms.every(function (t) { return h.indexOf(t) !== -1; });
+    }) : [];
+    countEl.textContent = (q ? (isZh ? (hits.length + ' 条结果' + (raw ? ' · “' + raw + '”' : '')) : (hits.length + (hits.length === 1 ? ' result' : ' results') + (raw ? ' for “' + raw + '”' : ''))) : '');
+    emptyEl.hidden = !(q && hits.length === 0);
+    list.innerHTML = '';
+    hits.forEach(function (it) {
+      var title = isZh ? it.tz : it.t;
+      var cat = isZh ? it.cz : it.c;
+      var desc = isZh ? it.dz : it.d;
+      var url = isZh ? ('/zh/' + it.u) : it.u;
+      var el = document.createElement('article');
+      el.className = 'sr-item' + (it.img ? '' : ' sr-item--text');
+      var img = it.img ? '<a class="img-box r-11 sr-thumb" href="' + esc(url) + '"><img src="' + esc(it.img) + '" alt="' + esc(title) + '" loading="lazy"></a>' : '';
+      el.innerHTML = img +
+        '<div class="sr-body">' +
+        '<p class="sr-cat">' + esc(cat) + '</p>' +
+        '<h3 class="sr-title"><a href="' + esc(url) + '">' + esc(title) + '</a></h3>' +
+        (desc ? '<p class="sr-desc">' + esc(desc) + '</p>' : '') +
+        '</div>';
+      list.appendChild(el);
+    });
+    if (history.replaceState) {
+      history.replaceState(null, '', window.location.pathname + (q ? '?q=' + encodeURIComponent(raw) : ''));
+    }
+  }
+  input.addEventListener('input', run);
+  var form = document.querySelector('.sr-form');
+  if (form) form.addEventListener('submit', function (e) { e.preventDefault(); run(); });
+  var params = new URLSearchParams(window.location.search);
+  input.value = params.get('q') || '';
+  run();
+})();
+</script>
+
+<script>
+/* 搜索栏目标签：对齐搜索框(.sr-form)垂直中心（桌面/平板；手机横排标题不参与） */
+(function () {
+  function align() {
+    var row = document.querySelector('.row');
+    var label = row && row.querySelector('.rail-label');
+    var form = document.querySelector('.sr-form');
+    if (!label || !form || window.innerWidth <= 720) {
+      if (label) label.style.marginTop = '';
+      return;
+    }
+    var railTop = row.querySelector('.rail').getBoundingClientRect().top;
+    var fRect = form.getBoundingClientRect();
+    var center = fRect.top + fRect.height / 2 - railTop;
+    label.style.marginTop = (center - label.offsetHeight / 2) + 'px';
+  }
+  align();
+  window.addEventListener('resize', align);
+  window.addEventListener('load', align);
+})();
+</script>
+<script>
+/* 线条统一厚度（终版）：所有 2px 结构线的粗细不一致源于亚像素抗锯齿——
+   线落在设备像素网格的相位不同，覆盖率就不同。统一做法：把每条线
+   对齐到设备像素网格（步长 = 1/devicePixelRatio，随页面缩放/系统缩放自适应），
+   所有线落在同一相位 → 渲染厚度完全一致。
+   安全性：只在无过渡动画的容器上写 inline translateY；detail-leader 的
+   transform 含 scaleX 入场动画，改用 --snap 变量、绝不碰 transition（此前
+   版本每帧置 transition:'none' 导致入场动画丢失，已根除）。
+   自然位置 = 当前测量值 - 已设偏移（存 dataset.snap），无需清空重测，幂等。 */
+(function () {
+  function quantum() {
+    var d = window.devicePixelRatio || 1;
+    return d ? 1 / d : 1;
+  }
+  function snapTo(el, getPoint, apply) {
+    var cur = parseFloat(el.getAttribute('data-snap') || '0') || 0;
+    var natural = getPoint(el) - cur;
+    var q = quantum();
+    var s = Math.round(natural / q) * q - natural;
+    el.setAttribute('data-snap', String(s));
+    apply(el, s);
+  }
+  function snap() {
+    var q = quantum();
+    var T = function (el, s) { el.style.transform = s ? 'translateY(' + s + 'px)' : ''; };
+    document.querySelectorAll('.row').forEach(function (r) {
+      snapTo(r, function (el) { return el.getBoundingClientRect().top; }, T);
+    });
+    document.querySelectorAll('.rail-label').forEach(function (l) {
+      snapTo(l, function (el) { var b = el.getBoundingClientRect(); return b.top + (b.height - 2) / 2; }, T);
+    });
+    var fc = document.querySelector('.site-footer .container');
+    if (fc) snapTo(fc, function (el) { return el.getBoundingClientRect().top; }, T);
+    var hi = document.querySelector('.header-inner');
+    if (hi) snapTo(hi, function (el) { var b = el.getBoundingClientRect(); return b.bottom - 2; }, T);
+    var leader = document.querySelector('.detail-leader');
+    if (leader) snapTo(leader, function (el) { return el.getBoundingClientRect().top; },
+      function (el, s) { el.style.setProperty('--snap', s + 'px'); });
+  }
+  snap();
+  window.addEventListener('resize', snap);
+  window.addEventListener('load', snap);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(snap);
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(snap).observe(document.body);
+  }
+  [300, 1000, 3000].forEach(function (ms) { setTimeout(snap, ms); });
+})();
+</script>
+
+
+<script>
+/* 图片比例：统一 4:3（竖图外框整体放大 25%，左右留白为白色） */
+(function () {
+  function apply(img) {
+    var box = img.closest('.img-box');
+    if (!box || box.classList.contains('detail-hero') || !img.naturalWidth || !img.naturalHeight) return;
+    var r = img.naturalWidth / img.naturalHeight;
+    box.style.setProperty('--ratio', '75%');
+    if (r < 1) { box.classList.add('img-contain'); } else { box.classList.remove('img-contain'); }
+  }
+  function scan() {
+    Array.prototype.forEach.call(document.querySelectorAll('.img-box img'), function (img) {
+      if (img.complete && img.naturalWidth) apply(img);
+      else img.addEventListener('load', function () { apply(img); });
+    });
+  }
+  scan();
+  window.addEventListener('load', scan);
+})();
+</script>
+</body>
+</html>

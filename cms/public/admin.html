@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knitting Circle内容管理</title>
+<link rel="stylesheet" href="admin.css">
+<script src="/kcms/site-config.js"></script>
+</head>
+<body>
+
+<!-- 登录 -->
+<div class="login-box" id="login-box">
+  <h1>Knitting Circle内容管理</h1>
+  <div class="msg" id="login-msg"></div>
+  <label>用户名 / Username</label>
+  <input type="text" id="login-user" placeholder="用户名 / Username" autocomplete="username">
+  <label>密码 / Password</label>
+  <input type="password" id="login-pw" placeholder="密码 / Password" autocomplete="current-password">
+  <div class="row-actions"><button class="btn btn--primary" id="login-btn" style="width:100%">登录 / Login</button></div>
+  <div class="reg-actions">
+    <button class="btn" id="to-register-btn" type="button">注册新账号 / Register</button>
+  </div>
+</div>
+
+<!-- 注册 -->
+<div class="login-box" id="register-box" style="display:none">
+  <h1>注册新账号 / Register</h1>
+  <div class="msg" id="register-msg"></div>
+  <label>用户名 / Username</label>
+  <input type="text" id="reg-user" placeholder="2-32 个字符 / 2-32 characters" autocomplete="username">
+  <span class="field-err" id="reg-user-err"></span>
+  <label>密码 / Password</label>
+  <input type="password" id="reg-pw" placeholder="至少 4 位 / at least 4 digits" autocomplete="new-password">
+  <span class="field-err" id="reg-pw-err"></span>
+  <label>确认密码 / Confirm Password</label>
+  <input type="password" id="reg-pw2" placeholder="再次输入密码 / repeat password" autocomplete="new-password">
+  <span class="field-err" id="reg-pw2-err"></span>
+  <div class="row-actions"><button class="btn btn--primary" id="register-btn" style="width:100%">注册 / Register</button></div>
+  <div class="reg-actions">
+    <button class="btn" id="back-login-btn" type="button">返回登录 / Back to Login</button>
+  </div>
+  <p class="hint" style="margin-top:14px">新注册账号默认仅有浏览权限 / New accounts default to Viewer role.</p>
+</div>
+
+<!-- 主界面 -->
+<div class="wrap" id="app" style="display:none">
+  <div class="topbar">
+    <h1>Knitting Circle内容管理</h1>
+    <span class="chip chip--draft" id="who" style="margin-left:10px"></span>
+    <div class="spacer"></div>
+    <a class="btn" id="site-zh-link" href="/zh/" target="_blank">查看中文站 / 中文站</a>
+    <a class="btn" id="site-en-link" href="/" target="_blank">查看英文站 / English</a>
+    <button class="btn" id="logout-btn">退出登录 / Logout</button>
+  </div>
+  <div class="msg" id="msg"></div>
+
+  <!-- 文章列表（中文） -->
+  <div class="panel" id="list-panel">
+    <div style="display:flex;align-items:center;margin-bottom:12px">
+      <strong>文章列表 / Articles</strong>
+      <div class="spacer"></div>
+      <input type="text" id="list-search" placeholder="搜索标题 / slug" style="width:220px;">
+      <select id="list-cat" style="width:130px;margin-left:8px;">
+        <option value="">全部分类 / All</option>
+        <option value="exhibitions">展览 / Exhibitions</option>
+        <option value="events">活动 / Events</option>
+        <option value="commissions">委任创作 / Commissions</option>
+        <option value="watch">观看 / Videos</option>
+        <option value="read">阅读 / Writings</option>
+        <option value="conversations">对话 / Conversations</option>
+        <option value="podcast">聆听 / Podcast</option>
+      </select>
+      <button class="btn btn--primary" id="new-btn" style="margin-left:10px;">+ 新增文章 / New</button>
+    </div>
+    <table>
+      <thead><tr><th style="width:80px">封面 / Cover</th><th>标题 / Title（中文）</th><th>分类 / Category</th><th>英文版 / EN</th><th>状态 / Status</th><th style="width:260px">操作 / Actions</th></tr></thead>
+      <tbody id="list-body"></tbody>
+    </table>
+    <p class="hint" id="list-empty" style="display:none;margin-top:10px">暂无文章，点击右上角新增 / No articles yet.</p>
+  </div>
+
+  <!-- 用户权限管理（仅 Admin） -->
+  <div class="panel" id="users-panel" style="display:none">
+    <div style="display:flex;align-items:center;margin-bottom:6px">
+      <strong>用户权限管理 / Users &amp; Roles</strong>
+      <span class="hint" id="users-count" style="margin-left:10px"></span>
+      <div class="spacer"></div>
+      <input type="text" id="users-search" placeholder="搜索用户名 / search user" style="width:220px">
+    </div>
+    <p class="hint" style="margin:6px 0 12px">Viewer 仅浏览 · Editor 可编辑 · Approver 可发布 · Admin 可管理用户权限 / Viewer browse · Editor edit · Approver publish · Admin manage roles</p>
+    <table>
+      <thead><tr><th style="width:200px">用户名 / Username</th><th style="width:260px">权限设置 / Role</th><th>说明 / Notes</th></tr></thead>
+      <tbody id="users-body"></tbody>
+    </table>
+    <div class="row-actions" style="margin-top:14px">
+      <button class="btn btn--primary" id="users-save-btn">保存权限设置 / Save Roles</button>
+    </div>
+  </div>
+
+  <!-- 编辑器：中英文合并（仿建站后台版式：左主栏 + 右侧状态栏） -->
+  <div class="panel" id="edit-panel" style="display:none">
+    <div class="ed-crumb">网站内容 / Content&ensp;·&ensp;文章 / Article&ensp;·&ensp;新增文章 / New</div>
+    <div class="ed-topbar">
+      <h2 id="edit-title">新增文章 / New Article</h2>
+      <div class="spacer"></div>
+      <button class="btn" id="edit-back">← 返回列表 / Back</button>
+      <a class="btn" id="preview-btn" href="#" target="_blank" rel="noopener">预览 / Preview</a>
+      <button class="btn" id="save-btn">保存草稿 / Save Draft</button>
+      <button class="btn btn--dark" id="publish-btn">保存并发布 / Publish</button>
+    </div>
+    <div class="ed-layout">
+      <div class="ed-main">
+
+    <!-- 通用信息 -->
+    <fieldset class="fs">
+      <div class="fs-head"><span class="fs-no">01</span>通用信息 / Common</div>
+      <div class="form-grid">
+        <div>
+          <label>URL Slug / 文件名 *</label>
+          <input type="text" id="f-slug" placeholder="my-article">
+          <p class="hint" id="slug-hint"></p>
+          <p class="hint" id="slug-hint2"></p>
+        </div>
+        <div>
+          <label>分类 / Category *</label>
+          <select id="f-cat">
+            <option value="exhibitions">展览 / Exhibitions</option>
+            <option value="events">活动 / Events</option>
+            <option value="commissions">委任创作 / Commissions</option>
+            <option value="watch">观看 / Videos</option>
+            <option value="read">阅读 / Writings</option>
+            <option value="conversations">对话 / Conversations</option>
+            <option value="podcast">聆听 / Podcast</option>
+          </select>
+        </div>
+      </div>
+
+      <label>封面图 / Cover *</label>
+      <input type="text" id="f-cover" placeholder="/kcms-uploads/... 或 /assets/images/..." style="display:none">
+      <button type="button" class="upzone" id="cover-up-btn">
+        <span class="upzone-ic" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9aa0a6" stroke-width="1.6"><rect x="3" y="5" width="14" height="12" rx="2"/><path d="M7 13l3-3 3 3 2-2 3 3"/><circle cx="9" cy="9" r="1.2"/><path d="M19 3v6M22 6h-6" stroke-linecap="round"/></svg>
+        </span>
+        <span>选择本地图片 / Choose image</span>
+      </button>
+      <p class="hint">仅支持横版图片，上传后可拖动 / 缩放裁剪为 4:3 / Landscape only, cropped to 4:3.</p>
+      <img class="imgprev imgprev--43" id="f-cover-prev" alt="">
+      <button type="button" class="up-del" id="cover-del" style="display:none">✕ 删除图片 / Remove</button>
+      <button type="button" class="up-del up-del--neutral" id="cover-recrop" style="display:none">重新裁剪 / Re-crop</button>
+
+      <label id="f-video-label" style="display:none">视频链接或文件 / Video Link or File *</label>
+      <input type="text" id="f-video" placeholder="粘贴嵌入链接（Vimeo / YouTube / Bilibili），或留空用下方按钮上传本地视频">
+      <button type="button" class="upzone" id="f-video-row" data-upfor="f-video" style="display:none">
+        <span class="upzone-ic" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9aa0a6" stroke-width="1.6"><rect x="3" y="6" width="12" height="12" rx="2"/><path d="M15 10l6-3v10l-6-3z"/></svg>
+        </span>
+        <span>选择本地视频 / Choose video</span>
+      </button>
+      <input type="file" class="upfile" data-upfor="f-video" accept="video/*" style="display:none">
+      <video id="f-video-prev" controls style="display:none"></video>
+      <iframe id="f-video-frame" style="display:none" title="video preview" allow="autoplay; fullscreen" allowfullscreen></iframe>
+      <button type="button" class="up-del" id="video-del" style="display:none">✕ 删除视频 / Remove</button>
+
+      <label>详情页头部大图 / Hero Images</label>
+      <button type="button" class="upzone" id="hero-add-btn">
+        <span class="upzone-ic" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#9aa0a6" stroke-width="1.6"><rect x="3" y="5" width="14" height="12" rx="2"/><path d="M7 13l3-3 3 3 2-2 3 3"/><circle cx="9" cy="9" r="1.2"/><path d="M19 3v6M22 6h-6" stroke-linecap="round"/></svg>
+        </span>
+        <span>选择本地图片 / Choose image</span>
+      </button>
+      <input type="file" id="cover-file" accept="image/*" style="display:none">
+      <div class="hero-list" id="hero-list"></div>
+
+      <label>右侧关联卡片 / Related Cards</label>
+      <div class="pick-box"><div class="pick-list" id="pick-zh"></div></div>
+    </fieldset>
+
+    <!-- 展览专用字段（仅分类=展览时显示） -->
+    <fieldset class="fs" id="exh-fs" style="display:none">
+      <div class="fs-head"><span class="fs-no">02</span>展览信息 / Exhibitions</div>
+
+      <label>状态 / Status *</label>
+      <div class="rt-toolbar" style="gap:14px">
+        <label class="pick-inline"><input type="radio" name="exh-status" value="onview" checked> On View / 正在展出</label>
+        <label class="pick-inline"><input type="radio" name="exh-status" value="upcoming"> Upcoming / 即将推出</label>
+        <label class="pick-inline"><input type="radio" name="exh-status" value="past"> Past / 往期</label>
+      </div>
+
+      <label>日期 / Date</label>
+      <div class="imgpick">
+        <input type="date" id="f-exh-start" style="flex:1" title="Start / 开始日期">
+        <span style="align-self:center">–</span>
+        <input type="date" id="f-exh-end" style="flex:1" title="End / 结束日期">
+      </div>
+
+      <label>购票链接 / Tickets</label>
+      <div class="imgpick">
+        <input type="text" id="f-book-url" placeholder="https://...">
+        <label class="pick-inline" style="flex:0 0 auto"><input type="checkbox" id="f-book-show"> 显示 / Show</label>
+      </div>
+      <p class="hint">勾选「显示 / Show」后，详情页底部出现购票按钮 / shown when enabled.</p>
+
+      <label>其他展览 / Other Exhibitions</label>
+      <div class="pick-box"><div class="pick-list" id="other-exh-list"></div></div>
+
+      <label>艺术家 / Artists</label>
+      <div class="form-grid" style="margin-top:4px">
+        <input type="text" id="f-artists-zh" placeholder="中文名，逗号分隔 / Chinese names, comma separated">
+        <input type="text" id="f-artists-en" placeholder="English names, comma separated">
+      </div>
+      <p class="hint">中英文分开填写 / Chinese and English separately.</p>
+      <div class="ck-line">
+        <label class="pick-inline"><input type="checkbox" id="f-artists-show" checked> 显示艺术家栏 / Show Artists</label>
+        <label class="pick-inline"><input type="checkbox" id="f-artists-plural"> 英文标题加 "s" / Plural "s"</label>
+      </div>
+
+      <label>致谢 / Credits</label>
+      <table class="credit-tbl">
+        <thead><tr><th>栏目 / Section</th><th>中文 / Chinese</th><th>English</th><th>显示 / Show</th><th>英文加"s" / Plural</th></tr></thead>
+        <tbody>
+          <tr><td>Special Thanks / 特别致谢</td><td><input type="text" id="f-st-zh"></td><td><input type="text" id="f-st-en"></td><td><input type="checkbox" id="f-st-show"></td><td></td></tr>
+          <tr><td>Curators / 策展人</td><td><input type="text" id="f-cu-zh"></td><td><input type="text" id="f-cu-en"></td><td><input type="checkbox" id="f-cu-show" checked></td><td><input type="checkbox" id="f-cu-pl"></td></tr>
+          <tr><td>Exhibition Manager / 展览经理</td><td><input type="text" id="f-em-zh"></td><td><input type="text" id="f-em-en"></td><td><input type="checkbox" id="f-em-show"></td><td></td></tr>
+          <tr><td>Editor / 编辑</td><td><input type="text" id="f-ed-zh"></td><td><input type="text" id="f-ed-en"></td><td><input type="checkbox" id="f-ed-show"></td><td></td></tr>
+          <tr><td>Communications / 展览传播</td><td><input type="text" id="f-co-zh"></td><td><input type="text" id="f-co-en"></td><td><input type="checkbox" id="f-co-show"></td><td></td></tr>
+          <tr><td>Graphic &amp; Exhibition Design / 平面及展览设计</td><td><input type="text" id="f-gd-zh"></td><td><input type="text" id="f-gd-en"></td><td><input type="checkbox" id="f-gd-show"></td><td></td></tr>
+          <tr><td>Lighting / 灯光</td><td><input type="text" id="f-li-zh"></td><td><input type="text" id="f-li-en"></td><td><input type="checkbox" id="f-li-show"></td><td></td></tr>
+        </tbody>
+      </table>
+
+      <label>自定义内容 / Custom Fields</label>
+      <div id="cf-list"></div>
+      <div class="row-actions" style="margin-top:6px">
+        <button class="btn btn--sm" id="cf-add">+ 添加自定义内容 / Add Field</button>
+      </div>
+      <p class="hint">适用于高级自定义的字段 / for advanced custom fields.</p>
+
+      <label>其他 / Others</label>
+      <div class="form-grid" style="margin-top:4px">
+        <textarea id="f-ot-zh" style="min-height:60px" placeholder="中文说明 / Chinese notes"></textarea>
+        <textarea id="f-ot-en" style="min-height:60px" placeholder="English notes"></textarea>
+      </div>
+      <div class="ck-line">
+        <label class="pick-inline"><input type="checkbox" id="f-ot-show"> 显示其他栏 / Show Others</label>
+      </div>
+    </fieldset>
+
+    <!-- 委任创作专用字段（仅分类=委任创作时显示） -->
+    <fieldset class="fs" id="comm-fs" style="display:none">
+      <div class="fs-head"><span class="fs-no">02</span>委任创作信息 / Commissions</div>
+
+      <label>状态 / Status *</label>
+      <div class="rt-toolbar" style="gap:14px">
+        <label class="pick-inline"><input type="radio" name="comm-status" value="onview" checked> On View / 正在展出</label>
+        <label class="pick-inline"><input type="radio" name="comm-status" value="upcoming"> Upcoming / 即将推出</label>
+        <label class="pick-inline"><input type="radio" name="comm-status" value="past"> Past / 往期</label>
+      </div>
+
+      <label>其他委任创作 / Other Commissions</label>
+      <div class="pick-box"><div class="pick-list" id="other-com-list"></div></div>
+
+      <label>艺术家 / Artists</label>
+      <div id="ca-list"></div>
+      <div class="row-actions" style="margin-top:6px">
+        <button class="btn btn--sm" id="ca-add" type="button">+ 添加艺术家 / Add Artist</button>
+      </div>
+      <div class="ck-line">
+        <label class="pick-inline"><input type="checkbox" id="c-artists-show" checked> 显示艺术家栏 / Show Artists</label>
+        <label class="pick-inline"><input type="checkbox" id="c-artists-plural"> 英文标题加 "s" / Plural "s"</label>
+      </div>
+
+      <label>艺术家介绍 / Artist Bio</label>
+      <div class="form-grid" style="margin-top:4px">
+        <textarea id="c-artistbio-zh" style="min-height:110px" placeholder="中文艺术家介绍 / Chinese bio"></textarea>
+        <textarea id="c-artistbio-en" style="min-height:110px" placeholder="English artist bio"></textarea>
+      </div>
+      <div class="ck-line">
+        <label class="pick-inline"><input type="checkbox" id="c-artistbio-show"> 显示艺术家介绍栏 / Show Artist Bio</label>
+      </div>
+
+      <label>媒介 / Medium</label>
+      <div class="form-grid" style="margin-top:4px">
+        <input type="text" id="c-med-zh" placeholder="中文，逗号分隔 / Chinese, comma separated">
+        <input type="text" id="c-med-en" placeholder="English, comma separated">
+      </div>
+      <div class="ck-line">
+        <label class="pick-inline"><input type="checkbox" id="c-med-show"> 显示媒介栏 / Show Medium</label>
+      </div>
+
+      <label>来源 / Source</label>
+      <div class="form-grid" style="margin-top:4px">
+        <input type="text" id="c-src-zh" placeholder="中文，逗号分隔 / Chinese, comma separated">
+        <input type="text" id="c-src-en" placeholder="English, comma separated">
+      </div>
+      <div class="ck-line">
+        <label class="pick-inline"><input type="checkbox" id="c-src-show"> 显示来源栏 / Show Source</label>
+      </div>
+
+      <label>特别致谢 / Special Thanks</label>
+      <div class="form-grid" style="margin-top:4px">
+        <input type="text" id="c-st-zh" placeholder="中文 / Chinese">
+        <input type="text" id="c-st-en" placeholder="English">
+      </div>
+      <div class="ck-line">
+        <label class="pick-inline"><input type="checkbox" id="c-st-show"> 显示特别致谢 / Show Special Thanks</label>
+      </div>
+
+      <label>自定义内容 / Custom Fields</label>
+      <div id="cf-comm-list"></div>
+      <div class="row-actions" style="margin-top:6px">
+        <button class="btn btn--sm" id="cf-comm-add" type="button">+ 添加自定义内容 / Add Field</button>
+      </div>
+      <p class="hint">适用于高级自定义的字段 / for advanced custom fields.</p>
+
+      <label>其他 / Others</label>
+      <div class="form-grid" style="margin-top:4px">
+        <textarea id="c-ot-zh" style="min-height:60px" placeholder="中文说明 / Chinese notes"></textarea>
+        <textarea id="c-ot-en" style="min-height:60px" placeholder="English notes"></textarea>
+      </div>
+      <div class="ck-line">
+        <label class="pick-inline"><input type="checkbox" id="c-ot-show"> 显示其他栏 / Show Others</label>
+      </div>
+    </fieldset>
+
+    <!-- 观看专用字段（仅分类=观看时显示） -->
+    <fieldset class="fs" id="vid-fs" style="display:none">
+      <div class="fs-head"><span class="fs-no">02</span>观看信息 / Videos</div>
+
+      <label>日期 / Date</label>
+      <input type="date" id="f-vid-date">
+
+      <label>其他观看 / Other Videos</label>
+      <div class="pick-box"><div class="pick-list" id="other-vid-list"></div></div>
+
+      <label>作者 / Authors</label>
+      <div id="va-list"></div>
+      <div class="row-actions" style="margin-top:6px">
+        <button class="btn btn--sm" id="va-add" type="button">+ 添加作者 / Add Author</button>
+      </div>
+      <div class="ck-line">
+        <label class="pick-inline"><input type="checkbox" id="v-authors-show" checked> 显示作者栏 / Show Authors</label>
+        <label class="pick-inline"><input type="checkbox" id="v-authors-plural"> 英文标题加 "s" / Plural "s"</label>
+      </div>
+
+      <label>特别致谢 / Special Thanks</label>
+      <div class="form-grid" style="margin-top:4px">
+        <input type="text" id="v-st-zh" placeholder="中文 / Chinese">
+        <input type="text" id="v-st-en" placeholder="English">
+      </div>
+      <div class="ck-line">
+        <label class="pick-inline"><input type="checkbox" id="v-st-show"> 显示特别致谢 / Show Special Thanks</label>
+      </div>
+
+      <label>自定义内容 / Custom Fields</label>
+      <div id="cf-vid-list"></div>
+      <div class="row-actions" style="margin-top:6px">
+        <button class="btn btn--sm" id="cf-vid-add" type="button">+ 添加自定义内容 / Add Field</button>
+      </div>
+      <p class="hint">适用于高级自定义的字段 / for advanced custom fields.</p>
+
+      <label>其他 / Others</label>
+      <div class="form-grid" style="margin-top:4px">
+        <textarea id="v-ot-zh" style="min-height:60px" placeholder="中文说明 / Chinese notes"></textarea>
+        <textarea id="v-ot-en" style="min-height:60px" placeholder="English notes"></textarea>
+      </div>
+      <div class="ck-line">
+        <label class="pick-inline"><input type="checkbox" id="v-ot-show"> 显示其他栏 / Show Others</label>
+      </div>
+    </fieldset>
+
+    <!-- 活动专用字段（仅分类=活动时显示） -->
+    <fieldset class="fs" id="evt-fs" style="display:none">
+      <div class="fs-head"><span class="fs-no">02</span>活动信息 / Events</div>
+
+      <div class="form-grid">
+        <div>
+          <label>日期 / Date</label>
+          <div class="imgpick">
+            <input type="date" id="f-evt-start" style="flex:1" title="Start / 开始日期">
+            <span style="align-self:center">–</span>
+            <input type="date" id="f-evt-end" style="flex:1" title="End / 结束日期">
+          </div>
+          <label>时间 / Time</label>
+          <div class="imgpick">
+            <input type="time" id="f-evt-start-time" style="flex:1" title="Start / 开始时间">
+            <span style="align-self:center">–</span>
+            <input type="time" id="f-evt-end-time" style="flex:1" title="End / 结束时间">
+          </div>
+        </div>
+        <div>
+          <label>状态 / Status *</label>
+          <div class="rt-toolbar" style="gap:14px">
+            <label class="pick-inline"><input type="radio" name="evt-status" value="upcoming" checked> Upcoming / 即将推出</label>
+            <label class="pick-inline"><input type="radio" name="evt-status" value="past"> Past / 往期</label>
+          </div>
+          <label>购票链接 / Tickets</label>
+          <input type="text" id="f-evt-book-url" placeholder="https://...">
+          <p class="hint">填写后详情页底部出现购票按钮 / shown when filled.</p>
+        </div>
+      </div>
+
+      <label>其他活动 / Other Events</label>
+      <div class="pick-box"><div class="pick-list" id="other-evt-list"></div></div>
+
+      <label>组织者 / Organizers</label>
+      <div id="eo-list"></div>
+      <div class="row-actions" style="margin-top:6px">
+        <button class="btn btn--sm" id="eo-add" type="button">+ 添加组织者 / Add Organizer</button>
+      </div>
+      <div class="ck-line">
+        <label class="pick-inline"><input type="checkbox" id="e-organizers-show" checked> 显示组织者栏 / Show Organizers</label>
+        <label class="pick-inline"><input type="checkbox" id="e-organizers-plural"> 英文标题加 "s" / Plural "s"</label>
+      </div>
+
+      <label>特别致谢 / Special Thanks</label>
+      <div class="form-grid" style="margin-top:4px">
+        <input type="text" id="e-st-zh" placeholder="中文 / Chinese">
+        <input type="text" id="e-st-en" placeholder="English">
+      </div>
+      <div class="ck-line">
+        <label class="pick-inline"><input type="checkbox" id="e-st-show"> 显示特别致谢 / Show Special Thanks</label>
+      </div>
+
+      <label>自定义内容 / Custom Fields</label>
+      <div id="cf-evt-list"></div>
+      <div class="row-actions" style="margin-top:6px">
+        <button class="btn btn--sm" id="cf-evt-add" type="button">+ 添加自定义内容 / Add Field</button>
+      </div>
+      <p class="hint">适用于高级自定义的字段 / for advanced custom fields.</p>
+
+      <label>其他 / Others</label>
+      <div class="form-grid" style="margin-top:4px">
+        <textarea id="e-ot-zh" style="min-height:60px" placeholder="中文说明 / Chinese notes"></textarea>
+        <textarea id="e-ot-en" style="min-height:60px" placeholder="English notes"></textarea>
+      </div>
+      <div class="ck-line">
+        <label class="pick-inline"><input type="checkbox" id="e-ot-show"> 显示其他栏 / Show Others</label>
+      </div>
+    </fieldset>
+
+    <!-- 阅读 / 对话 / 聆听 共用字段 -->
+    <fieldset class="fs" id="ed-fs" style="display:none">
+      <div class="fs-head"><span class="fs-no">02</span><span id="ed-legend">文章信息 / Article Info</span></div>
+
+      <label>日期 / Date</label>
+      <input type="date" id="f-ed-date">
+
+      <div id="ed-podcast-wrap" style="display:none">
+        <label>播客 / Podcast</label>
+        <input type="text" id="f-ed-podcast" placeholder="https://...">
+      </div>
+
+      <label id="ed-other-label">其他 / Other</label>
+      <div class="pick-box"><div class="pick-list" id="other-ed-list"></div></div>
+
+      <label id="ed-people-label">作者 / Authors</label>
+      <div id="ed-people-list"></div>
+      <div class="row-actions" style="margin-top:6px">
+        <button class="btn btn--sm" id="ed-people-add" type="button">+ 添加 / Add</button>
+      </div>
+      <div class="ck-line">
+        <label class="pick-inline"><input type="checkbox" id="ed-people-show" checked> <span id="ed-people-show-label">显示作者栏 / Show Authors</span></label>
+        <label class="pick-inline"><input type="checkbox" id="ed-people-plural"> 英文标题加 "s" / Plural "s"</label>
+      </div>
+
+      <label>特别致谢 / Special Thanks</label>
+      <div class="form-grid" style="margin-top:4px">
+        <input type="text" id="ed-st-zh" placeholder="中文 / Chinese">
+        <input type="text" id="ed-st-en" placeholder="English">
+      </div>
+      <div class="ck-line">
+        <label class="pick-inline"><input type="checkbox" id="ed-st-show"> 显示特别致谢 / Show Special Thanks</label>
+      </div>
+
+      <label>自定义内容 / Custom Fields</label>
+      <div id="cf-ed-list"></div>
+      <div class="row-actions" style="margin-top:6px">
+        <button class="btn btn--sm" id="cf-ed-add" type="button">+ 添加自定义内容 / Add Field</button>
+      </div>
+      <p class="hint">适用于高级自定义的字段 / for advanced custom fields.</p>
+
+      <label>其他 / Others</label>
+      <div class="form-grid" style="margin-top:4px">
+        <textarea id="ed-ot-zh" style="min-height:60px" placeholder="中文说明 / Chinese notes"></textarea>
+        <textarea id="ed-ot-en" style="min-height:60px" placeholder="English notes"></textarea>
+      </div>
+      <div class="ck-line">
+        <label class="pick-inline"><input type="checkbox" id="ed-ot-show"> 显示其他栏 / Show Others</label>
+      </div>
+    </fieldset>
+
+    <!-- 正文与说明：中英文左右对照 -->
+    <fieldset class="fs">
+      <div class="fs-head"><span class="fs-no">03</span>正文与说明 / Content（左中文 · 右英文）</div>
+
+      <div class="form-grid">
+        <div><label>标题</label>
+          <input type="text" id="f-title-zh" placeholder="中文标题 / Chinese title"></div>
+        <div><label>Title</label>
+          <input type="text" id="f-title-en" placeholder="English title"></div>
+      </div>
+
+      <div class="form-grid">
+        <div><label>正文</label>
+          <textarea class="body" id="f-body-zh" placeholder="第一段……
+
+第二段……（支持 HTML / HTML supported）"></textarea></div>
+        <div><label>Body</label>
+          <textarea class="body" id="f-body-en" placeholder="Paragraph 1...
+
+Paragraph 2... (HTML supported)"></textarea></div>
+      </div>
+
+      <div class="form-grid" id="sideinfo-row">
+        <div id="sideinfo-zh">
+          <label>右侧说明</label>
+          <div class="rt-toolbar">
+            <button class="btn btn--sm" type="button" data-cmd="bold" data-target="f-side-zh"><b>B</b> 加粗 / Bold</button>
+            <button class="btn btn--sm" type="button" data-cmd="h4" data-target="f-side-zh">小标题 / Heading</button>
+            <button class="btn btn--sm" type="button" data-cmd="removeFormat" data-target="f-side-zh">清除 / Clear</button>
+          </div>
+          <div class="rt" id="f-side-zh" contenteditable="true"></div>
+        </div>
+        <div id="sideinfo-en">
+          <label>Side Notes</label>
+          <div class="rt-toolbar">
+            <button class="btn btn--sm" type="button" data-cmd="bold" data-target="f-side-en"><b>B</b> 加粗 / Bold</button>
+            <button class="btn btn--sm" type="button" data-cmd="h4" data-target="f-side-en">小标题 / Heading</button>
+            <button class="btn btn--sm" type="button" data-cmd="removeFormat" data-target="f-side-en">清除 / Clear</button>
+          </div>
+          <div class="rt" id="f-side-en" contenteditable="true"></div>
+        </div>
+      </div>
+
+      <div class="form-grid" id="badge-row">
+        <div id="badge-zh">
+          <label>状态标记</label>
+          <input type="text" id="f-badge-zh" placeholder="正在展出 / On View">
+        </div>
+        <div id="badge-en">
+          <label>Badge</label>
+          <input type="text" id="f-badge-en" placeholder="On View">
+        </div>
+      </div>
+    </fieldset>
+
+    </div><!-- /ed-main -->
+
+    <!-- 右侧状态栏 -->
+    <aside class="ed-side">
+      <section class="side-card">
+        <h3>发布状态 / Status</h3>
+        <p class="side-sub">保存和发布操作 / Save &amp; publish.</p>
+        <div><span class="chip chip--draft" id="side-status">草稿 / Draft</span></div>
+        <dl class="side-dl">
+          <dt>修改人 / Editor</dt><dd id="side-user">—</dd>
+          <dt>上次保存 / Last Saved</dt><dd id="side-saved">尚未保存 / Not saved</dd>
+          <dt>内容语言 / Languages</dt><dd id="side-lang">—</dd>
+        </dl>
+      </section>
+
+      <section class="side-card">
+        <h3>发布检查 / Checklist</h3>
+        <p class="side-sub">必填项与建议项实时提示 / Live required &amp; suggested checks.</p>
+        <ul class="ck-list" id="ck-list"></ul>
+      </section>
+
+      <section class="side-card">
+        <h3>权限说明 / Role</h3>
+        <p class="side-sub" id="side-role">当前登录角色 / Current role.</p>
+        <dl class="side-dl">
+          <dt>浏览 / View</dt><dd>允许 / Allowed</dd>
+          <dt>编辑 · 保存草稿 / Edit</dt><dd id="role-edit">—</dd>
+          <dt>发布 / Publish</dt><dd id="role-pub">—</dd>
+        </dl>
+      </section>
+
+    </aside>
+    </div><!-- /ed-layout -->
+
+    <p class="hint ed-foot">英文版标题/正文/说明均留空且从未保存过英文时，将只保存中文版；发布后中文渲染到 /zh/，英文渲染到根目录。EN left blank and never saved → only the Chinese version is stored.<br>「预览」直接使用当前页面填写的内容（无需先保存，草稿也可预览）/ Preview uses the current form content without saving.</p>
+  </div>
+</div>
+
+<!-- 封面图 4:3 裁剪弹窗 -->
+<div class="crop-mask" id="crop-mask">
+  <div class="crop-box">
+    <div class="crop-head">
+      <h3>裁剪封面图 / Crop Cover</h3>
+      <span class="hint">4:3 横图，拖动调整位置，滑杆缩放</span>
+    </div>
+    <div class="crop-stage" id="crop-stage"><canvas id="crop-canvas"></canvas><span class="crop-grid" aria-hidden="true"></span></div>
+    <div class="crop-tools">
+      <input type="range" id="crop-zoom" min="1" max="3" step="0.01" value="1">
+      <span class="hint">缩放 / Zoom</span>
+    </div>
+    <div class="crop-actions">
+      <button type="button" class="btn" id="crop-cancel">取消 / Cancel</button>
+      <button type="button" class="btn btn--dark" id="crop-ok">确定并上传 / Crop &amp; Upload</button>
+    </div>
+  </div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
