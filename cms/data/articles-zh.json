@@ -5,8 +5,14 @@
       "slug": "qiut",
       "title": "秋天",
       "category": "commissions",
-      "cover": "/kcms-uploads/bb86082db808750d-mwoglmep.jpg",
-      "heroImages": [],
+      "cover": "/kcms-uploads/21e49e1c999de507-mxfx4gq1.jpg",
+      "heroImages": [
+        {
+          "src": "/kcms-uploads/e0d074464d273294-mxfx4y6m.png",
+          "capZh": "",
+          "capEn": ""
+        }
+      ],
       "body": "在秋天里你一定要到山岗去，看万山红遍，层林尽染。我\n喜欢午后的秋阳，面向着暖洋洋的阳光，一个人坐在树影稀疏山坡上。\n五彩的叶子，或挂在枝头或飞在空中闪着光色，伴着风铃一般的悠扬，\n轻轻地舞动它飘逸的灵性，让你有一种想去飞翔、想去歌唱的愉悦。\n",
       "artist": "为",
       "medium": "多少个",
@@ -15,7 +21,7 @@
       "dateText": "2026.11.12",
       "status": "published",
       "createdAt": 1795147754198,
-      "updatedAt": 1796785143884,
+      "updatedAt": 1796808093967,
       "publishedAt": 1795147754199,
       "linkedId": "amwognlxibb5tk8",
       "video": "",

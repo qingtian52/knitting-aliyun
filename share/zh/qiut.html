@@ -78,7 +78,7 @@ iframe.pv-hero-embed{aspect-ratio:auto;height:180px}
     <div class="pv-main">
       <div class="pv-title-row"><h1>秋天</h1><span class="pv-leader"></span></div>
       <p class="pv-meta">正在展出</p>
-      <div class="pv-hero"><img class="pv-hero-media" src="/kcms-uploads/bb86082db808750d-mwoglmep.jpg" alt="秋天"></div>
+      <div class="pv-hero"><div class="pv-carousel"><img class="pv-hero-media" id="pv-hero-img" src="/kcms-uploads/21e49e1c999de507-mxfx4gq1.jpg" alt="秋天"></div><div class="pv-hero-meta"><span class="pv-hero-cap" id="pv-hero-cap"></span><button type="button" class="pv-hero-more" id="pv-hero-more" aria-label="下一张">&#8594;</button></div></div>
       <div class="pv-cols">
         <div class="pv-body"><p>在秋天里你一定要到山岗去，看万山红遍，层林尽染。我</p>
             <p>喜欢午后的秋阳，面向着暖洋洋的阳光，一个人坐在树影稀疏山坡上。</p>
@@ -113,6 +113,21 @@ iframe.pv-hero-embed{aspect-ratio:auto;height:180px}
   </section>
 </div>
 <div class="pv-ctrl"><a href="/share/en/qiut.html" aria-label="Switch to English">EN</a></div>
-
+<script>
+(function(){
+  var slides = [{"src":"/kcms-uploads/21e49e1c999de507-mxfx4gq1.jpg","cap":""},{"src":"/kcms-uploads/e0d074464d273294-mxfx4y6m.png","cap":""}];
+  var i = 0, img = document.getElementById("pv-hero-img"), cap = document.getElementById("pv-hero-cap");
+  if (!img) return;
+  function show(n){
+    i = (n + slides.length) % slides.length;
+    img.src = slides[i].src;
+    img.alt = String(slides[i].cap || "").replace(/<[^>]+>/g, "") || "秋天";
+    if (cap) cap.textContent = slides[i].cap;
+  }
+  img.addEventListener("click", function(){ show(i + 1); });
+  var more = document.getElementById("pv-hero-more");
+  if (more) more.addEventListener("click", function(){ show(i + 1); });
+})();
+</script>
 </body>
 </html>
