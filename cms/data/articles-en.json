@@ -540,45 +540,6 @@
       }
     },
     {
-      "id": "amwt3a5b048sur6",
-      "slug": "lingting",
-      "title": "lingting",
-      "category": "podcast",
-      "cover": "/kcms-uploads/e6451f3f06bb3a72-mwt37znu.png",
-      "video": "",
-      "heroImages": [
-        {
-          "src": "/kcms-uploads/a963e003582e6f51-mwt3820k.jpg",
-          "capZh": "",
-          "capEn": ""
-        },
-        {
-          "src": "/kcms-uploads/0fe51485ca66aa65-mwt385a0.jpg",
-          "capZh": "",
-          "capEn": ""
-        }
-      ],
-      "body": "Listen, listen, listen, listen, listen, listen, listen, listen, listen, listen, listen, listen, listen, listen, listen, listen, listen, listen, listen, listen, listen, listen, listen, listen, listen, listen, listen.",
-      "artist": "lingting",
-      "medium": "lingting",
-      "source": "lingting",
-      "badge": "On view",
-      "dateText": "",
-      "status": "draft",
-      "linkedId": "amwt390nqivl2nj",
-      "createdAt": 1795427676252,
-      "updatedAt": 1795663530769,
-      "publishedAt": 1795427717829,
-      "sideCards": [
-        "baidu",
-        "huodong",
-        "and-he-will-tell-you-the-truth",
-        "the-hunters-chants",
-        "soft-protocols"
-      ],
-      "sideInfo": "<div><b>Artist</b></div><div><b>summer</b></div><div>The beauty of summer is beyond description.</div><div><b>Medium</b></div><div>How many?</div><div><b>Source</b></div><div>Vatican</div>"
-    },
-    {
       "id": "amwu394zqa6gqda",
       "createdAt": 1795488095366,
       "artist": "",

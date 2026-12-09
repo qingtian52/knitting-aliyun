@@ -540,45 +540,6 @@
       }
     },
     {
-      "id": "amwt390nqivl2nj",
-      "slug": "lingting",
-      "title": "聆听",
-      "category": "podcast",
-      "cover": "/kcms-uploads/e6451f3f06bb3a72-mwt37znu.png",
-      "video": "",
-      "heroImages": [
-        {
-          "src": "/kcms-uploads/a963e003582e6f51-mwt3820k.jpg",
-          "capZh": "",
-          "capEn": ""
-        },
-        {
-          "src": "/kcms-uploads/0fe51485ca66aa65-mwt385a0.jpg",
-          "capZh": "",
-          "capEn": ""
-        }
-      ],
-      "body": "聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听聆听.",
-      "artist": "夏天",
-      "medium": "多少个",
-      "source": "梵蒂冈",
-      "badge": "正在展出",
-      "dateText": "",
-      "status": "draft",
-      "linkedId": "amwt3a5b048sur6",
-      "createdAt": 1795427623574,
-      "updatedAt": 1795663530769,
-      "publishedAt": 1795427623574,
-      "sideCards": [
-        "baidu",
-        "huodong",
-        "and-he-will-tell-you-the-truth",
-        "the-hunters-chants",
-        "soft-protocols"
-      ],
-      "sideInfo": "<h4 style=\"margin-top: 0px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: FrexSansGB, Kreadon, sans-serif;\">艺术家</h4><ul class=\"side-names\" style=\"list-style: none; font-family: FrexSansGB, Kreadon, sans-serif; font-size: 15px;\"><li style=\"line-height: 1.8;\"><strong>夏天</strong></li><li style=\"line-height: 1.8;\">夏天的美丽无法形容</li></ul><h4 style=\"margin-top: 26px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: FrexSansGB, Kreadon, sans-serif;\">媒介</h4><ul class=\"side-names\" style=\"list-style: none; font-family: FrexSansGB, Kreadon, sans-serif; font-size: 15px;\"><li style=\"line-height: 1.8;\">多少个</li></ul><h4 style=\"margin-top: 26px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: FrexSansGB, Kreadon, sans-serif;\">来源</h4><ul class=\"side-names\" style=\"list-style: none; font-family: FrexSansGB, Kreadon, sans-serif; font-size: 15px;\"><li style=\"line-height: 1.8;\">梵蒂冈</li></ul>"
-    },
-    {
       "id": "amwu394zq6k3vet",
       "createdAt": 1795488095366,
       "title": "齐白石的展品",
