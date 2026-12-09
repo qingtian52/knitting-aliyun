@@ -258,35 +258,6 @@
       "sideInfo": ""
     },
     {
-      "id": "amwor6juuhytxx2",
-      "slug": "baidu",
-      "title": "百度 AI 智能汽车，强未来感金属空间",
-      "category": "conversations",
-      "cover": "/kcms-uploads/f7960f397ef8f2da-mwor5pg3.png",
-      "video": "",
-      "heroImages": [
-        {
-          "src": "/kcms-uploads/d8f4d5d391346cb8-mwor5tz4.png",
-          "caption": ""
-        },
-        {
-          "src": "/kcms-uploads/6e3bef58bb0d47ad-mwor5y6q.jpg",
-          "caption": ""
-        }
-      ],
-      "body": "对话百度 AI 智能汽车，强未来感金属空间",
-      "artist": "百度",
-      "medium": "不热",
-      "source": "百度 AI 智能汽车，强未来感金属空间",
-      "badge": "正在展出",
-      "dateText": "",
-      "status": "published",
-      "linkedId": "amwor6ljq575ywy",
-      "createdAt": 1795165488390,
-      "updatedAt": 1795398900132,
-      "publishedAt": 1795165488390
-    },
-    {
       "id": "amwork219t3pbia",
       "slug": "camp-activity",
       "title": "未知引领前行",
@@ -1599,7 +1570,6 @@
     "zh/xiat.html",
     "zh/beatles.html",
     "zh/xiaolu.html",
-    "zh/baidu.html",
     "zh/camp-activity.html",
     "zh/huodong.html",
     "zh/having-a-conversation-with-god.html",
@@ -1628,7 +1598,6 @@
     "share/zh/xiat.html",
     "share/zh/beatles.html",
     "share/zh/xiaolu.html",
-    "share/zh/baidu.html",
     "share/zh/camp-activity.html",
     "share/zh/huodong.html",
     "share/zh/having-a-conversation-with-god.html",

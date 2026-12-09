@@ -258,35 +258,6 @@
       "sideInfo": ""
     },
     {
-      "id": "amwor6ljq575ywy",
-      "slug": "baidu",
-      "title": "Dialogue with Baidu",
-      "category": "conversations",
-      "cover": "/kcms-uploads/f7960f397ef8f2da-mwor5pg3.png",
-      "video": "",
-      "heroImages": [
-        {
-          "src": "/kcms-uploads/d8f4d5d391346cb8-mwor5tz4.png",
-          "caption": ""
-        },
-        {
-          "src": "/kcms-uploads/6e3bef58bb0d47ad-mwor5y6q.jpg",
-          "caption": ""
-        }
-      ],
-      "body": "Dialogue with Baidu AI intelligent car, with a strong futuristic metallic atmosphere",
-      "artist": "Dialogue with Baidu",
-      "medium": "不热",
-      "source": "Dialogue with Baidu",
-      "badge": "On view",
-      "dateText": "",
-      "status": "published",
-      "linkedId": "amwor6juuhytxx2",
-      "createdAt": 1795165490582,
-      "updatedAt": 1795398900352,
-      "publishedAt": 1795165526862
-    },
-    {
       "id": "amwork64uyqfbev",
       "slug": "camp-activity",
       "title": "The unknown leads the way.",
@@ -1638,7 +1609,6 @@
     "xiat.html",
     "beatles.html",
     "xiaolu.html",
-    "baidu.html",
     "camp-activity.html",
     "huodong.html",
     "having-a-conversation-with-god.html",
@@ -1667,7 +1637,6 @@
     "share/en/xiat.html",
     "share/en/beatles.html",
     "share/en/xiaolu.html",
-    "share/en/baidu.html",
     "share/en/camp-activity.html",
     "share/en/huodong.html",
     "share/en/having-a-conversation-with-god.html",
