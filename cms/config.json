@@ -1,7 +1,7 @@
 {
   "port": 8688,
-  "siteBase": "",
-  "syncGit": false,
+  "siteBase": "https://knittingcircle.netlify.app/",
+  "syncGit": true,
   "gitRemote": "origin",
   "gitBranch": "main",
   "translateUrl": "",
