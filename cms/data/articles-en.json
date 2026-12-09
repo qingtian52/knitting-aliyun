@@ -1353,84 +1353,6 @@
       "linkedId": "amwybaga9473d3j"
     },
     {
-      "id": "amwybypsixhybte",
-      "createdAt": 1795744590354,
-      "artist": "",
-      "medium": "",
-      "source": "",
-      "title": "Self-communication",
-      "body": "Self-dialogue is a common and natural psychological activity, regarded as the \"background script\" constantly running in the mind. It is crucial for self-awareness, emotion management, problem-solving, and decision-making quality. According to Freud, the id is deeply hidden in the subconscious, representing people's most primitive and instinctive desires and demands, following the \"pleasure principle\"; the superego represents pure ideals and noble moral sentiments, following the \"ideal\" principle; the ego develops through the conflict between the impulses of the id and the reality conditions, following the \"reality\" principle. Wang Yangming once said: \"Every street is a saint.\" In fact, each of us has a conscience and kindness within, which is the power of the \"superego\". Today's society provides us with superior conditions and broad platforms to improve ourselves. The overall improvement of social civilization has led to the rapid development of the \"superego\" part, with higher standards and enhanced rule awareness, which to some extent suppresses the satisfaction of the \"id\" desires, causing the self to bear a strong gap, thereby triggering some psychological problems, highlighting the importance of healthy self-communication.",
-      "sideInfo": "",
-      "badge": "",
-      "updatedAt": 1795744656696,
-      "slug": "self-communication",
-      "category": "conversations",
-      "cover": "/kcms-uploads/c48ced89a7089bbb-mwybum1y.png",
-      "video": "",
-      "heroImages": [
-        {
-          "src": "/kcms-uploads/2455a6e5bb5ab4b4-mwybuood.png",
-          "capZh": "",
-          "capEn": ""
-        },
-        {
-          "src": "/kcms-uploads/96aed7079ec6a1b1-mwybusdg.png",
-          "capZh": "",
-          "capEn": ""
-        }
-      ],
-      "sideCards": [
-        "smart-campus",
-        "little-prince"
-      ],
-      "exh": null,
-      "comm": null,
-      "vid": null,
-      "evt": null,
-      "ed": {
-        "date": "2026-11-25",
-        "podcast": "",
-        "people": {
-          "show": true,
-          "plural": false,
-          "list": [
-            {
-              "nZh": "卡尔·荣格",
-              "nEn": "Carl Gustav Jung",
-              "iZh": "生于瑞士图尔高州，瑞士心理学家/精神病医生和精神分析家，分析心理学创始人。",
-              "iEn": "Born in the canton of Thurgau, Switzerland, he was a Swiss psychologist, psychiatrist and psychoanalyst, and the founder of analytical psychology."
-            }
-          ]
-        },
-        "specialThanks": {
-          "zh": "西格蒙德·弗洛伊德",
-          "en": "Sigmund Freud",
-          "show": true
-        },
-        "customFields": [
-          {
-            "tZh": "歌德奖",
-            "cZh": "1936年成为英国皇家学会会员。1938年奥地利被德国侵占，赴英国避难，次年于伦敦逝世。",
-            "tEn": "Goethe Prize",
-            "cEn": "In 1936, he became a member of the Royal Society of Britain. In 1938, when Austria was occupied by Germany, he sought refuge in Britain and passed away in London the following year.",
-            "show": true
-          }
-        ],
-        "others": {
-          "zh": "",
-          "en": "",
-          "show": false
-        },
-        "otherSlugs": [
-          "having-a-conversation-with-god",
-          "baidu"
-        ]
-      },
-      "status": "published",
-      "publishedAt": 1795744590354,
-      "linkedId": "amwybypsiyhvagq"
-    },
-    {
       "id": "amwylvhwt0netrg",
       "createdAt": 1795761236333,
       "artist": "",
@@ -1766,7 +1688,6 @@
     "italian-renaissance.html",
     "dolphin-sound.html",
     "little-prince.html",
-    "self-communication.html",
     "flowing-over.html",
     "lu-cai.html",
     "mu-dan.html",
@@ -1797,7 +1718,6 @@
     "share/en/italian-renaissance.html",
     "share/en/dolphin-sound.html",
     "share/en/little-prince.html",
-    "share/en/self-communication.html",
     "share/en/flowing-over.html",
     "share/en/lu-cai.html",
     "share/en/mu-dan.html",

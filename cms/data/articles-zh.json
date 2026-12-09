@@ -1323,81 +1323,6 @@
       "linkedId": "amwybagaa1d3cqa"
     },
     {
-      "id": "amwybypsiyhvagq",
-      "createdAt": 1795744590354,
-      "title": "自我沟通",
-      "body": "自我对话是一种普遍且自然的心理活动，被视为头脑中持续运行的“后台脚本”，对于自我认知、情绪管理、问题解决和决策质量至关重要。依照弗洛伊德的看法，本我深藏于潜意识当中，代表着人们最原始最本能的欲望和诉求，遵循‘快乐原则’；超我代表纯净的理想与高尚的道德情操，遵循‘理想’原则；自我则是在本我的冲动与现实条件的冲突中发展而来，遵循‘现实’原则。王阳明曾言：‘满街皆圣人’，其实，我们每个人心中都有良知与善心，也就是‘超我’的力量。当今社会提供给了我们提升自己的优越的条件与广阔的平台，社会整体文明程度的提高使得‘超我’部分快速发展，标准愈发变高，而规则意识的增强在一定程度上压抑着‘本我’的欲望满足，导致自我承受强烈的落差，进而引发一些心理问题，凸显了健康自我沟通的重要性。",
-      "sideInfo": "",
-      "badge": "",
-      "updatedAt": 1795744656696,
-      "slug": "self-communication",
-      "category": "conversations",
-      "cover": "/kcms-uploads/c48ced89a7089bbb-mwybum1y.png",
-      "video": "",
-      "heroImages": [
-        {
-          "src": "/kcms-uploads/2455a6e5bb5ab4b4-mwybuood.png",
-          "capZh": "",
-          "capEn": ""
-        },
-        {
-          "src": "/kcms-uploads/96aed7079ec6a1b1-mwybusdg.png",
-          "capZh": "",
-          "capEn": ""
-        }
-      ],
-      "sideCards": [
-        "smart-campus",
-        "little-prince"
-      ],
-      "exh": null,
-      "comm": null,
-      "vid": null,
-      "evt": null,
-      "ed": {
-        "date": "2026-11-25",
-        "podcast": "",
-        "people": {
-          "show": true,
-          "plural": false,
-          "list": [
-            {
-              "nZh": "卡尔·荣格",
-              "nEn": "Carl Gustav Jung",
-              "iZh": "生于瑞士图尔高州，瑞士心理学家/精神病医生和精神分析家，分析心理学创始人。",
-              "iEn": "Born in the canton of Thurgau, Switzerland, he was a Swiss psychologist, psychiatrist and psychoanalyst, and the founder of analytical psychology."
-            }
-          ]
-        },
-        "specialThanks": {
-          "zh": "西格蒙德·弗洛伊德",
-          "en": "Sigmund Freud",
-          "show": true
-        },
-        "customFields": [
-          {
-            "tZh": "歌德奖",
-            "cZh": "1936年成为英国皇家学会会员。1938年奥地利被德国侵占，赴英国避难，次年于伦敦逝世。",
-            "tEn": "Goethe Prize",
-            "cEn": "In 1936, he became a member of the Royal Society of Britain. In 1938, when Austria was occupied by Germany, he sought refuge in Britain and passed away in London the following year.",
-            "show": true
-          }
-        ],
-        "others": {
-          "zh": "",
-          "en": "",
-          "show": false
-        },
-        "otherSlugs": [
-          "having-a-conversation-with-god",
-          "baidu"
-        ]
-      },
-      "status": "published",
-      "publishedAt": 1795744590354,
-      "linkedId": "amwybypsixhybte"
-    },
-    {
       "id": "amwylvhwsue94r5",
       "createdAt": 1795761236332,
       "title": "米菲与艺术家们——精装儿童书",
@@ -1721,7 +1646,6 @@
     "zh/italian-renaissance.html",
     "zh/dolphin-sound.html",
     "zh/little-prince.html",
-    "zh/self-communication.html",
     "zh/flowing-over.html",
     "zh/lu-cai.html",
     "zh/mu-dan.html",
@@ -1752,7 +1676,6 @@
     "share/zh/italian-renaissance.html",
     "share/zh/dolphin-sound.html",
     "share/zh/little-prince.html",
-    "share/zh/self-communication.html",
     "share/zh/flowing-over.html",
     "share/zh/lu-cai.html",
     "share/zh/mu-dan.html",
