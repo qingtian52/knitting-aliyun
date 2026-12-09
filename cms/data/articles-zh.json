@@ -645,30 +645,20 @@
     {
       "id": "amwu3u4ajob2jkn",
       "createdAt": 1795489074236,
-      "title": "葫芦",
+      "title": "现代艺术博物馆亮点",
       "body": "叶柄纤细，长16-20厘米，有和茎枝一样的毛被，顶端有2腺体；叶片卵状心形或肾状卵形，长、宽均10-35厘米，不分裂或3-5裂，具5-7掌状脉，先端锐尖，边缘有不规则的齿，基部心形，弯缺开张，半圆形或近圆形，深1-3厘米，宽2-6厘米，两面均被微柔毛，叶背及脉上较密。卷须纤细，初时有微柔毛，后渐脱落，变光滑无毛",
       "sideInfo": "<h4 style=\"margin-top: 0px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: FrexSansGB, Kreadon, sans-serif;\">艺术家</h4><ul class=\"side-names\" style=\"list-style: none; font-family: FrexSansGB, Kreadon, sans-serif; font-size: 15px;\"><li style=\"line-height: 1.8;\">诺夫·阿尔乔韦瑟</li><li style=\"line-height: 1.8;\">蔡雨轩</li><li style=\"line-height: 1.8;\"><br></li><li style=\"line-height: 1.8;\"><b>致谢</b></li></ul><ul class=\"side-names\" style=\"list-style: none; font-family: FrexSansGB, Kreadon, sans-serif; font-size: 15px;\"><li style=\"line-height: 1.8;\">由编圆呈现，VAST支持</li><br><li style=\"line-height: 1.8;\"><strong>策展人</strong>&nbsp;辜雪婷、胡宝雯</li><li style=\"line-height: 1.8;\"><strong>展览经理</strong>&nbsp;胡伟</li><li style=\"line-height: 1.8;\"><strong>展览公关</strong>&nbsp;周卓然</li><li style=\"line-height: 1.8;\"><strong>设施与运营</strong>&nbsp;郑诗霖</li><li style=\"line-height: 1.8;\"><strong>平面与展陈设计</strong>&nbsp;思想实验</li><li style=\"line-height: 1.8;\"><strong>灯光</strong>&nbsp;DLX驭韶照明设计</li><br><li style=\"line-height: 1.8;\">特别鸣谢所有协助促成本次展览的制作、搭建、设备和运输伙伴、志愿者、导览员、安管人员及全体工作人员。</li></ul>",
       "badge": "即将推出",
-      "updatedAt": 1795489074236,
+      "updatedAt": 1796809352086,
       "slug": "hulu",
       "category": "exhibitions",
-      "cover": "/kcms-uploads/390badff86b8b659-mwu3qam8.png",
+      "cover": "/kcms-uploads/7dc38e96361ead92-mxfxv90o.jpg",
       "video": "",
       "heroImages": [
         {
-          "src": "/kcms-uploads/4363cef3759f034f-mwu3qdb2.png",
-          "capZh": "葫芦1",
-          "capEn": "hulu1"
-        },
-        {
-          "src": "/kcms-uploads/155a80f293bd13ef-mwu3qfwl.jpg",
-          "capZh": "葫芦2",
-          "capEn": "hulu2"
-        },
-        {
-          "src": "/kcms-uploads/33d15724deefe5d9-mwu3qkrh.jpg",
-          "capZh": "葫芦3",
-          "capEn": "hulu3"
+          "src": "/kcms-uploads/4d5f79e3f0440f1a-mxfxve9c.png",
+          "capZh": "",
+          "capEn": ""
         }
       ],
       "sideCards": [
@@ -677,7 +667,80 @@
       ],
       "status": "published",
       "publishedAt": 1795489074236,
-      "linkedId": "amwu3u4akbpm2uv"
+      "linkedId": "amwu3u4akbpm2uv",
+      "exh": {
+        "status": "onview",
+        "startDate": "",
+        "endDate": "",
+        "artists": {
+          "zh": "",
+          "en": "",
+          "show": false,
+          "plural": false
+        },
+        "specialThanks": {
+          "zh": "",
+          "en": "",
+          "show": false,
+          "plural": false
+        },
+        "curators": {
+          "zh": "",
+          "en": "",
+          "show": false,
+          "plural": false
+        },
+        "exhibitionManager": {
+          "zh": "",
+          "en": "",
+          "show": false,
+          "plural": false
+        },
+        "editor": {
+          "zh": "",
+          "en": "",
+          "show": false,
+          "plural": false
+        },
+        "communications": {
+          "zh": "",
+          "en": "",
+          "show": false,
+          "plural": false
+        },
+        "graphicDesign": {
+          "zh": "",
+          "en": "",
+          "show": false,
+          "plural": false
+        },
+        "linting": {
+          "zh": "",
+          "en": "",
+          "show": false,
+          "plural": false
+        },
+        "customFields": [],
+        "others": {
+          "zh": "",
+          "en": "",
+          "show": false,
+          "plural": false
+        },
+        "book": {
+          "url": "",
+          "show": false
+        },
+        "otherSlugs": [
+          "mu-dan",
+          "peony-flower",
+          "gancao"
+        ]
+      },
+      "comm": null,
+      "vid": null,
+      "evt": null,
+      "ed": null
     },
     {
       "id": "amwu49ivv6on2ba",
