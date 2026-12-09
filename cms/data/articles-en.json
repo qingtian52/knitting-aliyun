@@ -351,18 +351,20 @@
     {
       "id": "amwsljdpzna521x",
       "slug": "huodong",
-      "title": "Monday activity",
+      "title": "Balanced Sky",
       "category": "events",
       "cover": "/kcms-uploads/8a078de8493b1c6e-mwslhfcp.png",
       "video": "",
       "heroImages": [
         {
           "src": "/kcms-uploads/459698cc17164295-mwslhx6o.jpg",
-          "caption": ""
+          "capZh": "",
+          "capEn": ""
         },
         {
           "src": "/kcms-uploads/01bbff38534552c6-mwsli041.jpg",
-          "caption": ""
+          "capZh": "",
+          "capEn": ""
         }
       ],
       "body": "As one of the most authoritative design competitions in the world, the Dezeen Awards, which began in 2018, has become a core benchmark for evaluating international design excellence. The 2025 edition of the event reached new heights, attracting over 4,300 entries from 89 countries/regions, covering 49 subcategories in four major fields: architecture, interior design, design, and sustainability. Among them, the competition in the architecture category was particularly intense. After the initial screening by the international jury, 262 projects successfully made it to the longlist.",
@@ -374,8 +376,44 @@
       "status": "published",
       "linkedId": "amwsljb4f8qkhiw",
       "createdAt": 1795397873975,
-      "updatedAt": 1795398900404,
-      "publishedAt": 1795397979173
+      "updatedAt": 1796808578118,
+      "publishedAt": 1795397979173,
+      "sideCards": [],
+      "exh": null,
+      "comm": null,
+      "vid": null,
+      "evt": {
+        "startDate": "",
+        "endDate": "",
+        "startTime": "",
+        "endTime": "",
+        "status": "upcoming",
+        "organizers": {
+          "show": false,
+          "plural": false,
+          "list": []
+        },
+        "specialThanks": {
+          "zh": "",
+          "en": "",
+          "show": false
+        },
+        "customFields": [],
+        "others": {
+          "zh": "",
+          "en": "",
+          "show": false
+        },
+        "book": {
+          "url": ""
+        },
+        "otherSlugs": [
+          "italian-renaissance",
+          "camp-activity"
+        ]
+      },
+      "ed": null,
+      "sideInfo": ""
     },
     {
       "id": "amwslsatxzmb2v6",

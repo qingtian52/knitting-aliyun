@@ -351,18 +351,20 @@
     {
       "id": "amwsljb4f8qkhiw",
       "slug": "huodong",
-      "title": "周一活动",
+      "title": "平衡的天空",
       "category": "events",
       "cover": "/kcms-uploads/8a078de8493b1c6e-mwslhfcp.png",
       "video": "",
       "heroImages": [
         {
           "src": "/kcms-uploads/459698cc17164295-mwslhx6o.jpg",
-          "caption": ""
+          "capZh": "",
+          "capEn": ""
         },
         {
           "src": "/kcms-uploads/01bbff38534552c6-mwsli041.jpg",
-          "caption": ""
+          "capZh": "",
+          "capEn": ""
         }
       ],
       "body": "作为全球最具权威性的设计赛事之一，始于 2018 年的 Dezeen Awards 已成为衡量国际设计卓越性的核心基准。2025 年度赛事再掀热潮，共吸引来自 89 个国家 / 地区的 4300 余件作品参赛，涵盖建筑、室内、设计及可持续发展四大领域的 49 个子类别。其中建筑类别竞争尤为激烈，经过国际评审团的初轮筛选，最终有 262 个项目成功跻身长名单。",
@@ -374,8 +376,44 @@
       "status": "published",
       "linkedId": "amwsljdpzna521x",
       "createdAt": 1795397870607,
-      "updatedAt": 1795398900177,
-      "publishedAt": 1795397870607
+      "updatedAt": 1796808578118,
+      "publishedAt": 1795397870607,
+      "sideCards": [],
+      "exh": null,
+      "comm": null,
+      "vid": null,
+      "evt": {
+        "startDate": "",
+        "endDate": "",
+        "startTime": "",
+        "endTime": "",
+        "status": "upcoming",
+        "organizers": {
+          "show": false,
+          "plural": false,
+          "list": []
+        },
+        "specialThanks": {
+          "zh": "",
+          "en": "",
+          "show": false
+        },
+        "customFields": [],
+        "others": {
+          "zh": "",
+          "en": "",
+          "show": false
+        },
+        "book": {
+          "url": ""
+        },
+        "otherSlugs": [
+          "italian-renaissance",
+          "camp-activity"
+        ]
+      },
+      "ed": null,
+      "sideInfo": ""
     },
     {
       "id": "amwslscsda75kaj",
