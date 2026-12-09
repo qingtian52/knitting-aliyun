@@ -1450,7 +1450,7 @@
       "body": "Deciduous shrub. Stem up to 2 meters tall; branches short and thick. Leaves usually a two-ranked three-part compound leaf, occasionally the leaves near the top of the branch are three-part; the terminal leaf is broad ovate, 7-8 cm long and 5.5-7 cm wide, 3-lobed to the middle, the lobes not dissected or 2-3 shallowly dissected, the surface green, hairless, the back pale green, sometimes with white powder, short soft hairs are scattered along the leaf veins or nearly hairless, the petiole is 1.2-3 cm long; the lateral leaves are narrowly ovate or long-elliptic, 4.5-6.5 cm long and 2.5-4 cm wide, not 2-lobed to 3-lobed or not lobed, nearly sessile; the petiole is 5-11 cm long, and both the petiole and the leaf axis are hairless.\nFlowers solitary at the top of the branch, diameter 10-17 cm; pedicel 4-6 cm long; bracts 5, long elliptical, size varies; sepals 5, green, broad ovate, size varies; petals 5, or double, rose color, red purple, pink to white, usually very variable, oblong, 5-8 cm long, 4.2-6 cm wide, the apex is irregularly lobed; stamens 1-1.7 cm long, filaments purplish red, pink, upper part white, about 1.3 cm long, anthers long-elliptic, 4 mm long; flower disk leathery, cup-shaped, purplish red, at the top there are several sharp teeth or lobes, completely covering the ovary, which splits when the ovary matures; 5 carpels, rarely more, densely covered with soft hairs. Ovules are long-elliptic, densely covered with yellow-brown hard hairs. Flowering period May; fruiting period June.",
       "sideInfo": "",
       "badge": "",
-      "updatedAt": 1796802545693,
+      "updatedAt": 1796802573708,
       "slug": "mu-dan",
       "category": "exhibitions",
       "cover": "/kcms-uploads/6201f924eef30288-mx2wrt43.png",
@@ -1479,14 +1479,14 @@
         "specialThanks": {
           "zh": "芍药属",
           "en": "Peony genus",
-          "show": true,
+          "show": false,
           "plural": false
         },
         "curators": {
           "zh": "野牡丹，牡丹，四川牡丹",
           "en": "Paeonia delavayi Franch.Paeonia suffruticosa Andr.Paeonia szechuanica Fang",
-          "show": true,
-          "plural": true
+          "show": false,
+          "plural": false
         },
         "exhibitionManager": {
           "zh": "",
