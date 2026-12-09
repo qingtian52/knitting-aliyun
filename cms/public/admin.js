@@ -725,15 +725,29 @@
     fr.readAsDataURL(f);
   }
   function openCropper(img) {
-    var mask = $('crop-mask'), stage = $('crop-stage'), cv = $('crop-canvas'), zoom = $('crop-zoom');
+    var mask = $('crop-mask'), stage = $('crop-stage'), zoom = $('crop-zoom');
     if (!mask) return;
-    /* 初始：cover 填满 + 居中 */
-    var w = stage.clientWidth, h = stage.clientHeight;
-    var base = Math.max(w / img.naturalWidth, h / img.naturalHeight);
-    cropState = { img: img, base: base, z: 1, x: (w - img.naturalWidth * base) / 2, y: (h - img.naturalHeight * base) / 2 };
+    cropState = { img: img, base: 1, z: 1, x: 0, y: 0 };
     zoom.value = 1;
-    drawCrop();
+    /* 关键：先把弹窗显示出来，再同步测量尺寸绘制。
+       隐藏状态下 stage.clientWidth = 0，画布是 0x0 的全黑。 */
     mask.classList.add('open');
+    fitCropLayout();
+    drawCrop();
+  }
+  /* 按当前弹窗尺寸重新计算缩放基准并居中 */
+  function fitCropLayout() {
+    if (!cropState) return;
+    var stage = $('crop-stage');
+    var w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    var base = Math.max(w / cropState.img.naturalWidth, h / cropState.img.naturalHeight);
+    var s = base * cropState.z;
+    var iw = cropState.img.naturalWidth * s, ih = cropState.img.naturalHeight * s;
+    cropState.x = (w - iw) / 2;
+    cropState.y = (h - ih) / 2;
+    cropState.base = base;
+    clampCrop();
   }
   function clampCrop() {
     var st = cropState, stage = $('crop-stage');
@@ -748,6 +762,7 @@
     var st = cropState, stage = $('crop-stage'), cv = $('crop-canvas');
     if (!st || !stage || !cv) return;
     var w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) { requestAnimationFrame(drawCrop); return; } /* 弹窗尚未完成布局，下一帧重试 */
     var dpr = window.devicePixelRatio || 1;
     if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) {
       cv.width = Math.round(w * dpr);
@@ -780,6 +795,11 @@
     });
     ['pointerup', 'pointercancel'].forEach(function (ev) {
       stage.addEventListener(ev, function () { dragging = false; stage.classList.remove('dragging'); });
+    });
+    /* 窗口尺寸变化时按新尺寸重算并重绘 */
+    window.addEventListener('resize', function () {
+      var m = $('crop-mask');
+      if (m && m.classList.contains('open')) { fitCropLayout(); drawCrop(); }
     });
     zoom.addEventListener('input', function () {
       if (!cropState) return;
