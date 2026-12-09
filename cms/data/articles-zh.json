@@ -807,38 +807,6 @@
       "ed": null
     },
     {
-      "id": "amwvwc2c1v1bo28",
-      "createdAt": 1795597406929,
-      "title": "Blender工作流程演示",
-      "body": "Blender集成完整三维创作流水线工具，支持多边形建模、数字雕刻、骨骼绑定与角色动画；内置Cycles光线追踪渲染器与实时渲染引擎EEVEE引擎，可完成布料、流体、刚体等物理模拟。软件还搭载镜头运动追踪、节点式图像合成、视频序列剪辑模块，支持Python脚本扩展与第三方插件接入，可产出动画短片、游戏资产、3D打印模型等内容",
-      "sideInfo": "<h4 style=\"margin-top: 0px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: FrexSansGB, Kreadon, sans-serif;\">艺术家</h4><ul class=\"side-names\" style=\"list-style: none; font-family: FrexSansGB, Kreadon, sans-serif; font-size: 15px;\"><li style=\"line-height: 1.8;\"><strong>刘广隶</strong></li><li style=\"line-height: 1.8;\">生于1990年，冷水江</li><li style=\"line-height: 1.8;\">现生活工作于巴黎</li></ul><h4 style=\"margin-top: 26px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: FrexSansGB, Kreadon, sans-serif;\">媒介</h4><ul class=\"side-names\" style=\"list-style: none; font-family: FrexSansGB, Kreadon, sans-serif; font-size: 15px;\"><li style=\"line-height: 1.8;\">手工雕刻木制面具、镜子、 不锈钢 C型支架、 光轴尺寸不一， 共十组。</li></ul><h4 style=\"margin-top: 26px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: FrexSansGB, Kreadon, sans-serif;\">委任创作</h4><ul class=\"side-names\" style=\"list-style: none; font-family: FrexSansGB, Kreadon, sans-serif; font-size: 15px;\"><li style=\"line-height: 1.8;\">由编圆于2026年委托创作。</li><li style=\"line-height: 1.8;\">由艺术家提供。</li></ul>",
-      "badge": "等待上映",
-      "updatedAt": 1795597406929,
-      "slug": "vblender",
-      "category": "watch",
-      "cover": "/kcms-uploads/109290916ef98ce6-mwvw85gk.png",
-      "video": "/kcms-uploads/15be65c5af41d0b8-mwvw8804.mp4",
-      "heroImages": [
-        {
-          "src": "/kcms-uploads/faf4ace4581789d9-mwvw8edw.png",
-          "capZh": "",
-          "capEn": ""
-        },
-        {
-          "src": "/kcms-uploads/25c9124800d5e2c2-mwvw8k8q.jpg",
-          "capZh": "",
-          "capEn": ""
-        }
-      ],
-      "sideCards": [
-        "soft-protocols",
-        "baidu"
-      ],
-      "status": "published",
-      "publishedAt": 1795597406929,
-      "linkedId": "amwvwc2c1ec1qa5"
-    },
-    {
       "id": "amwwyqugtddrpgr",
       "createdAt": 1795661921981,
       "title": "芙蓉花展览活动",
@@ -1747,7 +1715,6 @@
     "zh/the-space-of-curves.html",
     "zh/hulu.html",
     "zh/gancao.html",
-    "zh/vblender.html",
     "zh/peony-flower.html",
     "zh/smart-campus.html",
     "zh/mona-lisa.html",
@@ -1779,7 +1746,6 @@
     "share/zh/the-space-of-curves.html",
     "share/zh/hulu.html",
     "share/zh/gancao.html",
-    "share/zh/vblender.html",
     "share/zh/peony-flower.html",
     "share/zh/smart-campus.html",
     "share/zh/mona-lisa.html",

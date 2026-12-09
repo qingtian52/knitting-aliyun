@@ -819,41 +819,6 @@
       "ed": null
     },
     {
-      "id": "amwvwc2c1ec1qa5",
-      "createdAt": 1795597406929,
-      "artist": "",
-      "medium": "",
-      "source": "",
-      "title": "Blender Workflow Demonstration",
-      "body": "Blender integrates a complete 3D creation pipeline tool, supporting polygon modeling, digital sculpting, bone binding and character animation; it has built-in Cycles ray tracing renderer and real-time rendering engine EEVEE, capable of performing physical simulations such as cloth, fluid, and rigid body. The software also comes with lens motion tracking, node-based image compositing, and video sequence editing modules, supporting Python script extensions and access to third-party plugins, and can produce content such as animation short films, game assets, 3D printing models, etc.",
-      "sideInfo": "<h4 style=\"margin-top: 0px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: Kreadon, sans-serif;\">Artist</h4><ul class=\"side-names\" style=\"list-style: none; font-family: Kreadon, sans-serif; font-size: 15px;\"><li style=\"line-height: 1.8;\"><strong>Liu Guangli</strong></li><li style=\"line-height: 1.8;\">Born 1990, Lengshuijiang</li><li style=\"line-height: 1.8;\">Lives and works in Paris</li></ul><h4 style=\"margin-top: 26px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: Kreadon, sans-serif;\">Medium</h4><ul class=\"side-names\" style=\"list-style: none; font-family: Kreadon, sans-serif; font-size: 15px;\"><li style=\"line-height: 1.8;\">Hand-carved wooden masks, mirrors, stainless-steel C-stands, and steel rods Dimensions variable, ten sets.</li></ul><h4 style=\"margin-top: 26px; margin-bottom: 10px; font-size: 15px; letter-spacing: 0.1em; color: rgb(17, 17, 17); font-family: Kreadon, sans-serif;\">Source</h4><ul class=\"side-names\" style=\"list-style: none; font-family: Kreadon, sans-serif; font-size: 15px;\"><li style=\"line-height: 1.8;\">Commissioned by Knitting Circle, 2026.</li><li style=\"line-height: 1.8;\">Courtesy of the artist.</li></ul>",
-      "badge": "Waiting for release",
-      "updatedAt": 1795597406929,
-      "slug": "vblender",
-      "category": "watch",
-      "cover": "/kcms-uploads/109290916ef98ce6-mwvw85gk.png",
-      "video": "/kcms-uploads/15be65c5af41d0b8-mwvw8804.mp4",
-      "heroImages": [
-        {
-          "src": "/kcms-uploads/faf4ace4581789d9-mwvw8edw.png",
-          "capZh": "",
-          "capEn": ""
-        },
-        {
-          "src": "/kcms-uploads/25c9124800d5e2c2-mwvw8k8q.jpg",
-          "capZh": "",
-          "capEn": ""
-        }
-      ],
-      "sideCards": [
-        "soft-protocols",
-        "baidu"
-      ],
-      "status": "published",
-      "publishedAt": 1795597406929,
-      "linkedId": "amwvwc2c1v1bo28"
-    },
-    {
       "id": "amwwyqugt11zx03",
       "createdAt": 1795661921981,
       "artist": "",
@@ -1795,7 +1760,6 @@
     "the-space-of-curves.html",
     "hulu.html",
     "gancao.html",
-    "vblender.html",
     "peony-flower.html",
     "smart-campus.html",
     "mona-lisa.html",
@@ -1827,7 +1791,6 @@
     "share/en/the-space-of-curves.html",
     "share/en/hulu.html",
     "share/en/gancao.html",
-    "share/en/vblender.html",
     "share/en/peony-flower.html",
     "share/en/smart-campus.html",
     "share/en/mona-lisa.html",
