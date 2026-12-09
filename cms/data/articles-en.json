@@ -286,123 +286,6 @@
       "sideInfo": ""
     },
     {
-      "id": "amwslsatxzmb2v6",
-      "slug": "having-a-conversation-with-god",
-      "title": "Having a conversation with God",
-      "category": "conversations",
-      "cover": "/kcms-uploads/5ea134cfb46f367e-mwslr2d7.png",
-      "video": "",
-      "heroImages": [
-        {
-          "src": "/kcms-uploads/f2f2844d1ab892a5-mwslr6a6.jpg",
-          "caption": ""
-        }
-      ],
-      "body": "The entire book is presented in the form of questions and answers, centered around the dialogue between \"I\" and \"God\". It is divided into three volumes to explore the essence of life: the first volume focuses on personal life struggles, the second volume analyzes geopolitics and global spiritual life, and the third volume reveals the truth of the universe and the soul's mission [6]. The core viewpoints include that human behavior stems from love or fear, life is a process of creation rather than discovery, and pain arises from incorrect cognition, etc. It advocates reconstructing life concepts through grateful prayer [5]. This book is regarded by some readers and media as a philosophical dialogue exploring life, love, beliefs, and existence propositions, and its content involves spiritual exploration.",
-      "artist": "Neil Donald Walsh",
-      "medium": "baidu",
-      "source": "Network",
-      "badge": "6NOV·SAT",
-      "dateText": "",
-      "status": "published",
-      "linkedId": "amwslscsda75kaj",
-      "createdAt": 1795398290133,
-      "updatedAt": 1795398900429,
-      "publishedAt": 1795398290133
-    },
-    {
-      "id": "amwso6cmshsq41x",
-      "slug": "rain",
-      "title": "The sound of rain at night",
-      "category": "podcast",
-      "cover": "/kcms-uploads/3de0118883e9ea67-mwso5yjq.png",
-      "video": "",
-      "heroImages": [
-        {
-          "src": "/kcms-uploads/a19dfd074ed407fc-mwso60uc.png",
-          "capZh": "",
-          "capEn": ""
-        }
-      ],
-      "body": "Today is the first day of the Mid-Autumn Heat period.In the evening, the sky was overcast with no wind or clouds. The air was extremely hot and seemed to be brewing a heavy rain. Sure enough, before seven o'clock, sporadic light rain began to fall. This rain lacked the fierce intensity of summer and was like the gentle drizzle of spring, slowly and steadily falling and falling, like a mother's gentle palm, gently soothing the restless baby, with soft and silent fingers.On a summer night, lying quietly in bed, the raindrops outside gently tapped on the windowpanes, making a pleasant sound. The night sky was blocked by gray clouds, without the illumination of the moonlight, only the light tapping of raindrops in the darkness, creating a peaceful atmosphere.The raindrops fell on the leaves, making a rustling sound, as if nature was washing away the dust of the world and purifying the soul. Listening quietly, closing my eyes, I imagined those raindrops like the seven fairies descending from the sky, falling and lying on the ground, kissing and moistening all the things in the world.",
-      "artist": "rain",
-      "medium": "The sound of rain at night",
-      "source": "梵蒂冈",
-      "badge": "On view",
-      "dateText": "",
-      "status": "published",
-      "linkedId": "amwso6aoautudbj",
-      "createdAt": 1795402304884,
-      "updatedAt": 1795663565736,
-      "publishedAt": 1795402343444,
-      "sideCards": [],
-      "sideInfo": "",
-      "exh": {
-        "status": "onview",
-        "startDate": "",
-        "endDate": "",
-        "artists": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "specialThanks": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "curators": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "exhibitionManager": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "editor": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "communications": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "graphicDesign": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "linting": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "customFields": [],
-        "others": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "book": {
-          "url": "",
-          "show": false
-        }
-      }
-    },
-    {
       "id": "amwu394zqa6gqda",
       "createdAt": 1795488095366,
       "artist": "",
@@ -1499,8 +1382,6 @@
     "beatles.html",
     "camp-activity.html",
     "huodong.html",
-    "having-a-conversation-with-god.html",
-    "rain.html",
     "qibaishi.html",
     "hulu.html",
     "gancao.html",
@@ -1525,8 +1406,6 @@
     "share/en/beatles.html",
     "share/en/camp-activity.html",
     "share/en/huodong.html",
-    "share/en/having-a-conversation-with-god.html",
-    "share/en/rain.html",
     "share/en/qibaishi.html",
     "share/en/hulu.html",
     "share/en/gancao.html",

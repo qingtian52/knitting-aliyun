@@ -286,123 +286,6 @@
       "sideInfo": ""
     },
     {
-      "id": "amwslscsda75kaj",
-      "slug": "having-a-conversation-with-god",
-      "title": "与神对话",
-      "category": "conversations",
-      "cover": "/kcms-uploads/5ea134cfb46f367e-mwslr2d7.png",
-      "video": "",
-      "heroImages": [
-        {
-          "src": "/kcms-uploads/f2f2844d1ab892a5-mwslr6a6.jpg",
-          "caption": ""
-        }
-      ],
-      "body": "全书采用问答体形式，围绕“我”与“神”的对话展开，分三卷探讨生命本质：第一卷聚焦个人生活困境，第二卷分析地缘政治与全球精神生活，第三卷揭示宇宙真相与灵魂使命 [6]。核心观点包括人类行为源于爱或恐惧、生命是创造而非发现的过程、痛苦源自错误认知等，主张通过感恩式祈祷重构生活理念 [5]。该书被部分读者和媒体视为一部探讨生活、爱、信念与存在命题的哲学对话录，其内容涉及灵性探索。",
-      "artist": "尼尔·唐纳德·沃尔什",
-      "medium": "百度",
-      "source": "网络",
-      "badge": "11月6日.周三",
-      "dateText": "",
-      "status": "published",
-      "linkedId": "amwslsatxzmb2v6",
-      "createdAt": 1795398292669,
-      "updatedAt": 1795398900200,
-      "publishedAt": 1795398302454
-    },
-    {
-      "id": "amwso6aoautudbj",
-      "slug": "rain",
-      "title": "夜晚的雨声",
-      "category": "podcast",
-      "cover": "/kcms-uploads/3de0118883e9ea67-mwso5yjq.png",
-      "video": "",
-      "heroImages": [
-        {
-          "src": "/kcms-uploads/a19dfd074ed407fc-mwso60uc.png",
-          "capZh": "",
-          "capEn": ""
-        }
-      ],
-      "body": "今天是中伏的第一天。\n傍晚时分，天空阴暗，无风无云，空气十分闷热，似乎在酝酿着一场大雨。果不其然，不到七点，就下起了零星小雨。这场雨，没有了夏日的泼辣劲儿，仿若春天的霏霏细雨，不紧不慢地飘洒着，飘洒着，像是母亲温和的手掌，轻轻抚慰着烦躁不安的婴儿，柔柔纤指，细腻无声。夏夜，静静地躺在床上，窗外的雨丝轻轻地敲打着窗棂，发出悦耳的声响。夜空被灰蒙蒙的云层挡住，没有月光的照射，只有雨滴在黑暗中的轻拍，带来一种祥和的氛围。雨点落在树叶上，发出沙沙的声音，仿佛是大自然在为世界洗涤尘埃，净化心灵。静静地倾听着，闭上眼睛，想象着那些雨点像七仙女从天而降，飘落匍匐在大地上，亲吻滋润着世间万物。",
-      "artist": "rain",
-      "medium": "rain",
-      "source": "梵蒂冈",
-      "badge": "正在展出",
-      "dateText": "",
-      "status": "published",
-      "linkedId": "amwso6cmshsq41x",
-      "createdAt": 1795402302346,
-      "updatedAt": 1795663565736,
-      "publishedAt": 1795402302347,
-      "sideCards": [],
-      "sideInfo": "",
-      "exh": {
-        "status": "onview",
-        "startDate": "",
-        "endDate": "",
-        "artists": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "specialThanks": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "curators": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "exhibitionManager": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "editor": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "communications": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "graphicDesign": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "linting": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "customFields": [],
-        "others": {
-          "zh": "",
-          "en": "",
-          "show": false,
-          "plural": false
-        },
-        "book": {
-          "url": "",
-          "show": false
-        }
-      }
-    },
-    {
       "id": "amwu394zq6k3vet",
       "createdAt": 1795488095366,
       "title": "齐白石的展品",
@@ -1460,8 +1343,6 @@
     "zh/beatles.html",
     "zh/camp-activity.html",
     "zh/huodong.html",
-    "zh/having-a-conversation-with-god.html",
-    "zh/rain.html",
     "zh/qibaishi.html",
     "zh/hulu.html",
     "zh/gancao.html",
@@ -1486,8 +1367,6 @@
     "share/zh/beatles.html",
     "share/zh/camp-activity.html",
     "share/zh/huodong.html",
-    "share/zh/having-a-conversation-with-god.html",
-    "share/zh/rain.html",
     "share/zh/qibaishi.html",
     "share/zh/hulu.html",
     "share/zh/gancao.html",
