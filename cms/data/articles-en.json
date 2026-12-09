@@ -289,15 +289,20 @@
     {
       "id": "amwork64uyqfbev",
       "slug": "camp-activity",
-      "title": "Autumn Camp Activity",
+      "title": "The unknown leads the way.",
       "category": "events",
-      "cover": "/kcms-uploads/63336c5fd64ddb41-mworj4to.png",
+      "cover": "/kcms-uploads/fa8e30840363d7f1-mxfxghtk.jpg",
       "video": "",
       "heroImages": [
         {
-          "src": "/kcms-uploads/aed1998520c81824-mworj7i7.png",
-          "capZh": "Autumn Camp Activity",
-          "capEn": "Autumn Camp Activity"
+          "src": "/kcms-uploads/040d94f2d48ea10b-mxfxh2ch.png",
+          "capZh": "",
+          "capEn": ""
+        },
+        {
+          "src": "/kcms-uploads/dfccda709a1fd738-mxfxhd5r.png",
+          "capZh": "",
+          "capEn": ""
         }
       ],
       "body": "Summer Camp Program The summer camp is an intensive experiential education activity for teenagers during the autumn holidays (especially during the \"autumn break\" for primary and secondary schools). It can be regarded as the \"autumn version\" of the summer camp. It usually focuses on themes such as study tours, childcare services, interest cultivation, nature exploration, red education, or science popularization. The duration ranges from 1 day to 5 days. The aim is to enable children to step out of the classroom, broaden their horizons, and enhance their abilities during the holiday.",
@@ -309,9 +314,11 @@
       "status": "published",
       "linkedId": "amwork219t3pbia",
       "createdAt": 1795166123790,
-      "updatedAt": 1796005386428,
+      "updatedAt": 1796808709490,
       "publishedAt": 1795166167396,
-      "sideCards": [],
+      "sideCards": [
+        "mona-lisa"
+      ],
       "exh": null,
       "comm": null,
       "vid": null,

@@ -289,15 +289,20 @@
     {
       "id": "amwork219t3pbia",
       "slug": "camp-activity",
-      "title": "秋令营活动",
+      "title": "未知引领前行",
       "category": "events",
-      "cover": "/kcms-uploads/63336c5fd64ddb41-mworj4to.png",
+      "cover": "/kcms-uploads/fa8e30840363d7f1-mxfxghtk.jpg",
       "video": "",
       "heroImages": [
         {
-          "src": "/kcms-uploads/aed1998520c81824-mworj7i7.png",
-          "capZh": "Autumn Camp Activity",
-          "capEn": "Autumn Camp Activity"
+          "src": "/kcms-uploads/040d94f2d48ea10b-mxfxh2ch.png",
+          "capZh": "",
+          "capEn": ""
+        },
+        {
+          "src": "/kcms-uploads/dfccda709a1fd738-mxfxhd5r.png",
+          "capZh": "",
+          "capEn": ""
         }
       ],
       "body": "秋令营活动秋令营是近年来在秋季假期（尤其是中小学“秋假”）期间，面向青少年开展的集中式体验教育活动，可以理解为“秋季版夏令营”。它通常以研学、托管、兴趣培养、自然探索、红色教育或科技科普为主题，时间从1天到5天不等，旨在让孩子在假期中走出课堂、拓宽视野、锻炼能力。",
@@ -309,9 +314,11 @@
       "status": "published",
       "linkedId": "amwork64uyqfbev",
       "createdAt": 1795166118477,
-      "updatedAt": 1796005386428,
+      "updatedAt": 1796808709490,
       "publishedAt": 1795166118478,
-      "sideCards": [],
+      "sideCards": [
+        "mona-lisa"
+      ],
       "exh": null,
       "comm": null,
       "vid": null,
