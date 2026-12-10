@@ -27,11 +27,9 @@ const app = express();
 app.use(express.json({ limit: '300mb' }));
 
 /* ---------- 会话（内存）与用户角色 ---------- */
-const USER_FILE = path.join(__dirname, 'data', 'users.json');
-function loadUsers() {
-  try { return JSON.parse(fs.readFileSync(USER_FILE, 'utf8')).users || []; } catch (e) { return []; }
-}
-function saveUsers(users) { fs.writeFileSync(USER_FILE, JSON.stringify({ users }, null, 2), 'utf8'); }
+/* 账号存储：走 store（MySQL / JSON 双模式，与其他数据一致） */
+function loadUsers() { return store.loadUsers(); }
+function saveUsers(users) { store.saveUsers(users); }
 const ROLE_LEVEL = { viewer: 0, editor: 1, approver: 2, admin: 3 };
 const sessions = new Map(); // token -> { username, role }
 const previewSnaps = new Map(); // pid -> { ts, zh, en }（仅内存，预览未保存内容，不写数据库）
@@ -696,8 +694,24 @@ app.get('/kcms/api/sync-status', auth, (req, res) => {
   res.json({ syncGit: !!config.syncGit, running: syncRunning, last: lastSync });
 });
 
-app.listen(config.port, () => {
-  console.log('Knitting Circle内容管理后台: http://127.0.0.1:' + config.port + '/kcms/admin/');
-  console.log('站点预览:       http://127.0.0.1:' + config.port + '/');
-  if (config.syncGit) console.log('已开启发布同步：每次发布后自动 push 到 ' + (config.gitRemote || 'origin') + '/' + (config.gitBranch || 'main'));
+/* 启动：先初始化存储（MySQL 建表 / 载入数据），再监听端口。
+   存储初始化失败时退出，避免带着空数据跑起来覆盖数据。 */
+store.init().then((info) => {
+  app.listen(config.port, () => {
+    console.log('Knitting Circle内容管理后台: http://127.0.0.1:' + config.port + '/kcms/admin/');
+    console.log('站点预览:       http://127.0.0.1:' + config.port + '/');
+    console.log('数据存储:       ' + (info.mysql ? 'MySQL' : 'JSON 文件'));
+    if (config.syncGit) console.log('已开启发布同步：每次发布后自动 push 到 ' + (config.gitRemote || 'origin') + '/' + (config.gitBranch || 'main'));
+  });
+}).catch(e => {
+  console.error('存储初始化失败：' + e.message);
+  console.error('请检查 cms/config.json 里的 mysql 配置，或去掉 mysql 字段退回 JSON 模式。');
+  process.exit(1);
+});
+
+/* 退出前等待 MySQL 写入完成 */
+['SIGINT', 'SIGTERM'].forEach(sig => {
+  process.on(sig, () => {
+    store.flush().then(() => process.exit(0)).catch(() => process.exit(0));
+  });
 });

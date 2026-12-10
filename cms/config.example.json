@@ -1,0 +1,17 @@
+{
+  "port": 8688,
+  "siteBase": "",
+  "syncGit": false,
+  "gitRemote": "origin",
+  "gitBranch": "main",
+  "mysql": {
+    "host": "127.0.0.1",
+    "port": 3306,
+    "user": "knitting",
+    "password": "改成一个强密码",
+    "database": "knitting_circle"
+  },
+  "translateUrl": "",
+  "translateKey": "",
+  "translateModel": "gpt-4o-mini"
+}
