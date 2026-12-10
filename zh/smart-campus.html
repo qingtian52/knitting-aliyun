@@ -12,7 +12,7 @@
 
   gtag('config', 'G-8QG8KPEDJP');
 </script>
-<title>智慧校园 | Knitting Circle</title>
+<title>美丽大地智慧校园 | Knitting Circle</title>
 <meta name="description" content="他将告诉你真相 —— Knitting Circle 委托创作。">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/images/icons/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/images/icons//favicon-32x32.png">
@@ -1214,6 +1214,9 @@ html[lang="zh"] .idea-title { letter-spacing: 0; }
 </style>
 <style>
 .kc-card .img-box.img-contain { width: 100%; margin-left: 0; margin-right: 0; }
+/* 首页简介：仅首页卡片展示（封面图下方的一段介绍文字） */
+.kc-home-intro { font-size: 13px; color: #444; line-height: 1.8; margin: 10px 0 0; overflow-wrap: break-word; }
+.feat-grid .kc-side-list .kc-home-intro { font-size: 14px; }
 .kc-card .img-box.img-contain img { object-fit: cover; background: #ececec; }
 /* 详情页同类列表翻页：列表右侧透明箭头图片按钮（沿用站点 arrow.png 素材） */
 .kc-pager { display: flex; justify-content: flex-end; align-items: center; gap: 2px; margin-top: 14px; }
@@ -1385,7 +1388,7 @@ html[lang="zh"] .idea-title { letter-spacing: 0; }
 </header>
 
 <main class="container">
-  <!-- ================= 智慧校园（KC-CMS 生成，结构与原详情页模板一致） ================= -->
+  <!-- ================= 美丽大地智慧校园（KC-CMS 生成，结构与原详情页模板一致） ================= -->
   <section class="row row--first" id="commission-detail">
     <aside class="rail" aria-hidden="true"><span class="rail-label"><span class="rail-text">委任创作</span></span></aside>
 
@@ -1398,7 +1401,7 @@ html[lang="zh"] .idea-title { letter-spacing: 0; }
 
           <!-- 标题行：大标题 + 引出线（末端圆点指向右侧栏首图卡垂直中心，脚本对位） -->
           <div class="detail-title-row">
-            <h1 class="detail-title">智慧校园</h1>
+            <h1 class="detail-title">美丽大地智慧校园</h1>
             <div class="detail-leader" aria-hidden="true"></div>
           </div>
           <p class="detail-date u-label">正在展出</p>
@@ -1488,11 +1491,13 @@ html[lang="zh"] .idea-title { letter-spacing: 0; }
       <div class="grid-3">
         <article class="card kc-card">
           <a class="img-box r-43" href="/zh/beatles.html"><img src="/kcms-uploads/679780c8363be73d-mxfxbntz.jpg" alt="美丽的新世界"></a>
+
           <h3 class="card-title"><a href="/zh/beatles.html">美丽的新世界</a></h3>
           <p class="card-sub">正在展出</p>
         </article>
         <article class="card kc-card">
           <a class="img-box r-43" href="/zh/qiut.html"><img src="/kcms-uploads/21e49e1c999de507-mxfx4gq1.jpg" alt="秋天"></a>
+
           <h3 class="card-title"><a href="/zh/qiut.html">秋天</a></h3>
           <p class="card-sub">正在展出</p>
         </article>
@@ -1767,7 +1772,7 @@ html[lang="zh"] .idea-title { letter-spacing: 0; }
   slides.concat([slides[0]]).forEach(function (s, i) {   /* s = [src, caption] */   /* 末尾克隆首图 */
     var img = document.createElement('img');
     img.src = s[0];
-    img.alt = String(s[1] || "").replace(/<[^>]+>/g, "") || "智慧校园";
+    img.alt = String(s[1] || "").replace(/<[^>]+>/g, "") || "美丽大地智慧校园";
     img.style.position = 'relative';   /* 前一张盖住后一张的左缘，消除缝隙 */
     img.style.zIndex = String(slides.length + 2 - i);
     img.style.flex = '0 0 auto';
