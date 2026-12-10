@@ -641,11 +641,11 @@
     {
       "id": "amwx6e7maw5vna1",
       "createdAt": 1795674769426,
-      "title": "智慧校园",
+      "title": "美丽大地智慧校园",
       "body": "    智慧校园通过利用物联网技术，将感应器嵌入和装备到校园各物体中并普遍连接，形成“物联网”，实现物理环境与数字空间的实时交互，即环境全面感知。同时，依托千兆光网、5G等网络基础设施，构建有线与无线双网覆盖的网络环境，支持多终端自由接入，实现师生、设备、教育资源的广泛连接，即网络无缝互通。智慧校园为广大师生提供一个全面的智能感知环境和综合信息服务平台，提供基于角色的个性化定制服务。\n    通过将基于计算机网络的信息服务融入学校的各个应用与服务领域，实现互联和协作，有效的数据分析与应用有助于了解学生状态、实现个性化服务",
       "sideInfo": "",
       "badge": "",
-      "updatedAt": 1796808464166,
+      "updatedAt": 1796871066405,
       "slug": "smart-campus",
       "category": "commissions",
       "cover": "/kcms-uploads/b5d9e01e27147a9c-mxfxcyic.jpg",
@@ -727,7 +727,8 @@
       "linkedId": "amwx6e7ma0yyjun",
       "vid": null,
       "evt": null,
-      "ed": null
+      "ed": null,
+      "homeIntro": ""
     },
     {
       "id": "amwxb43z1vspbba",
