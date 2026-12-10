@@ -1,10 +1,13 @@
 /* KC-CMS 管理后台前端逻辑（中英文合并编辑） */
 (function () {
   var API = '/kcms/api';
-  /* 前台站点地址：前后端分离部署时（后端在阿里云、前台在 Netlify），
-     在下方填 Netlify 域名，后台「查看中文站 / 复制链接」就会指向它。
-     留空则回退到当前后端地址（本地开发时用）。 */
-  var SITE_BASE = window.KC_SITE_BASE || '';
+  /* 前台站点地址：
+     - 前后端分离（前台在 Netlify 等）时，在 cms/config.json 的 siteBase 填前台域名；
+     - 单服务器部署（前台也在本机）时留空，自动使用当前访问地址（location.origin）。
+     后台「查看中文站 / 英文站」「复制链接」都按此地址生成。 */
+  var SITE_BASE = String(window.KC_SITE_BASE || '').replace(/\/+$/, '');
+  /* 实际使用的前台根地址：配置了就用配置，否则用当前访问域名（去掉端口也能正确工作） */
+  var SITE_ROOT = SITE_BASE || location.origin;
   var token = sessionStorage.getItem('kcms-token') || '';
   var articles = [];
   var editingId = null;      // 中文文章 id；null=新增
@@ -15,7 +18,7 @@
   var $ = function (id) { return document.getElementById(id); };
   /* 顶栏「查看中文站 / 查看英文站」按 SITE_BASE 指向前台域名 */
   (function bindSiteLinks() {
-    var base = SITE_BASE || location.origin;
+    var base = SITE_ROOT;
     var z = $('site-zh-link'), e = $('site-en-link');
     if (z) z.href = base + '/zh/';
     if (e) e.href = base + '/';
@@ -316,7 +319,7 @@
       var shareBtn = tr.querySelector('[data-act=share]');
       if (shareBtn && !shareBtn.disabled) {
         shareBtn.onclick = function () {
-          var full = SITE_BASE + '/share/zh/' + a.slug + '.html';
+          var full = SITE_ROOT + '/share/zh/' + a.slug + '.html';
           var done = function () { msg('已复制文章链接：' + full, true); };
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(full).then(done).catch(function () { copyFallback(full, done); });
@@ -590,10 +593,11 @@
     var err = validate(d);
     if (err) return msg(err);
     api('POST', '/article', d).then(function () {
-      msg('已发布！中英文首页与详情页已自动更新', true);
+      msg('已发布！正在同步到前台（约 1-2 分钟）/ Published, syncing to site…', true);
       lastSavedAt = Date.now();
       currentStatus = 'published';
       updateSidePanel();
+      pollSyncStatus();
       editingId = null; showList(); loadList();
     }).catch(function (e) { msg(e.message); });
   };
@@ -1458,6 +1462,37 @@
     function p(n) { return (n < 10 ? '0' : '') + n; }
     return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
   }
+  /* 前台同步状态：显示最近一次 git push 的结果（发布后自动刷新） */
+  var syncPollTimer = null;
+  function renderSyncList(data) {
+    var ul = $('sync-status-list');
+    if (!ul) return;
+    if (!data || !data.syncGit) {
+      ul.innerHTML = '<li class="off"><span>未开启自动同步 / Sync off</span><small>—</small></li>' +
+        '<li class="off"><span>请在 cms/config.json 设置 syncGit: true</span><small></small></li>';
+      return;
+    }
+    var last = data.last || {};
+    var cls = last.ok === true ? 'ok' : (last.ok === false ? 'warn' : 'off');
+    var when = last.time ? fmtTime(last.time) : '—';
+    ul.innerHTML = '<li class="' + cls + '"><span>' + (data.running ? '正在推送… / pushing…' : '最近同步 / Last sync') +
+      '</span><small>' + when + '</small></li>' +
+      '<li class="' + cls + '"><span>' + esc(last.message || '尚未同步 / not synced yet') + '</span><small></small></li>';
+  }
+  function refreshSyncStatus() {
+    var ul = $('sync-status-list');
+    if (!ul) return;
+    api('GET', '/sync-status').then(renderSyncList).catch(function () {});
+  }
+  function pollSyncStatus() {
+    if (syncPollTimer) clearInterval(syncPollTimer);
+    var n = 0;
+    syncPollTimer = setInterval(function () {
+      n++;
+      refreshSyncStatus();
+      if (n >= 10) { clearInterval(syncPollTimer); syncPollTimer = null; }
+    }, 2000);
+  }
   function updateSidePanel() {
     var panel = $('edit-panel');
     if (!panel || panel.style.display === 'none') return;
@@ -1474,6 +1509,7 @@
     if ($('side-role')) $('side-role').textContent = '当前登录角色 / Current role: ' + (ROLE_LABEL[me.role] || me.role);
     if ($('role-edit')) $('role-edit').textContent = can('editor') ? '允许 / Allowed' : '禁止 / Denied';
     if ($('role-pub')) $('role-pub').textContent = can('approver') ? '允许 / Allowed' : '由 Approver 操作 / Approver only';
+    refreshSyncStatus();
     var items = [];
     function ck(ok, text, sub) { items.push({ ok: ok, text: text, sub: sub || '' }); }
     var slug = ($('f-slug').value || '').trim();

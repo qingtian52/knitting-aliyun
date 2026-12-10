@@ -75,11 +75,17 @@ app.use('/', express.static(ROOT, { etag: false, lastModified: false, maxAge: 0,
 const UPLOAD_DIR = path.join(ROOT, 'kcms-uploads');
 if (!fs.existsSync(UPLOAD_DIR)) fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 app.use('/kcms-uploads', express.static(UPLOAD_DIR, { etag: false, lastModified: false, maxAge: 0 }));
-/* 后台配置（前台域名等）注入：admin.js 读取 window.KC_SITE_BASE */
+/* 后台配置（前台域名等）注入：admin.js 读取 window.KC_SITE_BASE
+   siteBase 留空时，前端会用「当前访问地址」作为前台根地址（单服务器部署）。
+   这里额外记录实际生效的地址，便于排查。 */
 app.get('/kcms/site-config.js', (req, res) => {
   res.type('application/javascript');
   res.setHeader('Cache-Control', 'no-store');
-  res.send('window.KC_SITE_BASE = ' + JSON.stringify(String(config.siteBase || '').replace(/\/+$/, '')) + ';\n');
+  const base = String(config.siteBase || '').replace(/\/+$/, '');
+  res.send(
+    'window.KC_SITE_BASE = ' + JSON.stringify(base) + ';\n' +
+    'window.KC_SYNC_GIT = ' + JSON.stringify(!!config.syncGit) + ';\n'
+  );
 });
 app.use('/kcms/admin', express.static(path.join(__dirname, 'public'), { index: 'admin.html', etag: false, maxAge: 0, setHeaders: (res) => res.setHeader('Cache-Control', 'no-store') }));
 app.get('/kcms', (req, res) => res.redirect('/kcms/admin/'));
@@ -630,6 +636,15 @@ function rerender() {
    未开启时仅在本机渲染，不影响后台使用。 */
 let syncTimer = null;
 let syncRunning = false;
+/* 最近一次同步结果，供后台界面查询 */
+const lastSync = { time: 0, ok: null, message: '尚未同步 / not synced yet' };
+function setSync(ok, message) {
+  lastSync.time = Date.now();
+  lastSync.ok = ok;
+  lastSync.message = message;
+  if (ok) console.log('[sync] ' + message);
+  else console.error('[sync] ' + message);
+}
 function schedulePublishSync() {
   if (!config.syncGit) return;
   if (syncTimer) clearTimeout(syncTimer);
@@ -649,21 +664,37 @@ function runPublishSync() {
   });
   (async () => {
     try {
+      /* 1) 提交本地改动 */
       await run(['add', '-A']);
-      /* 没有改动则跳过 */
       const status = await run(['status', '--porcelain']);
-      if (!status) { console.log('[sync] 无改动，跳过推送'); return; }
-      const msg = 'cms: publish ' + new Date().toISOString();
-      await run(['commit', '-m', msg]);
-      await run(['push', remote, branch]);
-      console.log('[sync] 已推送到 ' + remote + '/' + branch + '，Netlify 将自动重建');
+      if (status) {
+        const msg = 'cms: publish ' + new Date().toISOString();
+        await run(['commit', '-m', msg]);
+      }
+      /* 2) 先把远端更新合并进来（本地也有新提交时，直接 push 会被拒绝）。
+            生成页面由文章数据重新渲染得出，冲突时以本地为准（-X ours）。 */
+      try {
+        await run(['pull', '--no-rebase', '--no-edit', '-X', 'ours', remote, branch]);
+      } catch (pullErr) {
+        /* 合并残留时中止，避免仓库卡在冲突状态 */
+        try { await run(['merge', '--abort']); } catch (e2) {}
+        throw new Error('拉取远端失败：' + pullErr.message);
+      }
+      /* 3) 推送 */
+      const out = await run(['push', remote, branch]);
+      setSync(true, '已推送到 ' + remote + '/' + branch + '，Netlify 将自动重建' + (out ? ' ' + out : ''));
     } catch (e) {
-      console.error('[sync] 推送失败：' + e.message);
+      setSync(false, '推送失败：' + e.message);
     } finally {
       syncRunning = false;
     }
   })();
 }
+
+/* 同步状态查询（后台界面用） */
+app.get('/kcms/api/sync-status', auth, (req, res) => {
+  res.json({ syncGit: !!config.syncGit, running: syncRunning, last: lastSync });
+});
 
 app.listen(config.port, () => {
   console.log('Knitting Circle内容管理后台: http://127.0.0.1:' + config.port + '/kcms/admin/');
