@@ -398,25 +398,37 @@ function detailHref(slug, lang) {
   return lang === 'zh' ? `/zh/${slug}.html` : `./${slug}.html`;
 }
 
-function cardHtml(a, cat, lang) {
+function cardHtml(a, cat, lang, opts) {
+  opts = opts || {};
   const href = detailHref(a.slug, lang);
+  /* 首页简介：仅首页卡片显示（opts.home = true 时传入） */
+  const intro = opts.home && String(a.homeIntro || '').trim()
+    ? `          <p class="kc-home-intro">${esc(String(a.homeIntro).trim())}</p>`
+    : '';
   return [
     '        <article class="card kc-card">',
     `          <a class="img-box r-43" href="${escAttr(href)}"><img src="${escAttr(a.cover)}" alt="${escAttr(a.title)}"></a>`,
+    intro,
     `          <h3 class="card-title"><a href="${escAttr(href)}">${esc(a.title)}</a></h3>`,
     `          <p class="card-sub">${esc(badgeOf(a, lang))}</p>`,
     '        </article>'
   ].join('\n');
 }
 
-function ideaRowHtml(a, cat, lang) {
+function ideaRowHtml(a, cat, lang, opts) {
+  opts = opts || {};
   const href = detailHref(a.slug, lang);
+  /* 首页简介：填写了简介时用它替换自动摘要（仅首页展示） */
+  const intro = opts.home && String(a.homeIntro || '').trim();
+  const excerptHtml = intro
+    ? `          <p class="idea-excerpt">${esc(intro)}</p>`
+    : `          <p class="idea-excerpt">${esc(excerpt(a.body, 90))}</p>`;
   return [
     '      <article class="idea-row kc-card kc-idea">',
     '        <div>',
     `          <p class="idea-author">${esc(a.artist || a.medium || '')}</p>`,
     `          <h3 class="idea-title"><a href="${escAttr(href)}">${esc(a.title)}</a></h3>`,
-    `          <p class="idea-excerpt">${esc(excerpt(a.body, 90))}</p>`,
+    excerptHtml,
     '        </div>',
     `        <a class="img-box r-32" href="${escAttr(href)}"><img src="${escAttr(a.cover)}" alt="${escAttr(a.title)}"></a>`,
     '      </article>'
@@ -428,6 +440,9 @@ function ideaRowHtml(a, cat, lang) {
    该样式只作用于带 kc-card 类的自建卡片，不影响原有卡片行为。 */
 const KC_CARD_STYLE = `<style>
 .kc-card .img-box.img-contain { width: 100%; margin-left: 0; margin-right: 0; }
+/* 首页简介：仅首页卡片展示（封面图下方的一段介绍文字） */
+.kc-home-intro { font-size: 13px; color: #444; line-height: 1.8; margin: 10px 0 0; overflow-wrap: break-word; }
+.feat-grid .kc-side-list .kc-home-intro { font-size: 14px; }
 .kc-card .img-box.img-contain img { object-fit: cover; background: #ececec; }
 /* 详情页同类列表翻页：列表右侧透明箭头图片按钮（沿用站点 arrow.png 素材） */
 .kc-pager { display: flex; justify-content: flex-end; align-items: center; gap: 2px; margin-top: 14px; }
@@ -534,32 +549,38 @@ const KC_CARD_STYLE = `<style>
 </style>`;
 
 /* Videos 大卡：左视频封面 + 右标题/摘要 */
-function videoRowHtml(a, lang, withBtn) {
+function videoRowHtml(a, lang, withBtn, opts) {
+  opts = opts || {};
   const href = detailHref(a.slug, lang);
   const btnLabel = lang === 'zh' ? '观看全部影像' : 'Watch All Videos';
   const playText = lang === 'zh' ? '点击观看视频' : 'Click to view the video';
+  /* 首页简介：填写了简介时用它替换自动摘要（仅首页展示） */
+  const intro = opts.home && String(a.homeIntro || '').trim();
+  const excerptHtml = intro
+    ? `          <p class="idea-excerpt">${esc(intro)}</p>`
+    : `          <p class="idea-excerpt">${esc(excerpt(a.body, 200))}</p>`;
   return [
     '      <article class="kc-video-row kc-card">',
     `        <a class="img-box r-32 kc-video-cover" href="${escAttr(href)}"><img src="${escAttr(a.cover)}" alt="${escAttr(a.title)}"><span class="kc-play" aria-hidden="true"><span class="kc-play-circle"></span><span class="kc-play-text">${playText}</span></span></a>`,
     '        <div class="kc-video-info">',
     `          <p class="idea-author">${esc(a.artist || '')}</p>`,
     `          <h3 class="kc-video-title"><a href="${escAttr(href)}">${esc(a.title)}</a></h3>`,
-    `          <p class="idea-excerpt">${esc(excerpt(a.body, 200))}</p>`,
+    excerptHtml,
     withBtn ? `          <div class="row-actions kc-video-actions"><a class="btn" href="${escAttr(archiveHref('watch', lang))}">${esc(btnLabel)}</a></div>` : '',
     '        </div>',
     '      </article>'
   ].filter(Boolean).join('\n');
 }
 
-function cardsInner(articles, cat, lang, withBtn) {
+function cardsInner(articles, cat, lang, withBtn, home) {
   if (cat.key === 'watch') {
-    return articles.map((a, i) => videoRowHtml(a, lang, !!withBtn && i === 0)).join('\n');
+    return articles.map((a, i) => videoRowHtml(a, lang, !!withBtn && i === 0, { home: home })).join('\n');
   }
   if (cat.layout === 'cards') {
-    const cards = articles.map(a => cardHtml(a, cat, lang)).join('\n');
+    const cards = articles.map(a => cardHtml(a, cat, lang, { home: home })).join('\n');
     return `      <div class="grid-3">\n${cards}\n      </div>`;
   }
-  return articles.map(a => ideaRowHtml(a, cat, lang)).join('\n');
+  return articles.map(a => ideaRowHtml(a, cat, lang, { home: home })).join('\n');
 }
 
 /* 找到某个 id 的原生 <section>（非注释、非 data-kcms 自建）在文件中的位置 */
@@ -735,7 +756,7 @@ function renderIndex(lang, articles) {
     if (grid.cls === 'feat-grid') {
       // 展览（图1版式）：主推大卡（原有）+ 右侧最多两张小卡
       if (shown.length) {
-        const cards = shown.map(a => '          ' + cardHtml(a, cat, lang).trim()).join('\n');
+        const cards = shown.map(a => '          ' + cardHtml(a, cat, lang, { home: true }).trim()).join('\n');
         block = `\n<!--KC-CMS:START:${k}-->\n        <div class="side-list kc-side-list">\n${cards}\n        </div>\n<!--KC-CMS:END:${k}-->`;
         html = html.slice(0, grid.close) + block + html.slice(grid.close);
       }
@@ -750,7 +771,7 @@ function renderIndex(lang, articles) {
       }
     } else {
       // 活动/委任创作：KC 卡并入同一 grid-3 最前（最新在前），原站卡排在后
-      const cards = shown.map(a => '  ' + cardHtml(a, cat, lang).trim()).join('\n');
+      const cards = shown.map(a => '  ' + cardHtml(a, cat, lang, { home: true }).trim()).join('\n');
       block = `<!--KC-CMS:START:${k}-->\n${cards}\n<!--KC-CMS:END:${k}-->\n`;
       html = html.slice(0, grid.tagEnd) + block + html.slice(grid.tagEnd);
       // 隐藏多余的原站卡片，使首页总量 = 上限
@@ -798,7 +819,7 @@ function renderIndex(lang, articles) {
     const extra = (list.length > HOME_CAP[k] && NO_VIEWALL.indexOf(k) === -1) ? `\n${viewAllBtn(k, lang)}\n` : '';
     const videoBtn = (k === 'watch' && list.length > HOME_CAP[k]);
     appended.push(
-      `\n<!--KC-CMS:START:${k}-->\n  <section class="${cat.secClass}" id="${k}" data-kcms="1">\n    <aside class="rail" aria-hidden="true"><span class="rail-label"><span class="rail-text">${esc(label)}</span></span></aside>\n\n    <div class="content">\n${cardsInner(shown, cat, lang, videoBtn)}\n${extra}    </div>\n  </section>\n<!--KC-CMS:END:${k}-->`
+      `\n<!--KC-CMS:START:${k}-->\n  <section class="${cat.secClass}" id="${k}" data-kcms="1">\n    <aside class="rail" aria-hidden="true"><span class="rail-label"><span class="rail-text">${esc(label)}</span></span></aside>\n\n    <div class="content">\n${cardsInner(shown, cat, lang, videoBtn, true)}\n${extra}    </div>\n  </section>\n<!--KC-CMS:END:${k}-->`
     );
   }
 

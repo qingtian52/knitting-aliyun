@@ -415,6 +415,8 @@
     $('f-cover').value = ''; $('f-video').value = '';
     $('f-title-zh').value = ''; $('f-body-zh').value = ''; $('f-side-zh').innerHTML = ''; $('f-badge-zh').value = '';
     $('f-title-en').value = ''; $('f-body-en').value = ''; $('f-side-en').innerHTML = ''; $('f-badge-en').value = '';
+    $('f-homeintro-zh').value = ''; $('f-homeintro-en').value = '';
+    lastCoverFile = null;
     heroData = []; drawHero();
     picked = { zh: [] }; renderPicker();
     (function () {
@@ -443,6 +445,9 @@
     $('f-title-en').value = en.title || ''; $('f-body-en').value = en.body || '';
     $('f-side-en').innerHTML = en.sideInfo || '';
     $('f-badge-en').value = en.badge || '';
+    $('f-homeintro-zh').value = zh.homeIntro || '';
+    $('f-homeintro-en').value = en.homeIntro || '';
+    lastCoverFile = null;
     heroData = (c.heroImages || []).slice(); drawHero();
     picked = { zh: Array.isArray(c.sideCards) ? c.sideCards.slice() : [] };
     renderPicker();
@@ -511,13 +516,15 @@
         title: $('f-title-zh').value.trim(),
         body: $('f-body-zh').value,
         sideInfo: $('f-side-zh').innerHTML === '<br>' ? '' : $('f-side-zh').innerHTML,
-        badge: $('f-badge-zh').value.trim()
+        badge: $('f-badge-zh').value.trim(),
+        homeIntro: $('f-homeintro-zh').value.trim()
       },
       en: {
         title: $('f-title-en').value.trim(),
         body: $('f-body-en').value,
         sideInfo: $('f-side-en').innerHTML === '<br>' ? '' : $('f-side-en').innerHTML,
-        badge: $('f-badge-en').value.trim()
+        badge: $('f-badge-en').value.trim(),
+        homeIntro: $('f-homeintro-en').value.trim()
       }
     };
   }
@@ -714,9 +721,7 @@
     fr.onload = function () {
       var img = new Image();
       img.onload = function () {
-        if (img.naturalHeight > img.naturalWidth) {
-          return msg('封面图只支持横版图片（宽大于高），当前为竖版，请更换图片 / landscape images only');
-        }
+        /* 横版竖版都可以，裁剪时统一裁成 4:3 */
         openCropper(img);
       };
       img.onerror = function () { msg('图片读取失败，请换一张试试 / cannot read image'); };

@@ -144,10 +144,18 @@
         </span>
         <span>选择本地图片 / Choose image</span>
       </button>
-      <p class="hint">仅支持横版图片，上传后可拖动 / 缩放裁剪为 4:3 / Landscape only, cropped to 4:3.</p>
+      <p class="hint">支持横版与竖版图片，上传后在弹窗中拖动 / 缩放，裁剪为 4:3 / Landscape or portrait, cropped to 4:3.</p>
       <img class="imgprev imgprev--43" id="f-cover-prev" alt="">
       <button type="button" class="up-del" id="cover-del" style="display:none">✕ 删除图片 / Remove</button>
       <button type="button" class="up-del up-del--neutral" id="cover-recrop" style="display:none">重新裁剪 / Re-crop</button>
+
+      <div class="form-grid" style="margin-top:14px">
+        <div><label>首页简介（中文）</label>
+          <textarea id="f-homeintro-zh" style="min-height:90px" placeholder="这段话只显示在首页该文章的卡片下方，详情页不显示"></textarea></div>
+        <div><label>Home Intro（English）</label>
+          <textarea id="f-homeintro-en" style="min-height:90px" placeholder="Shown on the home page card only, not on the detail page"></textarea></div>
+      </div>
+      <p class="hint">只在首页对应分类的位置展示，文章详情页不显示 / Home page only, not shown on detail pages.</p>
 
       <label id="f-video-label" style="display:none">视频链接或文件 / Video Link or File *</label>
       <input type="text" id="f-video" placeholder="粘贴嵌入链接（Vimeo / YouTube / Bilibili），或留空用下方按钮上传本地视频">

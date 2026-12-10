@@ -458,8 +458,8 @@ app.get('/kcms/api/article', auth, (req, res) => {
       evt: zh.evt || null,
       ed: zh.ed || null
     },
-    zh: { title: zh.title, body: zh.body, sideInfo: zh.sideInfo || '', badge: zh.badge || '' },
-    en: en ? { id: en.id, title: en.title, body: en.body, sideInfo: en.sideInfo || '', badge: en.badge || '' } : null
+    zh: { title: zh.title, body: zh.body, sideInfo: zh.sideInfo || '', badge: zh.badge || '', homeIntro: zh.homeIntro || '' },
+    en: en ? { id: en.id, title: en.title, body: en.body, sideInfo: en.sideInfo || '', badge: en.badge || '', homeIntro: en.homeIntro || '' } : null
   });
 });
 
@@ -495,6 +495,7 @@ app.post('/kcms/api/article', auth, requireRole('editor'), (req, res) => {
     a.body = String(langIn.body || '');
     a.sideInfo = String(langIn.sideInfo || '');
     a.badge = cleanStr(langIn.badge);
+    a.homeIntro = String(langIn.homeIntro || '').trim();
     a.updatedAt = Date.now();
     return a;
   }
