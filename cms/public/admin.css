@@ -114,6 +114,15 @@ textarea.body { min-height:340px; font-family:Consolas,monospace; font-size:12.5
 .field-err { display:block; color:#c0392b; font-size:12px; margin-top:5px; padding-left:2px; min-height:0; }
 .field-err:empty { display:none; }
 
+/* 文章列表翻页 */
+.pager { display:flex; align-items:center; gap:6px; margin-top:14px; flex-wrap:wrap; }
+.pager .pg-info { font-size:12px; color:#888; }
+.pager .pg-btn { min-width:34px; }
+.pager .pg-cur { background:#111; color:#fff; }
+.pager .pg-cur:hover { background:#333; }
+.pager .pg-dis { opacity:.35; cursor:not-allowed; }
+.pager .pg-dis:hover { background:#fff; color:#111; }
+
 /* 只读模式：按钮置灰不可点 */
 .btn.kc-disabled, button.kc-disabled { opacity: .35 !important; cursor: not-allowed !important; transition: none !important; }
 

@@ -77,6 +77,7 @@
       <thead><tr><th style="width:80px">封面 / Cover</th><th>标题 / Title（中文）</th><th>分类 / Category</th><th>英文版 / EN</th><th>状态 / Status</th><th style="width:260px">操作 / Actions</th></tr></thead>
       <tbody id="list-body"></tbody>
     </table>
+    <div id="list-pager" class="pager"></div>
     <p class="hint" id="list-empty" style="display:none;margin-top:10px">暂无文章，点击右上角新增 / No articles yet.</p>
   </div>
 
@@ -572,6 +573,14 @@ Paragraph 2... (HTML supported)"></textarea></div>
         <h3>发布检查 / Checklist</h3>
         <p class="side-sub">必填项与建议项实时提示 / Live required &amp; suggested checks.</p>
         <ul class="ck-list" id="ck-list"></ul>
+      </section>
+
+      <section class="side-card">
+        <h3>前台同步 / Site Sync</h3>
+        <p class="side-sub">发布后自动推送 GitHub，触发 Netlify 重建 / auto push to GitHub.</p>
+        <ul class="ck-list" id="sync-status-list">
+          <li class="off"><span>等待发布…</span><small>—</small></li>
+        </ul>
       </section>
 
       <section class="side-card">

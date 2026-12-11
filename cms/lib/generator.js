@@ -440,6 +440,15 @@ function ideaRowHtml(a, cat, lang, opts) {
    该样式只作用于带 kc-card 类的自建卡片，不影响原有卡片行为。 */
 const KC_CARD_STYLE = `<style>
 .kc-card .img-box.img-contain { width: 100%; margin-left: 0; margin-right: 0; }
+/* 详情页（视频/阅读/对话/聆听）：去掉右侧关联卡片，文章占满内容宽度，
+   与顶部菜单横线左右对齐；竖版主图不再放大外框（保持自身宽度）；
+   标题不画右侧引出线、可铺满整行 */
+.detail-main.kc-detail-noside { grid-template-columns: 1fr; }
+.detail-main.kc-detail-noside .detail-side { display: none; }
+.detail-main.kc-detail-noside .detail-hero.img-contain { width: 100%; margin-left: 0; margin-right: 0; }
+.detail-main.kc-detail-noside .detail-title { max-width: none; }
+.detail-main.kc-detail-noside .detail-title-row { gap: 0; }
+.detail-main.kc-detail-noside .detail-cols { grid-template-columns: minmax(0, 1fr) 240px; }
 /* 首页简介：仅首页卡片展示（封面图下方的一段介绍文字） */
 .kc-home-intro { font-size: 13px; color: #444; line-height: 1.8; margin: 10px 0 0; overflow-wrap: break-word; }
 .feat-grid .kc-side-list .kc-home-intro { font-size: 14px; }
@@ -668,7 +677,16 @@ function navReplace(html, lang, active) {
   let out;
   if (html.indexOf('>' + L.home + '</a>') !== -1) out = html;
   else out = html.replace(re, home + ' ' + won);
-  return fixIdeasLink(out, lang);
+  out = fixIdeasLink(out, lang);
+  /* IDEAS 菜单激活态：视频 / 阅读 / 对话 / 聆听的文章属于「思考」板块。
+     只在主导航内切换，避免影响页面其他链接 */
+  if (active === 'ideas') {
+    out = out.replace(/(<nav class="main-nav[\s\S]*?<\/nav>)/, function (nav) {
+      var n = nav.replace(/<a class="is-active"(\s+href="[^"]*whats-on\.html")/, '<a$1');
+      return n.replace(/(<a)(\s+href="[^"]*ideas\.html")/, '$1 class="is-active"$2');
+    });
+  }
+  return out;
 }
 
 /* IDEAS 菜单链接修正：详情模板里指向 index#ideas，改为独立 IDEAS 页 */
@@ -881,9 +899,18 @@ function slidesArray(a, lang) {
     if (lang === 'zh') return im.capZh !== undefined ? im.capZh : (im.caption || '');
     return im.capEn !== undefined ? im.capEn : (im.caption || '');
   };
-  return imgs.map(im =>
-    `    ['${String(im.src).replace(/\\/g, '/').replace(/'/g, "\\'")}', '${String(capOf(im) || '').replace(/\\/g, '/').replace(/'/g, "\\'")}']`
-  ).join(',\n');
+  /* ALT 文本：优先后台填写的 alt，其次图注（旧数据兼容 caption） */
+  const altOf = (im) => {
+    const a2 = String(im.alt !== undefined && im.alt !== null ? im.alt : '').trim();
+    if (a2) return a2;
+    return String(capOf(im) || '').replace(/<[^>]+>/g, '').trim();
+  };
+  return imgs.map(im => {
+    const src = String(im.src).replace(/\\/g, '/').replace(/'/g, "\\'");
+    const cap = String(capOf(im) || '').replace(/\\/g, '/').replace(/'/g, "\\'");
+    const alt = String(altOf(im) || '').replace(/\\/g, '/').replace(/'/g, "\\'");
+    return `    ['${src}', '${cap}', '${alt}']`;
+  }).join(',\n');
 }
 
 /* 语言切换目标：优先另一语言的关联文章，否则另一语言首页 */
@@ -936,7 +963,11 @@ function buildDetailHtml(a, lang, allPublished) {
   backupOnce(tplFile);
   let html = read(tplFile);
   const cat = CATS[a.category] || CATS.commissions;
-  const railLabel = lang === 'zh' ? cat.zh : cat.enSingle;
+  /* 阅读分类详情页左侧标签固定为：中文「阅读」/ 英文「ARTICLE」；
+     其他分类沿用原有分类名 */
+  const railLabel = a.category === 'read'
+    ? (lang === 'zh' ? '阅读' : 'ARTICLE')
+    : (lang === 'zh' ? cat.zh : cat.enSingle);
   const href = (slug) => detailHref(slug, lang);
   const catLabel = (c) => lang === 'zh' ? CATS[c].zh : CATS[c].en;
 
@@ -1028,6 +1059,10 @@ ${otherCards.map(x => '        ' + cardHtml(x, cat, lang).trim()).join('\n')}
   </section>
 ` : '';
 
+  /* 视频 / 阅读 / 对话 / 聆听：详情页不显示右侧关联卡片，
+     文章整体占满内容宽度（与顶部菜单横线左右对齐） */
+  const noSideCards = ['watch', 'read', 'conversations', 'podcast'].indexOf(a.category) !== -1;
+
   const main = `
   <!-- ================= ${esc(a.title)}（KC-CMS 生成，结构与原详情页模板一致） ================= -->
   <section class="row row--first" id="commission-detail">
@@ -1035,15 +1070,16 @@ ${otherCards.map(x => '        ' + cardHtml(x, cat, lang).trim()).join('\n')}
 
     <div class="content">
 
-      <div class="detail-main">
+      <div class="detail-main${noSideCards ? ' kc-detail-noside' : ''}">
 
         <!-- 左栏：文章（标题行、状态、主视觉、正文/名单、咨询） -->
         <div class="detail-article">
 
-          <!-- 标题行：大标题 + 引出线（末端圆点指向右侧栏首图卡垂直中心，脚本对位） -->
+          <!-- 标题行：单栏页（视频/阅读/对话/聆听）不画右侧引出线，标题铺满整行；
+               多栏页保留引出线指向右侧栏首图卡 -->
           <div class="detail-title-row">
             <h1 class="detail-title">${esc(a.title)}</h1>
-            <div class="detail-leader" aria-hidden="true"></div>
+${noSideCards ? '' : '            <div class="detail-leader" aria-hidden="true"></div>'}
           </div>
 ${statusLineHtml(a, lang)}
 
@@ -1085,10 +1121,10 @@ ${a.category === 'exhibitions' ? (exhSideText(a, lang) || '          <!-- 无元
 ${bookHtml(a, lang)}
         </div>
 
-        <!-- 右侧栏：关联内容图片卡（连接线+圆点串联） -->
-        <aside class="detail-side">
+        <!-- 右侧栏：关联内容图片卡（视频/阅读/对话/聆听分类不显示） -->
+${noSideCards ? '' : `        <aside class="detail-side">
 ${sideCardsHtml || '          <!-- 暂无关联内容 -->'}
-        </aside>
+        </aside>`}
       </div>
 
     </div>
@@ -1108,8 +1144,8 @@ ${otherSection}`;
   if (!slidesRe.test(html)) throw new Error('详情页模板缺少 slides 数组');
   html = html.replace(slidesRe, `var slides = [\n${slidesArray(a, lang)}\n  ];`);
 
-  // 轮播图片 alt 使用该图对应的图注（中文页取中文图注、英文页取英文图注）
-  html = html.replace(/img.alt = "[^"]*";/, 'img.alt = String(s[1] || "").replace(/<[^>]+>/g, "") || ' + JSON.stringify(a.title) + ';');
+  // 轮播图片 alt：优先后台填写的 ALT text，其次该图对应的图注，最后回退文章标题
+  html = html.replace(/img\.alt = "[^"]*";/, 'img.alt = String(s[2] || "").replace(/<[^>]+>/g, "") || String(s[1] || "").replace(/<[^>]+>/g, "") || ' + JSON.stringify(a.title) + ';');
 
   // 替换 <title>
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(a.title)} | Knitting Circle</title>`);
@@ -1143,7 +1179,32 @@ ${otherSection}`;
 </body>`);
 
   const outFile = lang === 'zh' ? `zh/${a.slug}.html` : `${a.slug}.html`;
-  html = navFreeze(navReplace(html, lang, 'whatson'));
+  /* 单栏详情页：栏目标签对齐文章标题中心（模板脚本默认对齐首图中心） */
+  if (noSideCards) {
+    html = html.replace('</body>', `<script>
+/* KC-CMS：单栏详情页，左侧栏目标签对齐文章标题垂直中心 */
+(function () {
+  var row = document.querySelector('.row.row--first');
+  if (!row) return;
+  var label = row.querySelector('.rail-label');
+  var title = row.querySelector('.detail-title');
+  var rail = row.querySelector('.rail');
+  if (!label || !title || !rail) return;
+  function align() {
+    if (window.innerWidth <= 720) { label.style.marginTop = ''; return; }
+    var railTop = rail.getBoundingClientRect().top;
+    var t = title.getBoundingClientRect();
+    label.style.marginTop = (t.top + t.height / 2 - railTop - label.offsetHeight / 2) + 'px';
+  }
+  align();
+  window.addEventListener('resize', align);
+  window.addEventListener('load', align);
+  [300, 1200, 3000].forEach(function (ms) { setTimeout(align, ms); });
+})();
+</script>
+</body>`);
+  }
+  html = navFreeze(navReplace(html, lang, noSideCards ? 'ideas' : 'whatson'));
   return { html, outFile };
 }
 
@@ -1586,7 +1647,9 @@ function buildStandaloneHtml(a, lang, allPublished, opts) {
   const zh = lang === 'zh';
   const cat = CATS[a.category] || CATS.commissions;
   const catLabel = zh ? cat.zh : cat.en;
-  const railLabel = zh ? cat.zh : cat.enSingle;
+  const railLabel = a.category === 'read'
+    ? (zh ? '阅读' : 'ARTICLE')
+    : (zh ? cat.zh : cat.enSingle);
   const sideHtml = a.category === 'exhibitions' ? (exhSideText(a, lang) || '')
     : a.category === 'commissions' ? (commSideText(a, lang) || sideTextHtml(a, lang) || '')
     : a.category === 'watch' ? (vidSideText(a, lang) || sideTextHtml(a, lang) || '')
@@ -1608,16 +1671,16 @@ function buildStandaloneHtml(a, lang, allPublished, opts) {
   /* 图片轮播：封面固定为第一张，其余为上传的大图（与前台详情页 slides 顺序一致） */
   const slides = [];
   const seenSrc = {};
-  function pushSlide(src, cap) {
+  function pushSlide(src, cap, alt) {
     src = String(src || '').trim();
     if (!src || seenSrc[src]) return;
     seenSrc[src] = 1;
-    slides.push({ src, cap: String(cap || '') });
+    slides.push({ src, cap: String(cap || ''), alt: String(alt || '').trim() });
   }
   if (a.cover) pushSlide(a.cover, '');
   for (const im of (a.heroImages || [])) {
     if (!im) continue;
-    pushSlide(im.src, zh ? (im.capZh || '') : (im.capEn || ''));
+    pushSlide(im.src, zh ? (im.capZh || '') : (im.capEn || ''), im.alt || '');
   }
   let carouselScript = '';
   if (videoUrl) {
@@ -1631,7 +1694,7 @@ function buildStandaloneHtml(a, lang, allPublished, opts) {
   } else if (slides.length > 1) {
     /* 与前台详情页一致：图片下方左侧图注、右侧箭头（点击图片或箭头看下一张） */
     media = '<div class="pv-carousel">' +
-      '<img class="pv-hero-media" id="pv-hero-img" src="' + escAttr(slides[0].src) + '" alt="' + escAttr(slides[0].cap || a.title) + '">' +
+      '<img class="pv-hero-media" id="pv-hero-img" src="' + escAttr(slides[0].src) + '" alt="' + escAttr(slides[0].alt || slides[0].cap || a.title) + '">' +
       '</div>' +
       '<div class="pv-hero-meta"><span class="pv-hero-cap" id="pv-hero-cap">' + esc(slides[0].cap) + '</span>' +
       '<button type="button" class="pv-hero-more" id="pv-hero-more" aria-label="' + (zh ? '下一张' : 'Next image') + '">&#8594;</button></div>';
@@ -1642,7 +1705,7 @@ function buildStandaloneHtml(a, lang, allPublished, opts) {
       '  function show(n){\n' +
       '    i = (n + slides.length) % slides.length;\n' +
       '    img.src = slides[i].src;\n' +
-      '    img.alt = String(slides[i].cap || "").replace(/<[^>]+>/g, "") || ' + JSON.stringify(a.title) + ';\n' +
+      '    img.alt = String(slides[i].alt || "").replace(/<[^>]+>/g, "") || String(slides[i].cap || "").replace(/<[^>]+>/g, "") || ' + JSON.stringify(a.title) + ';\n' +
       '    if (cap) cap.textContent = slides[i].cap;\n' +
       '  }\n' +
       '  img.addEventListener("click", function(){ show(i + 1); });\n' +
@@ -1650,7 +1713,7 @@ function buildStandaloneHtml(a, lang, allPublished, opts) {
       '  if (more) more.addEventListener("click", function(){ show(i + 1); });\n' +
       '})();\n</script>';
   } else if (slides.length === 1) {
-    media = '<img class="pv-hero-media" src="' + escAttr(slides[0].src) + '" alt="' + escAttr(slides[0].cap || a.title) + '">';
+    media = '<img class="pv-hero-media" src="' + escAttr(slides[0].src) + '" alt="' + escAttr(slides[0].alt || slides[0].cap || a.title) + '">';
     mediaCaption = slides[0].cap;
   }
   /* 非嵌入型播客链接：保留封面图，并补一条收听链接 */

@@ -10,6 +10,7 @@
   var SITE_ROOT = SITE_BASE || location.origin;
   var token = sessionStorage.getItem('kcms-token') || '';
   var articles = [];
+  var listPage = 1;           /* 文章列表当前页码（每页 10 条） */
   var editingId = null;      // 中文文章 id；null=新增
   var catalog = { zh: [], en: [] };
   var heroData = [];
@@ -269,8 +270,8 @@
   $('users-save-btn').onclick = saveUsersRoles;
 
   /* 列表搜索/筛选联动 */
-  $('list-search').addEventListener('input', renderList);
-  $('list-cat').addEventListener('change', renderList);
+  $('list-search').addEventListener('input', function () { listPage = 1; renderList(); });
+  $('list-cat').addEventListener('change', function () { listPage = 1; renderList(); });
 
   /* ---------- 目录（右侧卡片选择用） ---------- */
   function loadCatalog() {
@@ -295,7 +296,13 @@
       return true;
     });
     $('list-empty').style.display = shown.length ? 'none' : 'block';
-    shown.forEach(function (a) {
+    /* 分页：每页 10 条 */
+    var PAGESZ = 10;
+    var totalPages = Math.max(1, Math.ceil(shown.length / PAGESZ));
+    if (listPage > totalPages) listPage = totalPages;
+    if (listPage < 1) listPage = 1;
+    var pageItems = shown.slice((listPage - 1) * PAGESZ, listPage * PAGESZ);
+    pageItems.forEach(function (a) {
       var tr = document.createElement('tr');
       tr.innerHTML =
         '<td>' + (a.cover ? '<img class="thumb" src="' + esc(a.cover) + '">' : '') + '</td>' +
@@ -346,6 +353,45 @@
           .catch(function (e) { msg(e.message); });
       };
       tb.appendChild(tr);
+    });
+    renderPager(shown.length, totalPages);
+  }
+  /* 文章列表翻页：每页 10 条，按钮风格与站点一致 */
+  function renderPager(totalItems, totalPages) {
+    var box = $('list-pager');
+    if (!box) return;
+    var parts = ['<span class="pg-info">共 ' + totalItems + ' 条 / 每页 10 条　·　第 ' + listPage + ' / ' + totalPages + ' 页</span>'];
+    function pgBtn(label, page, opts) {
+      opts = opts || {};
+      var cls = 'btn btn--sm pg-btn' + (opts.cur ? ' pg-cur' : '') + (opts.dis ? ' pg-dis' : '');
+      return '<button type="button" class="' + cls + '" data-page="' + page + '"' + (opts.dis ? ' disabled' : '') + '>' + label + '</button>';
+    }
+    if (totalPages > 1) {
+      parts.push(pgBtn('‹ 上一页 / Prev', listPage - 1, { dis: listPage <= 1 }));
+      var nums = [];
+      for (var p = 1; p <= totalPages; p++) nums.push(p);
+      if (totalPages > 7) {
+        nums = [1, 2];
+        if (listPage > 3 && listPage < totalPages - 1) nums.push('…');
+        nums = nums.concat([listPage - 1, listPage, listPage + 1].filter(function (x) { return x > 2 && x < totalPages - 1; }));
+        if (listPage >= totalPages - 2) nums.push(totalPages - 1);
+        if (listPage < totalPages - 2) nums.push('…');
+        nums.push(totalPages);
+        nums = nums.filter(function (x, i, arr) { return arr.indexOf(x) === i; }).sort(function (a, b) { return a - b; });
+      }
+      nums.forEach(function (p) {
+        if (p === '…') parts.push('<span class="pg-info">…</span>');
+        else parts.push(pgBtn(String(p), p, { cur: p === listPage }));
+      });
+      parts.push(pgBtn('下一页 / Next ›', listPage + 1, { dis: listPage >= totalPages }));
+    }
+    box.innerHTML = parts.join('');
+    box.querySelectorAll('button[data-page]').forEach(function (b) {
+      b.onclick = function () {
+        listPage = Number(b.getAttribute('data-page'));
+        renderList();
+        window.scrollTo({ top: 0 });
+      };
     });
   }
 
@@ -506,7 +552,10 @@
         category: $('f-cat').value,
         cover: $('f-cover').value.trim(),
         video: $('f-video').value.trim(),
-        heroImages: heroData.slice(),
+        /* 只提交需要落库的字段（不把 altManual / altFile 等前端状态写进数据） */
+        heroImages: heroData.map(function (im) {
+          return { src: im.src, capZh: im.capZh || '', capEn: im.capEn || '', alt: im.alt || '' };
+        }),
         sideCards: picked.zh.slice(),
         exh: gatherExh(),
         comm: gatherComm(),
@@ -897,9 +946,29 @@
       div.innerHTML = '<img src="' + esc(im.src) + '" alt="">' +
         '<input type="text" value="' + esc(im.capZh || '') + '" placeholder="图片说明（中文）" data-f="capZh">' +
         '<input type="text" value="' + esc(im.capEn || '') + '" placeholder="Caption (English)" data-f="capEn">' +
+        '<input type="text" value="' + esc(im.alt || '') + '" placeholder="ALT text（自动：图注或文件名）" data-f="alt">' +
         '<button class="btn btn--sm btn--danger" data-del="' + i + '">✕</button>';
-      div.querySelector('[data-f=capZh]').oninput = function () { heroData[i].capZh = this.value; };
-      div.querySelector('[data-f=capEn]').oninput = function () { heroData[i].capEn = this.value; };
+      div.querySelector('[data-f=capZh]').oninput = function () {
+        heroData[i].capZh = this.value;
+        /* ALT 自动跟随图注（用户手动改过 ALT 后不再自动覆盖） */
+        if (!heroData[i].altManual) {
+          heroData[i].alt = this.value || heroData[i].capEn || heroData[i].altFile || '';
+          var ai = div.querySelector('[data-f=alt]');
+          if (ai) ai.value = heroData[i].alt;
+        }
+      };
+      div.querySelector('[data-f=capEn]').oninput = function () {
+        heroData[i].capEn = this.value;
+        if (!heroData[i].altManual && !heroData[i].capZh) {
+          heroData[i].alt = this.value || heroData[i].altFile || '';
+          var ai2 = div.querySelector('[data-f=alt]');
+          if (ai2) ai2.value = heroData[i].alt;
+        }
+      };
+      div.querySelector('[data-f=alt]').oninput = function () {
+        heroData[i].alt = this.value;
+        heroData[i].altManual = true; /* 手动编辑后停止自动覆盖 */
+      };
       div.querySelector('[data-del]').onclick = function () { heroData.splice(i, 1); drawHero(); };
       box.appendChild(div);
     });
@@ -918,7 +987,12 @@
           headers: { 'Content-Type': 'application/json', 'X-KCMS-Token': token },
           body: JSON.stringify({ name: f.name, data: fr.result })
         }).then(function (r) { return r.json(); }).then(function (j) {
-          if (j.url) { heroData.push({ src: j.url, capZh: '', capEn: '' }); drawHero(); msg('大图已添加', true); }
+          if (j.url) {
+            /* ALT 自动取文件名（不含扩展名），后续跟随图注自动更新 */
+            var autoAlt = f.name.replace(/\.[^.]+$/, '');
+            heroData.push({ src: j.url, capZh: '', capEn: '', alt: autoAlt, altFile: autoAlt, altManual: false });
+            drawHero(); msg('大图已添加', true);
+          }
         });
       };
       fr.readAsDataURL(f);
